@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>ARC-Deals – live deal feed</title>
+<meta name="description" content="Live feed of a bot that finds underpriced offers on the player market of ARC Raiders.">
+<link rel="stylesheet" href="../trading/style.css">
+<link rel="stylesheet" href="feed.css">
+<script type="module" src="feed.js"></script>
+</head>
+<body>
+<nav class="bar"><div class="wrap">
+  <a href="../">← Portfolio</a>
+  <span class="links"><a href="#deals">Deals</a><a href="#how">How it works</a></span>
+  <span class="live" id="live" role="status"><i></i><span>Connecting…</span></span>
+</div></nav>
+
+<main class="wrap">
+<header>
+  <p class="eyebrow">ARC-Deals</p>
+  <h1>A bot that spots bargains before other players do</h1>
+  <p class="lead">It reads the whole player market of the game ARC Raiders about every 10 minutes and new offers every 20 seconds. When something is offered <b>well below its real price</b>, it lands in this feed.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<section id="deals">
+  <h2>Deal feed</h2>
+  <p class="sub">Newest first. Scroll through the list, filter it or search for an item. Seeds are the currency inside the game, not real money.</p>
+  <div class="controls">
+    <div class="seg" id="filter" role="group" aria-label="Filter by kind">
+      <button data-f="" aria-pressed="true">All</button><button data-f="top" aria-pressed="false">Buy now</button><button data-f="good" aria-pressed="false">Good</button><button data-f="barter" aria-pressed="false">Barter</button><button data-f="order" aria-pressed="false">Buyer pays more</button>
+    </div>
+    <input type="search" id="search" placeholder="Search item" aria-label="Search item">
+    <span id="count" role="status"></span>
+  </div>
+  <div class="panel feed" id="feed" tabindex="0" role="region" aria-label="Deal feed"></div>
+</section>
+
+<section aria-labelledby="days-h">
+  <h2 id="days-h">Deals per day</h2>
+  <p class="sub">How many offers passed all checks. Most days it is only a handful out of hundreds of thousands of offers read.</p>
+  <div class="panel"><div id="days" class="chart days"></div></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><b>Read the market</b><span>All sell and buy offers come from the public API of the trading site MetaForge, with retries if a request fails.</span></li>
+    <li><b>Find the real price</b><span>The bot takes the median of actual sales from the last 48 hours. Asking prices alone would be misleading.</span></li>
+    <li><b>Filter hard</b><span>Too few sales, inactive sellers, missing ratings or suspiciously cheap offers are thrown out.</span></li>
+    <li><b>Report</b><span>What remains goes to my Telegram channel and to this feed. Offers that disappear are marked as gone.</span></li>
+  </ol>
+  <div class="two">
+    <div class="panel pad"><h3>Where it runs</h3><p>A Node.js service without external packages on a small Linux server. It runs around the clock and restarts by itself after a crash.</p></div>
+    <div class="panel pad"><h3>How the data gets here</h3><p>The bot writes a small file to a GitHub repository after each scan. This page only reads that file, so visitors never put load on the server.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Private hobby project, not affiliated with Embark Studios or MetaForge. Player names are the public names from the market.</p>
+  <p>Built with the help of Claude Code. <a href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener">Source code</a> · <a href="../">Back to the portfolio</a></p>
+</footer>
+</main>
+<noscript><p class="wrap">This page needs JavaScript to show the feed.</p></noscript>
+</body>
+</html>

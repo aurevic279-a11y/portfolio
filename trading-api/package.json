@@ -1,0 +1,6 @@
+{
+  "name": "paper-trading-api",
+  "private": true,
+  "type": "module",
+  "description": "Small cached, read-only data endpoint for the paper-trading page of the portfolio"
+}

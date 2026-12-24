@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Paper Trading Lab – live strategy test</title>
+<meta name="description" content="Trading strategies tested around the clock on live prices with simulated money.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<nav class="bar"><div class="wrap">
+  <a href="../">← Portfolio</a>
+  <span class="links"><a href="#how">How it works</a><a href="#strategies">Strategies</a><a href="#gold">Gold</a></span>
+  <span class="live" id="live" role="status"><i></i><span>Connecting…</span></span>
+</div></nav>
+
+<main class="wrap">
+<header>
+  <p class="eyebrow">Paper Trading Lab</p>
+  <h1>Do trading strategies really work? I let them run and find out.</h1>
+  <p class="lead">A server trades <b id="h-count">dozens of</b> strategies around the clock on real market prices. Every account is simulated, so <b>no real money is involved</b>.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<section aria-labelledby="rank-h">
+  <h2 id="rank-h">Every strategy, best to worst</h2>
+  <p class="sub" id="rank-sub">Each account started with $1,000 of play money. One bar is one strategy.</p>
+  <div class="panel"><div id="rank" class="chart"></div>
+  <p class="legend"><span><i class="k pos"></i>Profit</span><span><i class="k neg"></i>Loss</span><span><i class="k dim"></i>Pale: paused, no new trades</span></p></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><b>Live prices</b><span>The server reads public market data from exchanges such as Binance and Bybit. No exchange account is connected.</span></li>
+    <li><b>Signals</b><span>Each strategy checks its own fixed rules, from every few minutes to once a day.</span></li>
+    <li><b>Simulated order</b><span>Trades are filled at the live price. Fees, slippage, funding and liquidation are deducted like on a real exchange.</span></li>
+    <li><b>Honest record</b><span>Every trade goes into the strategy’s own account. Strategies that keep losing get paused, but they stay visible.</span></li>
+  </ol>
+  <div class="two">
+    <div class="panel pad"><h3>What runs on the server</h3><p>Node.js services on a small free cloud server with 1 GB of memory. Linux restarts them automatically, so the test continues when my own computer is off.</p></div>
+    <div class="panel pad"><h3>How this page stays light</h3><p>The raw data is about 850 KB per refresh. This page needs about 25 KB and reads it from a cache, so the server gets the same few requests whether one person is watching or a hundred.</p></div>
+  </div>
+</section>
+
+<section id="strategies">
+  <h2>Strategies</h2>
+  <p class="sub">What each one does and how its account is doing right now.</p>
+  <div class="controls">
+    <div class="seg" id="filter" role="group" aria-label="Filter by state">
+      <button data-f="all" aria-pressed="true">All</button><button data-f="profit" aria-pressed="false">In profit</button><button data-f="active" aria-pressed="false">Running</button><button data-f="paused" aria-pressed="false">Paused</button>
+    </div>
+    <label>Type <select id="group"><option value="">All types</option></select></label>
+  </div>
+  <div class="cards" id="cards"></div>
+  <button class="more" id="more" hidden></button>
+  <details class="panel table"><summary>Show as table</summary><div class="scroll"><table id="table"></table></div></details>
+
+  <h3 class="gap">Latest simulated trades</h3>
+  <div class="panel scroll"><table id="trades"></table></div>
+</section>
+
+<section id="gold">
+  <h2>Gold</h2>
+  <p class="sub">A separate bot analyses the gold price every hour and trades it on two simulated accounts of $1,000.</p>
+  <div class="goldtop">
+    <div><span class="label">Gold price now (XAUUSDT)</span><div class="price"><span id="g-px">–</span><small id="g-ch"></small></div><span class="label" id="g-range"></span></div>
+    <div id="g-call" class="call"></div>
+  </div>
+  <div class="panel"><div id="g-chart" class="chart"></div>
+  <p class="legend"><span><i class="k line e20"></i>EMA 20</span><span><i class="k line e50"></i>EMA 50</span><span><i class="k zone"></i>Support / resistance</span><span><i class="k cone"></i>Expected range, next 24 h (80%)</span></p></div>
+  <div class="two">
+    <div class="panel pad"><h3>Direction by time frame</h3><p class="sub">From −100 (falling) to +100 (rising).</p><div id="g-tf" class="bars"></div></div>
+    <div class="panel pad"><h3>What bot 1 weighs</h3><p class="sub">Strongest factors in its hourly score.</p><div id="g-factors" class="bars"></div></div>
+  </div>
+  <div class="two" id="g-bots"></div>
+  <div class="panel pad honest"><h3>Is the forecast any good?</h3><p id="g-hit"></p></div>
+</section>
+
+<footer>
+  <p>This is a software and data project, not investment advice. All balances, trades and profits are simulated.</p>
+  <p>Built with the help of Claude Code. <a href="../">Back to the portfolio</a></p>
+</footer>
+</main>
+<div id="tip" hidden></div>
+<noscript><p class="wrap">This page needs JavaScript to show live data.</p></noscript>
+</body>
+</html>
