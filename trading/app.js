@@ -1,6 +1,6 @@
 import { describe, GROUPS, FACTORS } from './strategies.js';
+import { API } from './api.js';
 
-const API = (location.hostname === 'localhost' ? '' : 'https://paper-trading-live-psi.vercel.app') + '/api/live?part=';
 const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000 };
 
 // ---------- helpers ----------

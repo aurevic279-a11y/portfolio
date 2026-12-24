@@ -1,9 +1,6 @@
 // Reads the feed that the ARC-Deals bot publishes to GitHub. No server of mine is contacted.
-const REPO = 'aurevic279-a11y/arc-deals-feed';
-const SOURCES = [
-  { url: `https://api.github.com/repos/${REPO}/contents/feed.json`, headers: { Accept: 'application/vnd.github.raw+json' } }, // fresh, but 60 requests per hour and visitor
-  { url: `https://raw.githubusercontent.com/${REPO}/main/feed.json` }, // fallback, up to 5 minutes old
-];
+import { loadFeed } from './source.js';
+
 const EVERY = 90_000; // 40 requests per hour, and only while the tab is visible
 
 const KIND = { top: 'Buy now', good: 'Good', barter: 'Barter', order: 'Buyer pays more' };
@@ -31,17 +28,10 @@ let data = null, online = false, known = null;
 const view = { kind: '', text: '' };
 
 async function load() {
-  for (const s of SOURCES) {
-    try {
-      const r = await fetch(s.url, { headers: s.headers, cache: 'no-cache' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const next = await r.json();
-      online = true;
-      if (!data || next.at > data.at) { data = next; render(); }
-      return status();
-    } catch (e) { console.warn(s.url, e.message); }
-  }
-  online = false; status();
+  const next = await loadFeed();
+  online = !!next;
+  if (next && (!data || next.at > data.at)) { data = next; render(); }
+  status();
 }
 
 function status() {

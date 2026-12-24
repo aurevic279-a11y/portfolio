@@ -6,251 +6,250 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
 <title>Projektportfolio – Maksym Kobzar</title>
-<style>
-  :root {
-    --bg: #f6f7f9; --card: #ffffff; --ink: #16202c; --muted: #5b6776; --line: #e3e7ec;
-    --accent: #1f6feb; --accent-soft: #e8f0fe; --tag: #eef1f5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f141a; --card: #171e26; --ink: #e6ebf0; --muted: #9aa6b4; --line: #26303b;
-      --accent: #5b9bff; --accent-soft: #1a2738; --tag: #212a35; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
-  header h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
-  header .role { color: var(--accent); font-weight: 600; margin: 0 0 16px; }
-  header p { color: var(--muted); max-width: 680px; margin: 0; }
-  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-  .stack li, .tags li { background: var(--tag); border-radius: 6px; padding: 3px 10px; font-size: 13px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 48px 0 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
-  .card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-  .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-  .card .thumbs img { border-bottom: 0; }
-  .body { padding: 22px 24px 24px; }
-  .card h3 { margin: 0 0 4px; font-size: 22px; }
-  .sub { color: var(--muted); margin: 0 0 14px; }
-  .card ul.points { margin: 0 0 16px; padding-left: 20px; }
-  .card ul.points li { margin: 4px 0; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px;
-    background: var(--accent-soft); color: var(--accent); }
-  .links a.primary { background: var(--accent); color: #fff; }
-  .note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .more .card { margin: 0; }
-  .more h3 { font-size: 17px; }
-  .more p { margin: 0; color: var(--muted); font-size: 15px; }
-  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  @media (max-width: 560px) { header h1 { font-size: 28px; } .body { padding: 18px; } }
-  html[lang=de] [lang=en], html[lang=en] [lang=de] { display: none; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .langs { display: flex; background: var(--tag); border-radius: 8px; padding: 3px; flex: none; }
-  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-  .langs button[aria-pressed=true] { background: var(--card); color: var(--ink); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .card img { background: var(--tag); }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .grid .card { margin: 0; display: flex; flex-direction: column; }
-  .grid .card.wide { grid-column: 1 / -1; }
-  .grid .card:not(.wide) .body { display: flex; flex-direction: column; flex: 1; }
-  .grid .card:not(.wide) .links { margin-top: auto; }
-  .grid h3 { font-size: 20px; }
-  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); vertical-align: middle; margin-left: 10px; }
-  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0aac23; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="home/style.css">
 <script>
   // Sprache: ?lang=en oder ?lang=de, sonst die letzte Auswahl, sonst Deutsch
-  (function () {
+  (function (root) {
     var l = new URLSearchParams(location.search).get('lang');
     try { l = l || localStorage.getItem('lang'); } catch (e) {}
-    if (l === 'en') document.documentElement.lang = 'en';
-  })();
+    if (l === 'en') root.lang = 'en';
+    root.classList.add('js');
+  })(document.documentElement);
 </script>
+<script type="module" src="home/main.js"></script>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-<header>
-  <div class="top">
-    <h1>Maksym Kobzar</h1>
-    <div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
+<header class="side">
+  <div>
+    <h1>Maksym <br>Kobzar</h1>
+    <p class="role"><span lang="de">Angehender Fachinformatiker</span><span lang="en">Aspiring IT specialist</span></p>
   </div>
-  <p class="role"><span lang="de">Angehender Fachinformatiker · Projektportfolio</span><span lang="en">Aspiring IT specialist · Project portfolio</span></p>
-  <p><span lang="de">Seit 2025 entwickle ich eigene Anwendungen: Web-Plattformen, Bots, Datenauswertung, Browserspiele und Desktop-Werkzeuge. Dabei setze ich KI-Werkzeuge wie Claude Code gezielt ein. Sie helfen mir, schneller umzusetzen und neue Technologien zu lernen. Hier zeige ich sieben Projekte. Meine Kontaktdaten stehen in meinen Bewerbungsunterlagen.</span><span lang="en">Since 2025 I have been building my own applications: web platforms, bots, data analysis, browser games and desktop tools. I use AI tools such as Claude Code deliberately. They help me build faster and learn new technologies. Here are seven projects. My contact details are in my application documents.</span></p>
-  <ul class="stack">
-    <li>Python</li><li>JavaScript / Node.js</li><li>SQL · PostgreSQL · SQLite</li><li>REST-APIs</li>
-    <li>Linux · Docker</li><li>Git · GitHub</li><li>Telegram-Bots</li>
+  <p class="intro" style="--n:1"><span lang="de">Ich entwickle Web-Plattformen, Bots, Datenauswertungen und Spiele. KI-Werkzeuge wie Claude Code setze ich dabei gezielt ein. Meine Kontaktdaten stehen in den Bewerbungsunterlagen.</span><span lang="en">I build web platforms, bots, data analysis and games, and I use AI tools such as Claude Code deliberately. My contact details are in my application documents.</span></p>
+  <nav class="toc" aria-label="Projekte / Projects" style="--n:2">
+      <a href="#trader">Paper Trading Lab<i class="dot off" id="toc-trader"></i></a>
+      <a href="#arc">ARC-Deals<i class="dot off" id="toc-arc"></i></a>
+      <a href="#refbacker">RefBacker</a>
+      <a href="#golemage">GolemAge</a>
+      <a href="#blokopad">Blokopad</a>
+      <a href="#dailyface">DailyFace</a>
+      <a href="#rustpainter">Rust Painter</a>
+      <span class="mark" id="mark"></span>
+  </nav>
+  <div class="langs" role="group" aria-label="Sprache / Language" style="--n:3"><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="en">English</button></div>
+  <ul class="skills" style="--n:4">
+    <li>Python</li><li>JavaScript / Node.js</li><li>SQL · PostgreSQL</li><li>REST-APIs</li><li>Linux · Docker</li><li>Git · GitHub</li><li>Telegram-Bots</li>
   </ul>
 </header>
 
-<h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
+<main>
+  <article class="project" id="trader">
+    <div class="head">
+      <h2>Paper Trading Lab<span class="live" id="t-live"></span></h2>
+      <p><span lang="de">Ein Server testet Dutzende Handelsstrategien rund um die Uhr: echte Marktpreise, aber nur simuliertes Geld.</span><span lang="en">A server tests dozens of trading strategies around the clock: real market prices, but only simulated money.</span></p>
+    </div>
+    <div class="stage">
+      <div class="t-grid">
+        <div class="t-cell"><p class="cap"><span lang="de">Strategien im Plus</span><span lang="en">Strategies in profit</span></p><p class="big num" id="t-wins">–</p><div id="t-rank" role="img"></div><p class="cap num" id="t-days" style="margin-top:10px">&nbsp;</p></div>
+        <div class="t-cell"><p class="cap"><span lang="de">Goldpreis jetzt</span><span lang="en">Gold price now</span></p><p class="big num" id="t-price">–</p><svg id="t-gold" viewBox="0 0 400 100" preserveAspectRatio="none" role="img"></svg><p class="cap" style="margin-top:10px"><span lang="de">Letzte 72 Handelsstunden</span><span lang="en">Last 72 trading hours</span></p></div>
+      </div>
+      <div class="t-trades" id="t-trades"></div>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="trading/"><span lang="de">Alle Ergebnisse ansehen</span><span lang="en">See all results</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Dutzende Strategien handeln rund um die Uhr auf einem eigenen Linux-Server, jede mit einem eigenen simulierten Konto</span><span lang="en">Dozens of strategies trade around the clock on my own Linux server, each with its own simulated account</span></li>
+          <li><span lang="de">Die Simulation rechnet Gebühren, Slippage, Funding und Liquidation mit ein. Verluste bleiben sichtbar</span><span lang="en">The simulation includes fees, slippage, funding and liquidation. Losses stay visible</span></li>
+          <li><span lang="de">Eigener Bereich für Gold: stündliche Chartanalyse, Kursspanne für die nächsten 24 Stunden und zwei Test-Bots</span><span lang="en">A separate section for gold: hourly chart analysis, a price range for the next 24 hours and two test bots</span></li>
+          <li><span lang="de">Die Seite aktualisiert sich selbst: den Goldpreis alle 5 Sekunden, die Konten jede Minute</span><span lang="en">The page updates itself: the gold price every 5 seconds, the accounts every minute</span></li>
+          <li><span lang="de">Ein Zwischenspeicher verkleinert die Daten von rund 850 auf 25 KB und hält die Last vom kleinen Server (1 GB RAM) fern</span><span lang="en">A cache layer cuts the data from about 850 to 25 KB and keeps the load off the small server (1 GB of RAM)</span></li>
+        </ul>
+        <ul class="tags"><li>Node.js</li><li>Linux · systemd</li><li>REST-APIs</li><li>SVG</li><li>Vercel Functions</li><li>CDN</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Es wird kein echtes Geld eingesetzt. Die Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. No real money is involved.</span></p>
+      </details>
+    </div>
+  </article>
 
-<article class="card">
-  <img src="img/refbacker.png" alt="Startseite von RefBacker" data-en="RefBacker home page" width="1280" height="800">
-  <div class="body">
-    <h3>RefBacker</h3>
-    <p class="sub"><span lang="de">Web-Plattform und Telegram Mini App, die Nutzern einen Teil der Handelsgebühren von Krypto-Börsen zurückerstattet (Refback).</span><span lang="en">Web platform and Telegram Mini App that pays users back part of their trading fees on crypto exchanges (refback).</span></p>
-    <ul class="points">
-      <li><span lang="de">Frontend in Preact/JSX, Backend als Node.js-API auf Vercel (Region Frankfurt), Datenbank PostgreSQL</span><span lang="en">Front end in Preact/JSX, back end as a Node.js API on Vercel (Frankfurt region), PostgreSQL database</span></li>
-      <li><span lang="de">Anmeldung per E-Mail, Telegram und Google (Prüfung der OpenID-Connect-Token über JWKS); zwei Konten lassen sich zusammenführen</span><span lang="en">Sign-in with email, Telegram and Google (OpenID Connect tokens checked via JWKS); two accounts can be merged</span></li>
-      <li><span lang="de">Admin-Bereich mit eigener Analyse: Nutzerpfade, Conversion-Funnel und Absprünge</span><span lang="en">Admin area with its own analytics: user paths, conversion funnel and drop-offs</span></li>
-      <li><span lang="de">Qualitätssicherung: ESLint, automatisierte API-Tests auf einer separaten Testdatenbank, Prüfung vor jedem Deployment</span><span lang="en">Quality checks: ESLint, automated API tests on a separate test database, a check before every deployment</span></li>
-      <li><span lang="de">Tägliche automatische Datenbank-Backups (Windows-Aufgabenplanung) mit getesteter Wiederherstellung</span><span lang="en">Daily automatic database backups (Windows Task Scheduler) with a tested restore</span></li>
-    </ul>
-    <ul class="tags"><li>Preact</li><li>Node.js</li><li>PostgreSQL</li><li>Vercel</li><li>OAuth / OIDC</li><li>Telegram Mini App</li><li>esbuild</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Oberfläche ist auf Russisch. Den Quellcode (privat) zeige ich gern im Gespräch.</span><span lang="en">Built with the help of Claude Code. The interface is in Russian. I am happy to show the private source code in an interview.</span></p>
-    <div class="links"><a class="primary" href="https://refbacker.vercel.app" target="_blank" rel="noopener"><span lang="de">Live ansehen</span><span lang="en">View live</span></a></div>
-  </div>
-</article>
+  <article class="project" id="arc">
+    <div class="head">
+      <h2>ARC-Deals<span class="live" id="a-live"></span></h2>
+      <p><span lang="de">Ein Bot liest den Spielermarkt von ARC Raiders und meldet Angebote, die deutlich unter ihrem Wert liegen.</span><span lang="en">A bot reads the player market of ARC Raiders and reports offers well below their value.</span></p>
+    </div>
+    <div class="stage">
+      <div class="a-top"><span id="a-scan">&nbsp;</span><span id="a-day"></span></div>
+      <div class="a-list" id="a-list"></div>
+      <button class="a-more" id="a-more" type="button" aria-expanded="false" aria-controls="a-list" hidden></button>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="arc-deals/"><span lang="de">Ganzen Feed öffnen</span><span lang="en">Open the full feed</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Node.js ohne externe Abhängigkeiten; fragt eine öffentliche REST-API ab (mehrere Tausend Angebote pro Durchlauf), mit Wiederholungslogik</span><span lang="en">Node.js without external dependencies; queries a public REST API (several thousand offers per run) with retry logic</span></li>
+          <li><span lang="de">Live-Feed im Browser: Der Bot veröffentlicht jede gefundene Gelegenheit, die Liste lässt sich filtern und durchsuchen</span><span lang="en">Live feed in the browser: the bot publishes every bargain it finds, and the list can be filtered and searched</span></li>
+          <li><span lang="de">Marktpreise als Median über ein Zeitfenster von 48 Stunden; Filter nach Umsatz, Verkäufer-Bewertung und Aktivität</span><span lang="en">Market prices as the median over a 48-hour window; filters for turnover, seller rating and activity</span></li>
+          <li><span lang="de">Eingebaute Auswertung von Freitext-Beschreibungen mit einem Sprachmodell (LLM): Das Modell gibt nur strukturierte Daten zurück, den Preis rechnet der Code selbst</span><span lang="en">Built-in analysis of free-text descriptions with a language model (LLM): the model only returns structured data, the code calculates the price itself</span></li>
+          <li><span lang="de">Schlüssel-Pool über drei Anbieter (Groq, Gemini, OpenRouter) mit Rate-Limits pro Anbieter; Telegram-Versand mit Warteschlange, Ruhezeiten und Duplikatschutz</span><span lang="en">Key pool across three providers (Groq, Gemini, OpenRouter) with rate limits per provider; Telegram delivery with a queue, quiet hours and duplicate protection</span></li>
+        </ul>
+        <ul class="tags"><li>Node.js</li><li>REST-API</li><li>LLM-API</li><li>Telegram Bot API</li><li><span lang="de">Datenanalyse</span><span lang="en">Data analysis</span></li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Live-Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. The feed page shows the real output of the running bot.</span></p>
+      </details>
+    </div>
+  </article>
 
-<article class="card">
-  <img src="img/trading.jpg" alt="Paper Trading Lab: Übersicht der getesteten Strategien" data-en="Paper Trading Lab: overview of the tested strategies" width="1280" height="800" loading="lazy">
-  <div class="body">
-    <h3>Paper Trading Lab<span class="live">Live</span></h3>
-    <p class="sub"><span lang="de">Handelsstrategien im Dauertest: echte Marktpreise, aber nur simuliertes Geld.</span><span lang="en">Trading strategies under constant test: real market prices, but only simulated money.</span></p>
-    <ul class="points">
-      <li><span lang="de">Dutzende Strategien handeln rund um die Uhr auf einem eigenen Linux-Server, jede mit einem eigenen simulierten Konto</span><span lang="en">Dozens of strategies trade around the clock on my own Linux server, each with its own simulated account</span></li>
-      <li><span lang="de">Die Simulation rechnet Gebühren, Slippage, Funding und Liquidation mit ein. Verluste bleiben sichtbar</span><span lang="en">The simulation includes fees, slippage, funding and liquidation. Losses stay visible</span></li>
-      <li><span lang="de">Eigener Bereich für Gold: stündliche Chartanalyse, Kursspanne für die nächsten 24 Stunden und zwei Test-Bots</span><span lang="en">A separate section for gold: hourly chart analysis, a price range for the next 24 hours and two test bots</span></li>
-      <li><span lang="de">Die Seite aktualisiert sich selbst: den Goldpreis alle 5 Sekunden, die Konten jede Minute</span><span lang="en">The page updates itself: the gold price every 5 seconds, the accounts every minute</span></li>
-      <li><span lang="de">Ein Zwischenspeicher verkleinert die Daten von rund 850 auf 25 KB und hält die Last vom kleinen Server (1 GB RAM) fern</span><span lang="en">A cache layer cuts the data from about 850 to 25 KB and keeps the load off the small server (1 GB of RAM)</span></li>
-    </ul>
-    <ul class="tags"><li>Node.js</li><li>Linux · systemd</li><li>REST-APIs</li><li>SVG</li><li>Vercel Functions</li><li>CDN</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Es wird kein echtes Geld eingesetzt. Die Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. No real money is involved.</span></p>
-    <div class="links"><a class="primary" href="trading/"><span lang="de">Live ansehen</span><span lang="en">View live</span></a></div>
-  </div>
-</article>
+  <article class="project" id="refbacker">
+    <div class="head">
+      <h2>RefBacker</h2>
+      <p><span lang="de">Web-Plattform und Telegram Mini App: Wer an Krypto-Börsen handelt, bekommt einen Teil der Gebühren zurück.</span><span lang="en">Web platform and Telegram Mini App: people who trade on crypto exchanges get part of their fees back.</span></p>
+    </div>
+    <div class="stage">
+      <div class="r-grid">
+        <div>
+          <label class="cap" for="r-fee"><span lang="de">Gezahlte Gebühren im Monat</span><span lang="en">Fees paid per month</span>: <b class="num" id="r-paid" style="color:var(--ink)"></b></label>
+          <input type="range" id="r-fee" min="20" max="1000" step="10" value="240">
+          <div class="r-split" aria-hidden="true"><i></i><i></i></div>
+          <p class="cap"><span lang="de">Davon kommt zurück</span><span lang="en">You get back</span></p>
+          <p class="big num" id="r-back"></p>
+          <p class="cap"><span lang="de">Rechenbeispiel mit 30 % Rückzahlung</span><span lang="en">Example with a 30% refund</span></p>
+        </div>
+        <div class="r-shot"><img src="img/refbacker.png" alt="Startseite von RefBacker (auf Russisch)" data-en="RefBacker home page (in Russian)" width="1280" height="800" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="https://refbacker.vercel.app" target="_blank" rel="noopener"><span lang="de">Live ansehen</span><span lang="en">View live</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Frontend in Preact/JSX, Backend als Node.js-API auf Vercel (Region Frankfurt), Datenbank PostgreSQL</span><span lang="en">Front end in Preact/JSX, back end as a Node.js API on Vercel (Frankfurt region), PostgreSQL database</span></li>
+          <li><span lang="de">Anmeldung per E-Mail, Telegram und Google (Prüfung der OpenID-Connect-Token über JWKS); zwei Konten lassen sich zusammenführen</span><span lang="en">Sign-in with email, Telegram and Google (OpenID Connect tokens checked via JWKS); two accounts can be merged</span></li>
+          <li><span lang="de">Admin-Bereich mit eigener Analyse: Nutzerpfade, Conversion-Funnel und Absprünge</span><span lang="en">Admin area with its own analytics: user paths, conversion funnel and drop-offs</span></li>
+          <li><span lang="de">Qualitätssicherung: ESLint, automatisierte API-Tests auf einer separaten Testdatenbank, Prüfung vor jedem Deployment</span><span lang="en">Quality checks: ESLint, automated API tests on a separate test database, a check before every deployment</span></li>
+          <li><span lang="de">Tägliche automatische Datenbank-Backups (Windows-Aufgabenplanung) mit getesteter Wiederherstellung</span><span lang="en">Daily automatic database backups (Windows Task Scheduler) with a tested restore</span></li>
+        </ul>
+        <ul class="tags"><li>Preact</li><li>Node.js</li><li>PostgreSQL</li><li>Vercel</li><li>OAuth / OIDC</li><li>Telegram Mini App</li><li>esbuild</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Oberfläche ist auf Russisch. Den Quellcode (privat) zeige ich gern im Gespräch.</span><span lang="en">Built with the help of Claude Code. The interface is in Russian. I am happy to show the private source code in an interview.</span></p>
+      </details>
+    </div>
+  </article>
 
-<article class="card">
-  <img src="img/golemage.jpg" alt="GolemAge: Basis mit Förderbändern, Werkstätten und Golems" data-en="GolemAge: a base with conveyor belts, workshops and golems" width="1440" height="900" loading="lazy">
-  <div class="thumbs">
-    <img src="img/golemage-night.jpg" alt="GolemAge: dieselbe Basis bei Nacht" data-en="GolemAge: the same base at night" width="1440" height="900" loading="lazy">
-    <img src="img/golemage-research.jpg" alt="GolemAge: Forschungsbaum" data-en="GolemAge: research tree" width="1440" height="900" loading="lazy">
-  </div>
-  <div class="body">
-    <h3>GolemAge</h3>
-    <p class="sub"><span lang="de">Aufbau- und Automatisierungsspiel im Browser, inspiriert von Factorio und RimWorld.</span><span lang="en">Base-building and automation game in the browser, inspired by Factorio and RimWorld.</span></p>
-    <ul class="points">
-      <li><span lang="de">Rund 16.000 Zeilen JavaScript in 48 Modulen, ohne Framework und ohne Build-Schritt; läuft direkt im Browser</span><span lang="en">About 16,000 lines of JavaScript in 48 modules, no framework and no build step; runs directly in the browser</span></li>
-      <li><span lang="de">Simulation von Produktionsketten, Logistik, Forschung, Arbeitern und Bedürfnissen; Rendering auf Canvas</span><span lang="en">Simulates production chains, logistics, research, workers and their needs; rendered on canvas</span></li>
-      <li><span lang="de">Online-Koop über WebRTC (PeerJS) mit Synchronisierung des Spielstands</span><span lang="en">Online co-op over WebRTC (PeerJS) with synchronised game state</span></li>
-      <li><span lang="de">Grafik: freie 3D-Modelle (CC0), mit einem eigenen three.js-Werkzeug zu Sprite-Atlanten gerendert</span><span lang="en">Graphics: free 3D models (CC0), rendered to sprite atlases with my own three.js tool</span></li>
-      <li><span lang="de">Speichern im Browser und als Datei, Admin-Modus für das Balancing, versionierte Veröffentlichung auf GitHub Pages</span><span lang="en">Saves in the browser and as a file, admin mode for balancing, versioned releases on GitHub Pages</span></li>
-    </ul>
-    <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>three.js</li><li>GitHub Pages</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch umschaltbar.</span><span lang="en">Built with the help of Claude Code. The interface can be switched between English and Russian.</span></p>
-    <div class="links"><a class="primary" href="https://aurevic279-a11y.github.io/golem-age-play/" target="_blank" rel="noopener"><span lang="de">Spielen</span><span lang="en">Play</span></a><a href="https://github.com/aurevic279-a11y/golem-age-play" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
-  </div>
-</article>
+  <article class="project" id="golemage">
+    <div class="head">
+      <h2>GolemAge</h2>
+      <p><span lang="de">Aufbau- und Automatisierungsspiel im Browser, inspiriert von Factorio und RimWorld. Der Regler wechselt zwischen Tag und Nacht.</span><span lang="en">Base-building and automation game in the browser, inspired by Factorio and RimWorld. The slider switches between day and night.</span></p>
+    </div>
+    <div class="stage">
+      <div class="g-box" id="g-box">
+        <img src="img/golemage.jpg" alt="GolemAge: Basis mit Förderbändern und Werkstätten am Tag" data-en="GolemAge: a base with conveyor belts and workshops by day" width="1440" height="900" loading="lazy">
+        <img src="img/golemage-night.jpg" alt="Dieselbe Basis bei Nacht" data-en="The same base at night" width="1440" height="900" loading="lazy">
+        <span class="g-knob"></span>
+        <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Tag / Nacht – Day / night">
+      </div>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="https://aurevic279-a11y.github.io/golem-age-play/" target="_blank" rel="noopener"><span lang="de">Spielen</span><span lang="en">Play</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/golem-age-play" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Rund 16.000 Zeilen JavaScript in 48 Modulen, ohne Framework und ohne Build-Schritt; läuft direkt im Browser</span><span lang="en">About 16,000 lines of JavaScript in 48 modules, no framework and no build step; runs directly in the browser</span></li>
+          <li><span lang="de">Simulation von Produktionsketten, Logistik, Forschung, Arbeitern und Bedürfnissen; Rendering auf Canvas</span><span lang="en">Simulates production chains, logistics, research, workers and their needs; rendered on canvas</span></li>
+          <li><span lang="de">Online-Koop über WebRTC (PeerJS) mit Synchronisierung des Spielstands</span><span lang="en">Online co-op over WebRTC (PeerJS) with synchronised game state</span></li>
+          <li><span lang="de">Grafik: freie 3D-Modelle (CC0), mit einem eigenen three.js-Werkzeug zu Sprite-Atlanten gerendert</span><span lang="en">Graphics: free 3D models (CC0), rendered to sprite atlases with my own three.js tool</span></li>
+          <li><span lang="de">Speichern im Browser und als Datei, Admin-Modus für das Balancing, versionierte Veröffentlichung auf GitHub Pages</span><span lang="en">Saves in the browser and as a file, admin mode for balancing, versioned releases on GitHub Pages</span></li>
+        </ul>
+        <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>three.js</li><li>GitHub Pages</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch umschaltbar.</span><span lang="en">Built with the help of Claude Code. The interface can be switched between English and Russian.</span></p>
+      </details>
+    </div>
+  </article>
 
-<article class="card">
-  <img src="img/arc-deals.jpg" alt="ARC-Deals: Live-Feed mit gefundenen Angeboten" data-en="ARC-Deals: live feed of the offers found" width="1280" height="800" loading="lazy">
-  <div class="body">
-    <h3>ARC-Deals<span class="live">Live</span></h3>
-    <p class="sub"><span lang="de">Marktscanner für den Spielerhandel in ARC Raiders. Er läuft rund um die Uhr und meldet unterbewertete Angebote per Telegram.</span><span lang="en">Market scanner for player trading in ARC Raiders. It runs around the clock and reports underpriced offers via Telegram.</span></p>
-    <ul class="points">
-      <li><span lang="de">Node.js ohne externe Abhängigkeiten; fragt eine öffentliche REST-API ab (mehrere Tausend Angebote pro Durchlauf), mit Wiederholungslogik</span><span lang="en">Node.js without external dependencies; queries a public REST API (several thousand offers per run) with retry logic</span></li>
-      <li><span lang="de">Live-Feed im Browser: Der Bot veröffentlicht jede gefundene Gelegenheit, die Liste lässt sich filtern und durchsuchen</span><span lang="en">Live feed in the browser: the bot publishes every bargain it finds, and the list can be filtered and searched</span></li>
-      <li><span lang="de">Marktpreise als Median über ein Zeitfenster von 48 Stunden; Filter nach Umsatz, Verkäufer-Bewertung und Aktivität</span><span lang="en">Market prices as the median over a 48-hour window; filters for turnover, seller rating and activity</span></li>
-      <li><span lang="de">Eingebaute Auswertung von Freitext-Beschreibungen mit einem Sprachmodell (LLM): Das Modell gibt nur strukturierte Daten zurück, den Preis rechnet der Code selbst</span><span lang="en">Built-in analysis of free-text descriptions with a language model (LLM): the model only returns structured data, the code calculates the price itself</span></li>
-      <li><span lang="de">Schlüssel-Pool über drei Anbieter (Groq, Gemini, OpenRouter) mit Rate-Limits pro Anbieter; Telegram-Versand mit Warteschlange, Ruhezeiten und Duplikatschutz</span><span lang="en">Key pool across three providers (Groq, Gemini, OpenRouter) with rate limits per provider; Telegram delivery with a queue, quiet hours and duplicate protection</span></li>
-    </ul>
-    <ul class="tags"><li>Node.js</li><li>REST-API</li><li>LLM-API</li><li>Telegram Bot API</li><li><span lang="de">Datenanalyse</span><span lang="en">Data analysis</span></li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Live-Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. The feed page shows the real output of the running bot.</span></p>
-    <div class="links"><a class="primary" href="arc-deals/"><span lang="de">Live-Feed ansehen</span><span lang="en">View live feed</span></a><a href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
-  </div>
-</article>
+  <article class="project split" id="blokopad">
+    <div>
+    <div class="head">
+      <h2>Blokopad</h2>
+      <p><span lang="de">Spiel mit fallenden Blöcken: allein auf Bestwert oder als Online-Duell. Hier spielt gerade der Computer.</span><span lang="en">Falling-blocks game: solo for a high score or as an online duel. Right now the computer is playing.</span></p>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="blokopad/"><span lang="de">Selbst spielen</span><span lang="en">Play yourself</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/portfolio/blob/main/blokopad/index.html" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Das Duell läuft per WebRTC direkt zwischen den Browsern, ohne eigenen Spielserver; ein vierstelliger Code oder ein Link verbindet beide</span><span lang="en">The duel runs over WebRTC directly between the browsers, without a game server of my own; a 4-character code or a link connects both players</span></li>
+          <li><span lang="de">Beide bekommen denselben Startwert für den Zufall und damit dieselbe Reihenfolge der Steine</span><span lang="en">Both get the same random seed and therefore the same order of pieces</span></li>
+          <li><span lang="de">Wer mehrere Reihen auf einmal räumt, schickt der Gegenseite Störreihen; das andere Spielfeld ist live zu sehen</span><span lang="en">Clearing several rows at once sends garbage rows to the other side; the opponent’s board is visible live</span></li>
+          <li><span lang="de">Eine einzige HTML-Datei, gezeichnet auf Canvas, mit Tastatur und Touch spielbar</span><span lang="en">A single HTML file, drawn on canvas, playable with keyboard or touch</span></li>
+        </ul>
+        <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>PeerJS</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch.</span><span lang="en">Built with the help of Claude Code. Interface in English and Russian.</span></p>
+      </details>
+    </div>
+    </div>
+    <div class="stage"><canvas id="b-demo" width="200" height="340" role="img" aria-label="Demo"></canvas></div>
+  </article>
 
-<h2><span lang="de">Kleinere Projekte</span><span lang="en">Smaller projects</span></h2>
-<div class="grid">
-<article class="card">
-  <img src="img/blokopad.jpg" alt="Blokopad: Online-Duell mit zwei Spielfeldern" data-en="Blokopad: online duel with two boards" width="1280" height="800" loading="lazy">
-  <div class="body">
-    <h3>Blokopad</h3>
-    <p class="sub"><span lang="de">Spiel mit fallenden Blöcken: allein auf Bestwert oder als Online-Duell gegen Freunde.</span><span lang="en">Falling-blocks game: play solo for a high score or duel a friend online.</span></p>
-    <ul class="points">
-      <li><span lang="de">Das Duell läuft per WebRTC direkt zwischen den Browsern, ohne eigenen Spielserver; ein vierstelliger Code oder ein Link verbindet beide</span><span lang="en">The duel runs over WebRTC directly between the browsers, without a game server of my own; a 4-character code or a link connects both players</span></li>
-      <li><span lang="de">Beide bekommen denselben Startwert für den Zufall und damit dieselbe Reihenfolge der Steine</span><span lang="en">Both get the same random seed and therefore the same order of pieces</span></li>
-      <li><span lang="de">Wer mehrere Reihen auf einmal räumt, schickt der Gegenseite Störreihen; das andere Spielfeld ist live zu sehen</span><span lang="en">Clearing several rows at once sends garbage rows to the other side; the opponent’s board is visible live</span></li>
-      <li><span lang="de">Eine einzige HTML-Datei, gezeichnet auf Canvas, mit Tastatur und Touch spielbar</span><span lang="en">A single HTML file, drawn on canvas, playable with keyboard or touch</span></li>
-    </ul>
-    <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>PeerJS</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch.</span><span lang="en">Built with the help of Claude Code. Interface in English and Russian.</span></p>
-    <div class="links"><a class="primary" href="blokopad/"><span lang="de">Spielen</span><span lang="en">Play</span></a><a href="https://github.com/aurevic279-a11y/portfolio/blob/main/blokopad/index.html" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
-  </div>
-</article>
-<article class="card">
-  <img src="img/dailyface.jpg" alt="DailyFace: Fotos vor und nach dem Ausrichten an den Augen" data-en="DailyFace: photos before and after aligning them by the eyes" width="1280" height="800" loading="lazy">
-  <div class="body">
-    <h3>DailyFace</h3>
-    <p class="sub"><span lang="de">Macht einmal am Tag ein Webcam-Foto und baut daraus ein ruhiges Zeitraffer-Video, in dem das Gesicht immer an derselben Stelle bleibt.</span><span lang="en">Takes one webcam photo a day and turns the photos into a steady timelapse in which the face always stays in the same place.</span></p>
-    <ul class="points">
-      <li><span lang="de">Läuft im Hintergrund und öffnet das Kamerafenster nur, wenn das Foto des Tages noch fehlt</span><span lang="en">Runs in the background and only opens the camera window if today’s photo is still missing</span></li>
-      <li><span lang="de">OpenCV findet Gesicht und Augen; sind die Augen erkannt, löst das Programm nach einem kurzen Countdown selbst aus</span><span lang="en">OpenCV finds the face and eyes; once the eyes are detected, the program takes the photo itself after a short countdown</span></li>
-      <li><span lang="de">Jedes Foto wird so gedreht, skaliert und verschoben, dass die Augen immer auf denselben zwei Punkten liegen</span><span lang="en">Every photo is rotated, scaled and shifted so that the eyes always land on the same two points</span></li>
-      <li><span lang="de">Ein zweites Skript erzeugt daraus ein Video mit weichen Übergängen und eine Collage</span><span lang="en">A second script turns them into a video with soft transitions and a collage</span></li>
-    </ul>
-    <ul class="tags"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Alle Fotos bleiben auf dem eigenen PC. Das Bild zeigt gezeichnete Beispielgesichter.</span><span lang="en">Built with the help of Claude Code. All photos stay on your own PC. The picture shows drawn sample faces.</span></p>
-    <div class="links"><a class="primary" href="https://github.com/aurevic279-a11y/portfolio/tree/main/dailyface" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
-  </div>
-</article>
-<article class="card wide">
-  <img src="img/rust-painter.jpg" alt="Rust Painter: Programmfenster, Farbreduktion und simuliertes Ergebnis" data-en="Rust Painter: program window, colour reduction and simulated result" width="1280" height="800" loading="lazy">
-  <div class="body">
-    <h3>Rust Painter</h3>
-    <p class="sub"><span lang="de">Windows-Programm, das ein beliebiges Bild auf ein Schild im Spiel Rust malt, indem es die Maus steuert.</span><span lang="en">Windows program that paints any picture onto a sign in the game Rust by controlling the mouse.</span></p>
-    <ul class="points">
-      <li><span lang="de">Rechnet das Bild auf die Farbpalette des Spiels um und fasst benachbarte Felder gleicher Farbe zu langen Strichen zusammen</span><span lang="en">Converts the picture to the game’s colour palette and merges neighbouring cells of the same colour into long strokes</span></li>
-      <li><span lang="de">Vergleicht mehrere Farbreihenfolgen und nimmt den Plan mit den wenigsten Mausschritten; große Hintergründe füllt ein breiter Pinsel</span><span lang="en">Compares several colour orders and takes the plan with the fewest mouse steps; a wide brush fills large backgrounds</span></li>
-      <li><span lang="de">Vergleicht das fertige Bild per Screenshot mit dem Plan und bessert fehlende Stellen nach</span><span lang="en">Compares the finished painting with the plan using a screenshot and repairs missed spots</span></li>
-      <li><span lang="de">Lässt sich jederzeit anhalten und macht auch nach einem Neustart an derselben Stelle weiter</span><span lang="en">Can be paused at any time and continues from the same spot, even after a restart</span></li>
-    </ul>
-    <ul class="tags"><li>Python</li><li>Tkinter</li><li>Pillow</li><li>Windows API</li></ul>
-    <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Das Programm nutzt nur Maus, Tastatur und Screenshots, es greift nicht in das Spiel ein. Ob ein Server solche Hilfen erlaubt, muss man vorher prüfen.</span><span lang="en">Built with the help of Claude Code. The program only uses mouse, keyboard and screenshots and does not touch the game itself. Check first whether a server allows such tools.</span></p>
-    <div class="links"><a class="primary" href="https://github.com/aurevic279-a11y/rust-painter" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
-  </div>
-</article>
+  <article class="project split" id="dailyface">
+    <div>
+    <div class="head">
+      <h2>DailyFace</h2>
+      <p><span lang="de">Jeden Tag ein Webcam-Foto, daraus wird ein Zeitraffer. Das Programm richtet jedes Bild an den Augen aus.</span><span lang="en">One webcam photo a day becomes a timelapse. The program aligns every picture by the eyes.</span></p>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/portfolio/tree/main/dailyface" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Läuft im Hintergrund und öffnet das Kamerafenster nur, wenn das Foto des Tages noch fehlt</span><span lang="en">Runs in the background and only opens the camera window if today’s photo is still missing</span></li>
+          <li><span lang="de">OpenCV findet Gesicht und Augen; sind die Augen erkannt, löst das Programm nach einem kurzen Countdown selbst aus</span><span lang="en">OpenCV finds the face and eyes; once the eyes are detected, the program takes the photo itself after a short countdown</span></li>
+          <li><span lang="de">Jedes Foto wird so gedreht, skaliert und verschoben, dass die Augen immer auf denselben zwei Punkten liegen</span><span lang="en">Every photo is rotated, scaled and shifted so that the eyes always land on the same two points</span></li>
+          <li><span lang="de">Ein zweites Skript erzeugt daraus ein Video mit weichen Übergängen und eine Collage</span><span lang="en">A second script turns them into a video with soft transitions and a collage</span></li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Alle Fotos bleiben auf dem eigenen PC. Das Bild zeigt gezeichnete Beispielgesichter.</span><span lang="en">Built with the help of Claude Code. All photos stay on your own PC. The picture shows drawn sample faces.</span></p>
+      </details>
+    </div>
+    </div>
+    <div class="stage">
+      <div class="d-pair">
+        <figure><svg id="d-raw" viewBox="-100 -84 200 168" role="img" aria-label="Demo"></svg><figcaption><span lang="de">Aufgenommen</span><span lang="en">As taken</span></figcaption></figure>
+        <figure><svg id="d-fix" viewBox="-100 -84 200 168" role="img" aria-label="Demo"></svg><figcaption><span lang="de">Ausgerichtet</span><span lang="en">Aligned</span></figcaption></figure>
+        <p class="d-day" id="d-day"></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="project split" id="rustpainter">
+    <div>
+    <div class="head">
+      <h2>Rust Painter</h2>
+      <p><span lang="de">Malt ein beliebiges Bild auf ein Schild im Spiel Rust, indem es die Maus steuert. Hier läuft ein echter Malplan des Programms ab.</span><span lang="en">Paints any picture onto a sign in the game Rust by controlling the mouse. This replays a real stroke plan of the program.</span></p>
+    </div>
+    <div class="foot">
+      <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/rust-painter" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <details>
+        <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
+        <ul class="points">
+          <li><span lang="de">Rechnet das Bild auf die Farbpalette des Spiels um und fasst benachbarte Felder gleicher Farbe zu langen Strichen zusammen</span><span lang="en">Converts the picture to the game’s colour palette and merges neighbouring cells of the same colour into long strokes</span></li>
+          <li><span lang="de">Vergleicht mehrere Farbreihenfolgen und nimmt den Plan mit den wenigsten Mausschritten; große Hintergründe füllt ein breiter Pinsel</span><span lang="en">Compares several colour orders and takes the plan with the fewest mouse steps; a wide brush fills large backgrounds</span></li>
+          <li><span lang="de">Vergleicht das fertige Bild per Screenshot mit dem Plan und bessert fehlende Stellen nach</span><span lang="en">Compares the finished painting with the plan using a screenshot and repairs missed spots</span></li>
+          <li><span lang="de">Lässt sich jederzeit anhalten und macht auch nach einem Neustart an derselben Stelle weiter</span><span lang="en">Can be paused at any time and continues from the same spot, even after a restart</span></li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Tkinter</li><li>Pillow</li><li>Windows API</li></ul>
+        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Das Programm nutzt nur Maus, Tastatur und Screenshots, es greift nicht in das Spiel ein. Ob ein Server solche Hilfen erlaubt, muss man vorher prüfen.</span><span lang="en">Built with the help of Claude Code. The program only uses mouse, keyboard and screenshots and does not touch the game itself. Check first whether a server allows such tools.</span></p>
+      </details>
+    </div>
+    </div>
+    <div class="stage"><div class="p-box"><canvas id="p-demo" role="img" aria-label="Demo"></canvas><div class="p-bar"><i id="p-bar"></i></div><p class="cap num" id="p-info">&nbsp;</p></div></div>
+  </article>
+
+  <section class="extra">
+    <div><h3><span lang="de">Server und Netzwerk</span><span lang="en">Servers and networking</span></h3><p><span lang="de">Eigene VPN-Knoten (VLESS/Reality) mit Docker und Marzban auf gemieteten Linux-Servern: Einrichtung, Betrieb und Fehlerdiagnose.</span><span lang="en">My own VPN nodes (VLESS/Reality) with Docker and Marzban on rented Linux servers: setup, operation and troubleshooting.</span></p></div>
+    <div><h3>Tabletop Simulator</h3><p><span lang="de">JSON-Datenbank mit über 1.000 Gegenständen und Lua-Skripte für Beute und Balancing in einer RPG-Kampagne.</span><span lang="en">JSON database with more than 1,000 items and Lua scripts for loot and balancing in an RPG campaign.</span></p></div>
+    <p class="end"><span lang="de">Ich erkläre gern im Gespräch, wie die Projekte aufgebaut sind und welche Entscheidungen ich dabei getroffen habe.</span><span lang="en">I am happy to explain in an interview how the projects are built and which decisions I made along the way.</span></p>
+  </section>
+</main>
+
 </div>
-
-<h2><span lang="de">Weitere Erfahrung</span><span lang="en">Other experience</span></h2>
-<div class="more">
-  <div class="card"><div class="body">
-    <h3><span lang="de">Server &amp; Netzwerk</span><span lang="en">Servers &amp; networking</span></h3>
-    <p><span lang="de">Eigene VPN-Knoten (VLESS/Reality) mit Docker und Marzban auf gemieteten Linux-VPS: Einrichtung, Betrieb und Fehlerdiagnose.</span><span lang="en">My own VPN nodes (VLESS/Reality) with Docker and Marzban on rented Linux servers: setup, operation and troubleshooting.</span></p>
-  </div></div>
-  <div class="card"><div class="body">
-    <h3>Tabletop Simulator</h3>
-    <p><span lang="de">JSON-Datenbank mit über 1.000 Gegenständen, Lua-Skripte für die Beuteverteilung und das Balancing von Aufträgen in einer RPG-Kampagne.</span><span lang="en">JSON database with more than 1,000 items, Lua scripts for loot distribution and quest balancing in an RPG campaign.</span></p>
-  </div></div>
-</div>
-
-<footer>
-  <span lang="de">Ich erkläre gern im Gespräch, wie die Projekte aufgebaut sind und welche Entscheidungen ich dabei getroffen habe.</span><span lang="en">I am happy to explain in an interview how the projects are built and which decisions I made along the way.</span>
-</footer>
-
-</div>
-<script>
-  (function () {
-    var root = document.documentElement, buttons = document.querySelectorAll('.langs button'), images = document.querySelectorAll('img[data-en]');
-    images.forEach(function (i) { i.dataset.de = i.alt; });
-    function show(lang) {
-      root.lang = lang;
-      document.title = (lang === 'en' ? 'Project portfolio' : 'Projektportfolio') + ' – Maksym Kobzar';
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
-      images.forEach(function (i) { i.alt = i.dataset[lang]; });
-    }
-    buttons.forEach(function (b) { b.addEventListener('click', function () {
-      show(b.dataset.lang);
-      try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
-    }); });
-    show(root.lang);
-  })();
-</script>
 </body>
 </html>
