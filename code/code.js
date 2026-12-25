@@ -7,7 +7,7 @@ const PROJECTS = {
   'golem-age': { name: 'GolemAge', about: 'The game consists of 48 JavaScript modules. These are the most interesting ones; the comments are in Russian.', base: '/golem-age/js/', files: ['net.js', 'world.js', 'golems.js', 'logistics.js', 'power.js', 'research.js', 'factions.js', 'combat.js', 'sprites3d.js', 'save.js'] },
   blokopad: { name: 'Blokopad', about: 'The whole game is one HTML file, including the online duel.', base: '/blokopad/', files: ['index.html'] },
   dailyface: { name: 'DailyFace', about: 'Python and OpenCV. The alignment by the eyes is the function align in common.py.', base: '/dailyface/', files: ['common.py', 'daily_selfie.py', 'make_timelapse.py', 'i18n.py', 'tests/test_dailyface.py', 'README.md'] },
-  portfolio: { name: 'This site', about: 'The live parts of this portfolio, written without a framework.', base: '/', files: ['home/arc.js', 'home/trader.js', 'home/demos.js', 'trading/forecast.js', 'trading/machine.js', 'trading/replay.js', 'api/live.js'] },
+  portfolio: { name: 'This site', about: 'The live parts of this portfolio, written without a framework.', base: '/', files: ['home/arc.js', 'home/trader.js', 'home/demos.js', 'trading/forecast.js', 'trading/machine.js', 'api/live.js'] },
 };
 const WORDS = { js: 'async await break case catch class const continue default delete do else export extends false finally for from function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while yield', py: 'and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return self True try while with yield' };
 

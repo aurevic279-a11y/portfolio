@@ -66,24 +66,20 @@
 
 <section id="gold">
   <h2>Gold: live forecast</h2>
-  <p class="sub">A program that analyses gold on its own. Every hour it goes through the chart step by step, as shown below, adds the economic data and says where the price is heading. Next forecast in <b class="count" id="g-next">–</b>.</p>
+  <p class="sub">A program that analyses gold on its own. Every hour it analyses the chart, adds the economic data and says where the price is heading. The chart shows everything it sees right now. Next forecast in <b class="count" id="g-next">–</b>.</p>
   <div class="goldtop">
     <div><span class="label">Gold price now</span><div class="price"><span id="g-px">–</span><small id="g-ch"></small></div><span class="label" id="g-range"></span></div>
     <div id="g-call" class="call"></div>
   </div>
-  <div class="panel"><div id="g-steps" class="ta-box"></div><div id="g-chart" class="chart"></div></div>
+  <div class="panel ta-panel"><div id="g-chips"></div><div id="g-chart"></div><div id="g-slider"></div></div>
+  <div id="g-details" class="ta-details"></div>
 
   <h3 class="gap">How a forecast is made</h3>
   <p class="sub">The charts give the direction, the usual movement gives the range, and the fundamentals show whether the big picture agrees. All numbers are from right now.</p>
   <div class="machine" id="machine"></div>
 
   <h3 class="gap">And did it come true?</h3>
-  <p class="sub">The replay shows the last ten weekdays, one forecast a day, hits and misses alike. The blue area is what the program expected. The line is what gold really did.</p>
-  <div class="panel replay">
-    <div class="r-head"><b id="r-date">–</b><span id="r-state" role="status"></span></div>
-    <canvas id="r-canvas" role="img" aria-label="Replay of a past gold forecast"></canvas>
-    <div class="r-days" id="r-days" role="group" aria-label="Choose a day"></div>
-  </div>
+  <p class="sub">Pull the slider in the chart back to see single forecasts. Taken together, they look like this:</p>
   <div class="proof">
     <div class="panel pad score"><strong id="p-range">–</strong><p><b>Price stayed in the predicted range</b><span id="p-range-n"></span></p><div id="p-days" role="img"></div></div>
     <div class="panel pad score"><strong id="p-levels">–</strong><p><b>Strongest price levels held</b><span id="p-levels-n"></span></p></div>

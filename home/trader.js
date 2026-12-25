@@ -31,6 +31,7 @@ function draw(part) {
   if (part === 'strategies' && data.strategies) { board(); trades(); }
   if (part === 'gold' && data.gold) gold();
   if (part === 'proof' && data.proof) proof();
+  if (part === 'history' && data.history) view?.past(data.history.list);
   status();
 }
 
@@ -45,16 +46,16 @@ function price() {
 let view = null;
 function gold() {
   const g = data.gold, c = g.call, up = c.side > 0;
-  view ||= forecast($('t-gold'), $('t-steps'), { height: () => 330, hours: W => (W < 420 ? 96 : 168) });
-  view.set(g); if (data.price) view.price(data.price.px);
+  view ||= forecast($('t-gold'), { chips: $('t-chips'), slider: $('t-slider') }, { height: () => 370, past: W => (W < 420 ? 52 : 96), ahead: W => (W < 420 ? 26 : 32) });
+  view.set(g); if (data.history) view.past(data.history.list); if (data.price) view.price(data.price.px);
   $('t-say').className = up ? 'up' : 'down';
   $('t-say').textContent = (up ? '↗ ' + t('Eher steigend', 'Rather rising') : '↘ ' + t('Eher fallend', 'Rather falling')) + (c.weak ? t(', schwaches Signal', ', weak signal') : '');
 }
 function proof() { const p = data.proof; $('t-hit').textContent = num(p.hit / p.n * 100) + t(' %', '%'); }
 
 function board() {
-  const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, 9), box = $('t-board');
-  $('t-days').textContent = t(`Die besten 9 von ${s.list.length} laufenden Strategien nach ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `The best 9 of ${s.list.length} running strategies after ${Math.floor((s.at - s.started) / 864e5)} days`);
+  const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, 10), box = $('t-board');
+  $('t-days').textContent = t(`Die besten 10 von ${s.list.length} laufenden Strategien nach ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `The best 10 of ${s.list.length} running strategies after ${Math.floor((s.at - s.started) / 864e5)} days`);
   $('t-off').textContent = t(`${s.off} weitere habe ich früher getestet. Sie machten hohe Verluste und sind abgeschaltet.`, `I tested ${s.off} more earlier. They made heavy losses and are switched off.`);
   box.replaceChildren(...L.map((a, i) => {
     const c = a.curve, lo = Math.min(...c, s.start), hi = Math.max(...c, s.start), d = c.map((v, k) => (k ? 'L' : 'M') + (k / (c.length - 1) * 120).toFixed(1) + ' ' + (3 + (hi - v) / (hi - lo || 1) * 24).toFixed(1)).join('');
@@ -69,7 +70,7 @@ function trades() {
 
 export function start() {
   whileVisible($('trader'), () => {
-    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price')), every(3_600_000, () => load('proof')), every(1000, () => { $('t-next').textContent = untilNext(); })];
+    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price')), every(3_600_000, () => load('proof')), every(1_800_000, () => load('history')), every(1000, () => { $('t-next').textContent = untilNext(); })];
     return () => stops.forEach(s => s());
   });
   document.addEventListener('languagechange', () => Object.keys(data).forEach(draw));

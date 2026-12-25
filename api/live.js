@@ -5,10 +5,10 @@
 // and lets the CDN cache the answer. However many people watch the page, each CDN region asks
 // the server at most once per cache period.
 //
-// GET /api/live?part=strategies | gold | price | proof
+// GET /api/live?part=strategies | gold | price | proof | history
 
-const TTL = { strategies: 60, gold: 60, price: 5, proof: 3600 }; // seconds in the CDN cache
-const SOURCE = { strategies: '/api/state', gold: '/api/gold', price: '/api/gold-live', proof: '/api/gold-arch' };
+const TTL = { strategies: 60, gold: 60, price: 5, proof: 3600, history: 1800 }; // seconds in the CDN cache
+const SOURCE = { strategies: '/api/state', gold: '/api/gold', price: '/api/gold-live', proof: '/api/gold-arch', history: '/api/gold-arch' };
 
 const round = (v, d = 2) => (Number.isFinite(v) ? +v.toFixed(d) : null);
 
@@ -63,7 +63,11 @@ const FIGURES = {
   'Двойная вершина': 'double_top', 'Двойное дно': 'double_bottom', 'Голова и плечи': 'head_shoulders', 'Перевёрнутая голова и плечи': 'inverse_head_shoulders',
   'Восходящий треугольник': 'triangle', 'Нисходящий треугольник': 'triangle', 'Симметричный треугольник': 'triangle', 'Восходящий клин': 'wedge', 'Нисходящий клин': 'wedge', 'Бычий флаг': 'flag', 'Медвежий флаг': 'flag',
 };
-const BARS = 280;
+const BARS = 320;
+
+// Trend lines and chart patterns, for the live chart and for earlier forecasts
+const line = l => ({ t1: l.t1, pts: l.pts || [], now: l.now, perH: round(l.perH, 5), touch: l.touch });
+const figure = f => ({ k: FIGURES[f.name], dir: f.dir, pts: f.pts, edges: f.lines });
 
 export function trimGold(g) {
   const v = g.view, m = v.modes.ta;
@@ -72,9 +76,8 @@ export function trimGold(g) {
   const f = g.ctx.fund, strongest = g.bt.lv[5];
   return {
     at: g.updated, ok: g.status === 'работает', px: v.px, ft: v.ft, // ft: full hour the forecast starts from
-    bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50), macd: v.macd.slice(-2), sig: v.sig.slice(-2), rsi: v.rsi,
-    lines: v.lines.map(l => ({ side: l.s, t1: l.t1, pts: l.pts, now: l.now, perH: l.perH, touch: l.touch })), // trend lines
-    figs: v.figs.filter(f => FIGURES[f.name]).map(f => ({ k: FIGURES[f.name], dir: f.dir, pts: f.pts, neck: f.neck, tgt: f.tgt, conf: !!f.conf })), // chart patterns
+    bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50), macd: tail(v.macd), sig: tail(v.sig), rsi: v.rsi,
+    lines: v.lines.map(line), figs: v.figs.filter(f => FIGURES[f.name]).map(figure),
     sup: v.sup.filter(l => l.p < v.px).slice(0, 3).map(level), res: v.res.filter(l => l.p > v.px).slice(0, 3).map(level),
     range: v.cone, // price corridor in 6/12/24/48 hours: [p10, p25, p50, p75, p90]
     call: { side: m.sc.side, total: m.sc.total, target: m.sc.tgt, invalid: m.sc.inv, byTf: m.sc.dirs, weak: !!m.sc.weak, main: m.sc.main }, // main: expected path as [hours, price]
@@ -93,23 +96,30 @@ export function trimPrice(p) {
 }
 
 // How often the price stayed inside the range that was predicted 24 hours earlier
-export async function trimProof({ list }, get) {
+export function trimProof({ list }) {
   const done = list.filter(x => typeof x.o?.in24 === 'boolean');
   const days = new Map(); // all forecasts of a day (one every 4 hours) count
   for (const x of done) { const k = new Date(x.t).toISOString().slice(0, 10), d = days.get(k) || { t: x.t, hit: 0, n: 0 }; d.n++; d.hit += x.o.in24; days.set(k, d); }
-  // For the replay: one forecast a day (12:00 UTC), the last ten weekdays without a gap, hits and misses alike
-  const noon = done.filter(x => { const d = new Date(x.t); return d.getUTCHours() === 12 && d.getUTCDay() % 6 !== 0; }).slice(-10);
-  const replay = await Promise.all(noon.map(async x => {
-    const { rec, bars } = await get('/api/gold-arch?t=' + x.t), close = b => round(b[4]);
-    return { t: x.t, px: rec.px, before: bars.filter(b => b[0] < x.t).slice(-30).map(close), after: bars.filter(b => b[0] >= x.t).slice(0, 24).map(close), cone: { 6: rec.cone[6], 12: rec.cone[12], 24: rec.cone[24] }, ok: x.o.in24 };
-  }));
   return {
-    replay, at: Date.now(), from: done[0].t, hit: done.filter(x => x.o.in24).length, n: done.length,
+    at: Date.now(), from: done[0].t, hit: done.filter(x => x.o.in24).length, n: done.length,
     days: [...days.values()].slice(-30),
   };
 }
 
-const TRIM = { strategies: trimStrategies, gold: trimGold, price: trimPrice, proof: trimProof };
+// The forecasts of the last days with everything the program saw at that time. Three requests at once, to go easy on the server.
+export async function trimHistory({ list }, get) {
+  const todo = list.slice(-36).map(x => x.t), out = [];
+  const zone = z => ({ p: z.p, half: z.half });
+  await Promise.all([1, 2, 3].map(async () => {
+    for (let t; (t = todo.shift()); ) {
+      const { rec: r } = await get('/api/gold-arch?t=' + t), m = r.m.ta, goal = (m.main || []).findIndex(q => q[1] === m.tgt);
+      if (r.cone && m.main) out.push({ t, px: r.px, sup: r.sup.slice(0, 2).map(zone), res: r.res.slice(0, 2).map(zone), lines: r.lines.map(line), figs: r.figs.filter(f => FIGURES[f.name]).map(figure), cone: r.cone, call: { side: m.side, target: m.tgt, byTf: m.dirs, main: goal > 0 ? m.main.slice(0, goal + 1) : m.main } });
+    }
+  }));
+  return { at: Date.now(), list: out.sort((a, b) => a.t - b.t) };
+}
+
+const TRIM = { strategies: trimStrategies, gold: trimGold, price: trimPrice, proof: trimProof, history: trimHistory };
 
 const json = (body, status, cache) => new Response(JSON.stringify(body), {
   status,

@@ -1,10 +1,9 @@
 import { describe, GROUPS } from './strategies.js';
 import { API } from './api.js';
 import { machine } from './machine.js';
-import { replay } from './replay.js';
 import { forecast, untilNext } from './forecast.js';
 
-const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000, proof: 3_600_000 };
+const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000, proof: 3_600_000, history: 1_800_000 };
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -68,6 +67,7 @@ function render(part) {
   if (part === 'gold') gold();
   if (part === 'price') price();
   if (part === 'proof') proof();
+  if (part === 'history') goldChart.view?.past(data.history.list);
 }
 
 // ---------- overview ----------
@@ -174,27 +174,15 @@ function proof() {
   $('p-range-n').textContent = `${num(p.hit)} of ${num(p.n)} 24-hour forecasts since ${date(p.from)}`;
   $('p-days').setAttribute('aria-label', 'Share of correct forecasts on each of the last 30 days');
   $('p-days').replaceChildren(...p.days.map(d => { const i = el('i', { title: `${date(d.t)}: ${d.hit} of ${d.n}` }); i.style.height = d.hit / d.n * 100 + '%'; return i; }));
-  if (!p.replay?.length || proof.done) return; proof.done = true;
-  const buttons = p.replay.map((f, i) => el('button', { type: 'button', class: f.ok ? 'hit' : 'miss' }, el('i', {}, f.ok ? '✓' : '✗'), new Date(f.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
-  const show = replay($('r-canvas'), p.replay, {
-    height: innerWidth < 640 ? 240 : 320, words: () => ({ now: 'Forecast', later: '24 h later' }),
-    onChange: (f, i, finished) => {
-      buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      $('r-date').textContent = `Forecast of ${date(f.t)}: $${num(f.cone[24][0])} to $${num(f.cone[24][4])}`;
-      $('r-state').className = finished ? (f.ok ? 'up' : 'down') : ''; $('r-state').textContent = finished ? (f.ok ? '✓ Came true: ' : '✗ Missed: ') + usd(f.after.at(-1)) : 'Waiting for the result…';
-    },
-  });
-  buttons.forEach((b, i) => b.addEventListener('click', () => show.show(i)));
-  $('r-days').replaceChildren(...buttons);
 }
 
 function goldChart() {
-  goldChart.view ||= forecast($('g-chart'), $('g-steps'), {
-    height: W => (W < 520 ? 380 : 540), hours: W => (W < 520 ? 120 : 264),
+  goldChart.view ||= forecast($('g-chart'), { chips: $('g-chips'), slider: $('g-slider'), details: $('g-details') }, {
+    height: W => (W < 520 ? 400 : 560), past: W => (W < 520 ? 60 : 160), ahead: W => (W < 520 ? 28 : 38),
     tip: (e, b, a20, a50) => showTip(e, [el('b', {}, usd(b[4], 2)), el('span', {}, stamp(b[0])), el('span', {}, `Open ${num(b[1], 2)}, high ${num(b[2], 2)}, low ${num(b[3], 2)}`), el('span', {}, `EMA 20 ${num(a20, 2)}, EMA 50 ${num(a50, 2)}`)]),
     leave: hideTip,
   });
-  goldChart.view.set(data.gold); if (data.price) goldChart.view.price(data.price.px);
+  goldChart.view.set(data.gold); if (data.history) goldChart.view.past(data.history.list); if (data.price) goldChart.view.price(data.price.px);
 }
 
 // ---------- start ----------
