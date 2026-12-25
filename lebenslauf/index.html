@@ -27,28 +27,29 @@
   <nav class="tabs" aria-label="Seiten / Pages"><a href="../"><span lang="de">Projekte</span><span lang="en">Projects</span></a><a href="../lebenslauf/" aria-current="page"><span lang="de">Lebenslauf</span><span lang="en">CV</span></a></nav>
   <nav class="toc" aria-label="Lebenslauf / CV" style="--n:2">
     <a href="#profil"><span lang="de">Profil</span><span lang="en">Profile</span></a>
-    <a href="#werdegang"><span lang="de">Werdegang</span><span lang="en">Career</span></a>
-    <a href="#bildung"><span lang="de">Bildung</span><span lang="en">Education</span></a>
-    <a href="#kenntnisse"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+    <a href="#werdegang"><span lang="de">Werdegang und Bildung</span><span lang="en">Career and education</span></a>
+    <a href="#kenntnisse"><span lang="de">Kenntnisse und Sprachen</span><span lang="en">Skills and languages</span></a>
     <a href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
-    <a href="#sprachen"><span lang="de">Sprachen und Interessen</span><span lang="en">Languages and interests</span></a>
     <span class="mark" id="mark"></span>
   </nav>
   <div class="langs" role="group" aria-label="Sprache / Language" style="--n:3"><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="en">English</button></div>
-  <div style="--n:4"><button type="button" class="btn" id="print"><span lang="de">Drucken oder als PDF</span><span lang="en">Print or save as PDF</span></button></div>
+  <div style="--n:4"><a class="btn main" id="pdf" href="#" role="button"><span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span></a></div>
 </header>
 
 <main>
   <section id="profil"><div class="cv-hero">
-    <div class="cv-photo"><img src="foto.jpg" alt="Maksym Kobzar" width="600" height="720"></div>
-    <div><h2>Maksym Kobzar</h2><p class="role" id="role">&nbsp;</p><p id="summary"></p></div>
-    <dl class="cv-facts" id="facts"></dl>
+    <div class="cv-photo"><img id="photo" alt="Maksym Kobzar" width="600" height="720" src="foto.jpg"></div>
+    <div><h2>Maksym Kobzar</h2><p class="role" id="role">&nbsp;</p><p id="summary"></p><dl class="cv-facts" id="facts"></dl></div>
   </div></section>
-  <section id="werdegang"><h2><span lang="de">Werdegang</span><span lang="en">Career</span></h2><div class="cv-path"><span id="path"></span><div id="career" style="display:contents"></div></div></section>
-  <section id="bildung"><h2><span lang="de">Bildung</span><span lang="en">Education</span></h2><div class="cv-path" id="education"></div></section>
-  <section id="kenntnisse"><h2><span lang="de">Kenntnisse</span><span lang="en">Skills</span></h2><div class="cv-skills" id="skills"></div></section>
-  <section id="projekte"><h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2><div class="cv-cards" id="projects"></div></section>
-  <section id="sprachen"><h2><span lang="de">Sprachen und Interessen</span><span lang="en">Languages and interests</span></h2><div class="cv-langs" id="languages"></div><div id="interests" style="margin-top:22px"></div>
+  <section id="werdegang" class="cv-two">
+    <div><h2><span lang="de">Werdegang</span><span lang="en">Career</span></h2><div class="cv-path"><span class="line"></span><div id="career" class="cv-steps"></div></div></div>
+    <div><h2><span lang="de">Bildung</span><span lang="en">Education</span></h2><div class="cv-path"><span class="line"></span><div id="education" class="cv-steps"></div></div></div>
+  </section>
+  <section id="kenntnisse" class="cv-two">
+    <div><h2><span lang="de">Kenntnisse</span><span lang="en">Skills</span></h2><div class="cv-skills" id="skills"></div></div>
+    <div><h2><span lang="de">Sprachen</span><span lang="en">Languages</span></h2><div class="cv-langs" id="languages"></div><h2 class="next"><span lang="de">Interessen</span><span lang="en">Interests</span></h2><div id="interests"></div></div>
+  </section>
+  <section id="projekte"><h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2><div class="cv-cards" id="projects"></div>
     <p class="cv-end"><span lang="de">Stand</span><span lang="en">As of</span>: <span id="updated"></span>. <span lang="de">Meine Kontaktdaten stehen in den Bewerbungsunterlagen.</span><span lang="en">My contact details are in my application documents.</span></p></section>
 </main>
 

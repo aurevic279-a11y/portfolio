@@ -12,6 +12,9 @@ const step = x => el('article', { class: 'cv-step' }, el('time', {}, [say(x.from
 
 function draw() {
   if (!cv) return;
+  const file = name => `${name}?v=${cv.updated}-${cv.version || 1}`, img = $('photo'); // the version makes browsers load a replaced file
+  if (cv.photo && !img.src.endsWith(file(cv.photo))) img.src = file(cv.photo);
+  $('pdf').href = cv.pdf ? file(cv.pdf) : '#'; if (cv.pdf) { $('pdf').target = '_blank'; $('pdf').rel = 'noopener'; }
   $('role').textContent = say(cv.role); $('summary').textContent = say(cv.summary);
   $('facts').replaceChildren(...cv.facts.map(f => el('div', {}, el('dt', {}, say(f.label)), el('dd', {}, say(f.value)))));
   $('career').replaceChildren(...cv.career.map(step)); $('education').replaceChildren(...cv.education.map(step));
@@ -28,7 +31,8 @@ function show(lang) {
   buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); draw(); mark();
 }
 buttons.forEach(b => b.addEventListener('click', () => { show(b.dataset.lang); try { localStorage.setItem('lang', b.dataset.lang); } catch { /* private mode */ } }));
-$('print').addEventListener('click', () => print());
+// The button opens the PDF that belongs to the CV. As long as none is stored, this page itself is printed.
+$('pdf').addEventListener('click', e => { if (!cv?.pdf) { e.preventDefault(); print(); } });
 
 // ---------- entrance and table of contents ----------
 const parts = [...document.querySelectorAll('main > section')], links = parts.map(p => document.querySelector(`.toc a[href="#${p.id}"]`));
@@ -38,8 +42,7 @@ function mark() {
   const end = innerHeight + scrollY >= root.scrollHeight - 4, i = end ? parts.length - 1 : Math.max(0, parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .4)), a = links[i];
   links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true');
   $('mark').style.transform = `translateY(${a.offsetTop + (a.offsetHeight - 24) / 2}px)`;
-  const line = $('path'), box = line.parentElement.getBoundingClientRect(); // the line of the career grows while you scroll
-  line.style.transform = `scaleY(${Math.max(0, Math.min(1, (innerHeight * .72 - box.top) / box.height))})`;
+  for (const line of document.querySelectorAll('.cv-path .line')) { const box = line.parentElement.getBoundingClientRect(); line.style.transform = `scaleY(${Math.max(0, Math.min(1, (innerHeight * .8 - box.top) / box.height))})`; } // the lines grow while you scroll
 }
 let queued = false;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });

@@ -189,9 +189,8 @@ function proof() {
 }
 
 function goldChart() {
-  goldChart.view ||= forecast($('g-chart'), {
-    candles: true, height: W => (W < 520 ? 320 : 430), past: W => (W < 520 ? 24 : 60),
-    words: () => ({ target: 'Target', hours: h => `+${h} h`, label: g => `Gold price and forecast: ${g.call.side > 0 ? 'rather rising' : 'rather falling'}, target ${usd(g.call.target)}` }),
+  goldChart.view ||= forecast($('g-chart'), $('g-steps'), {
+    height: W => (W < 520 ? 380 : 540), hours: W => (W < 520 ? 120 : 264),
     tip: (e, b, a20, a50) => showTip(e, [el('b', {}, usd(b[4], 2)), el('span', {}, stamp(b[0])), el('span', {}, `Open ${num(b[1], 2)}, high ${num(b[2], 2)}, low ${num(b[3], 2)}`), el('span', {}, `EMA 20 ${num(a20, 2)}, EMA 50 ${num(a50, 2)}`)]),
     leave: hideTip,
   });

@@ -1,56 +1,176 @@
 {
   "updated": "2026-12-23",
+  "version": 1,
+  "photo": "foto.jpg",
+  "pdf": null,
   "role": { "de": "Softwareentwickler · Full-Stack, Web & Mobile", "en": "Software developer · full stack, web & mobile" },
-  "summary": {
-    "de": "Bachelor im Bereich Handel und Management. Ich programmiere seit 2017, zuerst C++, dann AutoHotkey und Python, seit 2022 auch mit KI. Seit 2018 baue ich PCs, richte Windows für mich und andere ein und betreibe eigene Linux-Server. Ich lerne schnell und arbeite gern im Büro oder remote.",
-    "en": "Bachelor’s degree in trade and management. I have been programming since 2017, first C++, then AutoHotkey and Python, and since 2022 also with AI. Since 2018 I have been building PCs, setting up Windows for myself and others and running my own Linux servers. I learn fast and enjoy working in an office or remotely."
-  },
+  "summary": { "de": "Bachelor im Bereich Handel und Management. Ich programmiere seit 2017, zuerst C++, dann AutoHotkey und Python, seit 2022 auch mit KI. Seit 2018 baue ich PCs, richte Windows für mich und andere ein und betreibe eigene Linux-Server. Ich lerne schnell und arbeite gern im Büro oder remote.", "en": "Bachelor’s degree in trade and management. I have been programming since 2017, first C++, then AutoHotkey and Python, and since 2022 also with AI. Since 2018 I have been building PCs, setting up Windows for myself and others and running my own Linux servers. I learn fast and enjoy working in an office or remotely." },
   "facts": [
-    { "label": { "de": "Programmiert seit", "en": "Programming since" }, "value": "2017" },
-    { "label": { "de": "Abschluss", "en": "Degree" }, "value": { "de": "Bachelor, 240 ECTS", "en": "Bachelor, 240 ECTS" } },
-    { "label": { "de": "Arbeitserlaubnis", "en": "Work permit" }, "value": { "de": "vorhanden", "en": "yes, for Germany" } },
-    { "label": { "de": "Arbeitsort", "en": "Location" }, "value": { "de": "Büro oder remote, Umzug gern", "en": "office or remote, happy to move" } }
+    {
+      "label": { "de": "Programmiert seit", "en": "Programming since" },
+      "value": "2017"
+    },
+    {
+      "label": { "de": "Abschluss", "en": "Degree" },
+      "value": { "de": "Bachelor, 240 ECTS", "en": "Bachelor, 240 ECTS" }
+    },
+    {
+      "label": { "de": "Arbeitserlaubnis", "en": "Work permit" },
+      "value": { "de": "vorhanden", "en": "yes, for Germany" }
+    },
+    {
+      "label": { "de": "Arbeitsort", "en": "Location" },
+      "value": { "de": "Büro oder remote, Umzug gern", "en": "office or remote, happy to move" }
+    }
   ],
   "career": [
     {
-      "from": "08/2025", "to": { "de": "heute", "en": "today" },
+      "from": "08/2025",
+      "to": { "de": "heute", "en": "today" },
       "title": { "de": "Eigene Softwareprojekte und Selbststudium", "en": "Own software projects and self-study" },
       "text": { "de": "Web-Anwendungen, Datenauswertung mit KI und Browserspiele; dazu Python, JavaScript/Node.js, SQL und Linux.", "en": "Web applications, data analysis with AI and browser games, along with Python, JavaScript/Node.js, SQL and Linux." }
     },
-    { "from": "09/2024", "to": "07/2025", "title": { "de": "Sprachkurs Deutsch B2", "en": "German course, level B2" } },
-    { "from": "03/2023", "to": "02/2024", "title": { "de": "Sprachkurs Deutsch B1", "en": "German course, level B1" }, "text": { "de": "Abschluss: B1-Zertifikat (g.a.s.t.)", "en": "Completed with the B1 certificate (g.a.s.t.)" } }
+    {
+      "from": "09/2024",
+      "to": "07/2025",
+      "title": { "de": "Sprachkurs Deutsch B2", "en": "German course, level B2" }
+    },
+    {
+      "from": "03/2023",
+      "to": "02/2024",
+      "title": { "de": "Sprachkurs Deutsch B1", "en": "German course, level B1" },
+      "text": { "de": "Abschluss: B1-Zertifikat (g.a.s.t.)", "en": "Completed with the B1 certificate (g.a.s.t.)" }
+    }
   ],
   "education": [
     {
-      "from": "09/2021", "to": "06/2025",
+      "from": "09/2021",
+      "to": "06/2025",
       "title": "Bachelor of Business, Trade and Exchange Activities",
       "place": { "de": "Nationale Taras-Schewtschenko-Universität Luhansk, Sitz Poltava", "en": "Luhansk Taras Shevchenko National University, based in Poltava" },
       "text": { "de": "Programm Warenkunde und Zollexpertise, Vollzeit, ab 2023 online. 240 ECTS, Ø 79,8 von 100 (ca. 2,2), anabin H+.", "en": "Programme in commodity science and customs expertise, full time, online from 2023. 240 ECTS, average 79.8 of 100, listed as H+ in anabin." }
     },
-    { "from": "2016", "to": "2021", "title": { "de": "Sprachgymnasium Nr. 36", "en": "Language-focused secondary school No. 36" }, "place": "Luhansk" },
-    { "from": "2010", "to": "2016", "title": { "de": "Grund- und Mittelschule Nr. 1", "en": "Primary and middle school No. 1" }, "place": "Schtschastja" }
+    {
+      "from": "2016",
+      "to": "2021",
+      "title": { "de": "Sprachgymnasium Nr. 36", "en": "Language-focused secondary school No. 36" },
+      "place": "Luhansk"
+    },
+    {
+      "from": "2010",
+      "to": "2016",
+      "title": { "de": "Grund- und Mittelschule Nr. 1", "en": "Primary and middle school No. 1" },
+      "place": "Schtschastja"
+    }
   ],
   "skills": [
-    { "group": { "de": "KI-Entwicklung", "en": "AI development" }, "items": ["Claude Code", "Prompting", "LLM-APIs", "Groq", "Gemini", "OpenRouter"] },
-    { "group": { "de": "Programmierung", "en": "Programming" }, "items": ["JavaScript", "Node.js", "Python", "SQL", "AutoHotkey", { "de": "C++ (Grundlagen)", "en": "C++ (basics)" }] },
-    { "group": { "de": "Web und Daten", "en": "Web and data" }, "items": ["REST-APIs", "Preact/JSX", "PostgreSQL", "SQLite", "JSON"] },
-    { "group": { "de": "Betrieb", "en": "Operations" }, "items": [{ "de": "Linux-Server", "en": "Linux servers" }, "Docker", "Git", "Tests", "Backups", "Vercel"] },
-    { "group": "Office", "items": ["Word", "Excel", "PowerPoint", "Outlook"] }
+    {
+      "group": { "de": "KI-Entwicklung", "en": "AI development" },
+      "items": [
+        "Claude Code",
+        "Prompting",
+        "LLM-APIs",
+        "Groq",
+        "Gemini",
+        "OpenRouter"
+      ]
+    },
+    {
+      "group": { "de": "Programmierung", "en": "Programming" },
+      "items": [
+        "JavaScript",
+        "Node.js",
+        "Python",
+        "SQL",
+        "AutoHotkey",
+        { "de": "C++ (Grundlagen)", "en": "C++ (basics)" }
+      ]
+    },
+    {
+      "group": { "de": "Web und Daten", "en": "Web and data" },
+      "items": [
+        "REST-APIs",
+        "Preact/JSX",
+        "PostgreSQL",
+        "SQLite",
+        "JSON"
+      ]
+    },
+    {
+      "group": { "de": "Betrieb", "en": "Operations" },
+      "items": [
+        { "de": "Linux-Server", "en": "Linux servers" },
+        "Docker",
+        "Git",
+        "Tests",
+        "Backups",
+        "Vercel"
+      ]
+    },
+    {
+      "group": "Office",
+      "items": [
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "Outlook"
+      ]
+    }
   ],
   "projects": [
-    { "since": { "de": "seit 2025", "en": "since 2025" }, "name": "RefBacker", "link": "../#refbacker", "text": { "de": "Web-Plattform und Telegram Mini App, im Auftrag entwickelt. Node.js, PostgreSQL, Preact, Anmeldung per E-Mail, Telegram und Google, automatisierte Tests, tägliche Backups.", "en": "Web platform and Telegram Mini App, commissioned work. Node.js, PostgreSQL, Preact, sign-in with email, Telegram and Google, automated tests, daily backups." } },
-    { "since": { "de": "seit 10/2026", "en": "since 10/2026" }, "name": "ARC-Deals", "link": "../#arc", "text": { "de": "Prüft rund um die Uhr mehrere Tausend Angebote über eine REST-API und meldet günstige per Telegram.", "en": "Checks several thousand offers around the clock through a REST API and reports the cheap ones via Telegram." } },
-    { "since": { "de": "seit 10/2026", "en": "since 10/2026" }, "name": "GolemAge", "link": "../#golemage", "text": { "de": "Aufbauspiel im Browser: rund 16.000 Zeilen JavaScript ohne Framework, Online-Koop über WebRTC.", "en": "Base-building game in the browser: about 16,000 lines of JavaScript without a framework, online co-op over WebRTC." } },
-    { "since": { "de": "seit 2025", "en": "since 2025" }, "name": { "de": "Eigene Linux-Server", "en": "Own Linux servers" }, "text": { "de": "VPS mit Docker einrichten, einen VPN-Dienst betreiben, Fehler finden.", "en": "Setting up servers with Docker, running a VPN service, troubleshooting." } },
-    { "since": { "de": "seit 2018", "en": "since 2018" }, "name": { "de": "PCs und Windows", "en": "PCs and Windows" }, "text": { "de": "PCs aus Einzelteilen bauen, Windows installieren und einrichten, Treiber- und Hardwareprobleme lösen.", "en": "Building PCs from parts, installing and setting up Windows, solving driver and hardware problems." } },
-    { "since": "2017 – 2022", "name": { "de": "Programmieren im Selbststudium", "en": "Self-taught programming" }, "text": { "de": "Ohne KI: zuerst C++, dann Automatisierung mit AutoHotkey, danach Python.", "en": "Without AI: first C++, then automation with AutoHotkey, then Python." } }
+    {
+      "since": { "de": "seit 2025", "en": "since 2025" },
+      "name": "RefBacker",
+      "link": "../#refbacker",
+      "text": { "de": "Web-Plattform und Telegram Mini App, im Auftrag entwickelt. Node.js, PostgreSQL, Preact, Anmeldung per E-Mail, Telegram und Google, automatisierte Tests, tägliche Backups.", "en": "Web platform and Telegram Mini App, commissioned work. Node.js, PostgreSQL, Preact, sign-in with email, Telegram and Google, automated tests, daily backups." }
+    },
+    {
+      "since": { "de": "seit 10/2026", "en": "since 10/2026" },
+      "name": "ARC-Deals",
+      "link": "../#arc",
+      "text": { "de": "Prüft rund um die Uhr mehrere Tausend Angebote über eine REST-API und meldet günstige per Telegram.", "en": "Checks several thousand offers around the clock through a REST API and reports the cheap ones via Telegram." }
+    },
+    {
+      "since": { "de": "seit 10/2026", "en": "since 10/2026" },
+      "name": "GolemAge",
+      "link": "../#golemage",
+      "text": { "de": "Aufbauspiel im Browser: rund 16.000 Zeilen JavaScript ohne Framework, Online-Koop über WebRTC.", "en": "Base-building game in the browser: about 16,000 lines of JavaScript without a framework, online co-op over WebRTC." }
+    },
+    {
+      "since": { "de": "seit 2025", "en": "since 2025" },
+      "name": { "de": "Eigene Linux-Server", "en": "Own Linux servers" },
+      "text": { "de": "VPS mit Docker einrichten, einen VPN-Dienst betreiben, Fehler finden.", "en": "Setting up servers with Docker, running a VPN service, troubleshooting." }
+    },
+    {
+      "since": { "de": "seit 2018", "en": "since 2018" },
+      "name": { "de": "PCs und Windows", "en": "PCs and Windows" },
+      "text": { "de": "PCs aus Einzelteilen bauen, Windows installieren und einrichten, Treiber- und Hardwareprobleme lösen.", "en": "Building PCs from parts, installing and setting up Windows, solving driver and hardware problems." }
+    },
+    {
+      "since": "2017 – 2022",
+      "name": { "de": "Programmieren im Selbststudium", "en": "Self-taught programming" },
+      "text": { "de": "Ohne KI: zuerst C++, dann Automatisierung mit AutoHotkey, danach Python.", "en": "Without AI: first C++, then automation with AutoHotkey, then Python." }
+    }
   ],
   "languages": [
-    { "name": { "de": "Russisch, Ukrainisch", "en": "Russian, Ukrainian" }, "level": { "de": "Muttersprachen", "en": "native" } },
-    { "name": { "de": "Englisch", "en": "English" }, "level": { "de": "fließend in Wort und Schrift", "en": "fluent, spoken and written" } },
-    { "name": { "de": "Deutsch", "en": "German" }, "level": { "de": "B1-Zertifikat, B2-Kurs abgeschlossen, Vorbereitung auf die B2-Prüfung", "en": "B1 certificate, B2 course completed, preparing for the B2 exam" } }
+    {
+      "name": { "de": "Russisch, Ukrainisch", "en": "Russian, Ukrainian" },
+      "level": { "de": "Muttersprachen", "en": "native" }
+    },
+    {
+      "name": { "de": "Englisch", "en": "English" },
+      "level": { "de": "fließend in Wort und Schrift", "en": "fluent, spoken and written" }
+    },
+    {
+      "name": { "de": "Deutsch", "en": "German" },
+      "level": { "de": "B1-Zertifikat, B2-Kurs abgeschlossen, Vorbereitung auf die B2-Prüfung", "en": "B1 certificate, B2 course completed, preparing for the B2 exam" }
+    }
   ],
   "interests": [
-    { "de": "Programmieren", "en": "Programming" }, { "de": "Aufbau- und Strategiespiele (Factorio)", "en": "Building and strategy games (Factorio)" }, "Counter-Strike", { "de": "Fitnessstudio", "en": "Gym" }, { "de": "Musik", "en": "Music" }
+    { "de": "Programmieren", "en": "Programming" },
+    { "de": "Aufbau- und Strategiespiele (Factorio)", "en": "Building and strategy games (Factorio)" },
+    "Counter-Strike",
+    { "de": "Fitnessstudio", "en": "Gym" },
+    { "de": "Musik", "en": "Music" }
   ]
 }

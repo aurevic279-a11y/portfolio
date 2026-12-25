@@ -59,7 +59,11 @@ const FACTORS = {
   'Направление за 5 и 30 дней': 'direction', 'Ближайшие уровни': 'levels', 'Линии тренда': 'trendlines',
   'Перегрев (RSI)': 'rsi', 'Последняя свеча': 'candle', 'MACD': 'macd', 'Тренд EMA 20/50': 'ema',
 };
-const BARS = 120;
+const FIGURES = {
+  'Двойная вершина': 'double_top', 'Двойное дно': 'double_bottom', 'Голова и плечи': 'head_shoulders', 'Перевёрнутая голова и плечи': 'inverse_head_shoulders',
+  'Восходящий треугольник': 'triangle', 'Нисходящий треугольник': 'triangle', 'Симметричный треугольник': 'triangle', 'Восходящий клин': 'wedge', 'Нисходящий клин': 'wedge', 'Бычий флаг': 'flag', 'Медвежий флаг': 'flag',
+};
+const BARS = 280;
 
 export function trimGold(g) {
   const v = g.view, m = v.modes.ta;
@@ -68,7 +72,9 @@ export function trimGold(g) {
   const f = g.ctx.fund, strongest = g.bt.lv[5];
   return {
     at: g.updated, ok: g.status === 'работает', px: v.px, ft: v.ft, // ft: full hour the forecast starts from
-    bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50),
+    bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50), macd: v.macd.slice(-2), sig: v.sig.slice(-2), rsi: v.rsi,
+    lines: v.lines.map(l => ({ side: l.s, t1: l.t1, pts: l.pts, now: l.now, perH: l.perH, touch: l.touch })), // trend lines
+    figs: v.figs.filter(f => FIGURES[f.name]).map(f => ({ k: FIGURES[f.name], dir: f.dir, pts: f.pts, neck: f.neck, tgt: f.tgt, conf: !!f.conf })), // chart patterns
     sup: v.sup.filter(l => l.p < v.px).slice(0, 3).map(level), res: v.res.filter(l => l.p > v.px).slice(0, 3).map(level),
     range: v.cone, // price corridor in 6/12/24/48 hours: [p10, p25, p50, p75, p90]
     call: { side: m.sc.side, total: m.sc.total, target: m.sc.tgt, invalid: m.sc.inv, byTf: m.sc.dirs, weak: !!m.sc.weak, main: m.sc.main }, // main: expected path as [hours, price]
