@@ -112,7 +112,7 @@ function sieve() {
 
 export function start() {
   load(); // also feeds the terminal on the right
-  whileVisible($('arc'), () => { const id = setInterval(load, 150_000); return () => clearInterval(id); }); // 24 requests per hour, GitHub allows 60
+  whileVisible($('arc'), () => { const id = setInterval(load, 120_000); return () => clearInterval(id); });
   $('a-more').addEventListener('click', toggle);
   document.addEventListener('languagechange', () => { if (feed) { draw(); spot--; nextSpot(); } });
   sieve();

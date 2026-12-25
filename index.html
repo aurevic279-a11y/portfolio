@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
+<script>if (location.hostname.endsWith('github.io')) location.replace('https://maksym-kobzar.vercel.app' + location.pathname.replace(/^\/portfolio/, '') + location.search + location.hash);</script>
 <title>Projektportfolio – Maksym Kobzar</title>
 <link rel="stylesheet" href="home/style.css">
 <script>
@@ -27,6 +28,7 @@
     <h1>Maksym <br>Kobzar</h1>
     <p class="role"><span lang="de">Angehender Fachinformatiker</span><span lang="en">Aspiring IT specialist</span></p>
   </div>
+  <nav class="tabs" aria-label="Seiten / Pages"><a href="./" aria-current="page"><span lang="de">Projekte</span><span lang="en">Projects</span></a><a href="lebenslauf/"><span lang="de">Lebenslauf</span><span lang="en">CV</span></a></nav>
   <p class="intro" style="--n:1"><span lang="de">Ich entwickle Web-Plattformen, Bots, Datenauswertungen und Spiele. Claude Code hilft mir dabei. Meine Kontaktdaten stehen in den Bewerbungsunterlagen.</span><span lang="en">I build web platforms, bots, data analysis and games. Claude Code helps me with it. My contact details are in my application documents.</span></p>
   <nav class="toc" aria-label="Projekte / Projects" style="--n:2">
       <a href="#trader">Paper Trading Lab<i class="dot off" id="toc-trader"></i></a>
@@ -48,18 +50,18 @@
   <article class="project" id="trader">
     <div class="head">
       <h2>Paper Trading Lab<span class="live" id="t-live"></span><span class="badge"><span lang="de">Für mich gebaut</span><span lang="en">Built for myself</span></span></h2>
-      <p><span lang="de">Ein Server testet Handelsstrategien rund um die Uhr: echte Marktpreise, aber nur simuliertes Geld. Dazu erstellt ein Bot eigene Goldprognosen.</span><span lang="en">A server tests trading strategies around the clock: real market prices, but only simulated money. A bot also makes its own gold forecasts.</span></p>
+      <p><span lang="de">Ein Server testet Handelsstrategien rund um die Uhr: echte Marktpreise, aber nur simuliertes Geld. Dazu kommen eigene Goldprognosen.</span><span lang="en">A server tests trading strategies around the clock: real market prices, but only simulated money. It also makes its own gold forecasts.</span></p>
     </div>
     <div class="stage">
       <div class="t-grid">
         <div class="t-cell"><p class="cap num" id="t-days">&nbsp;</p><div id="t-board"></div><p class="cap" id="t-off" style="margin-top:10px"></p></div>
-        <div class="t-cell"><p class="cap"><span lang="de">Goldpreis jetzt</span><span lang="en">Gold price now</span></p><p class="big num" id="t-price">–</p><svg id="t-gold" viewBox="0 0 400 100" preserveAspectRatio="none" role="img"></svg>
+        <div class="t-cell"><p class="cap"><span lang="de">Gold live: So geht es laut Prognose weiter</span><span lang="en">Gold live: where the forecast sees it going</span></p><p class="big num" id="t-price">–</p><div id="t-gold"></div><p class="t-say"><b id="t-say">&nbsp;</b><span><span lang="de">Nächste Prognose in</span><span lang="en">Next forecast in</span> <span id="t-next">–</span></span></p>
           <p class="t-hit"><strong class="num" id="t-hit">–</strong><span><span lang="de">der Prognosen für 24 Stunden trafen die Kursspanne (Test über drei Monate)</span><span lang="en">of the 24-hour forecasts hit the price range (test over three months)</span></span></p></div>
       </div>
       <div class="t-trades" id="t-trades"></div>
     </div>
     <div class="foot">
-      <div class="stories"><p class="story"><span lang="de">Der Gold-Bot liest Charts, Zinsen, Inflation und Nachrichten und macht daraus jede Stunde eine Prognose, ganz ohne mein Zutun.</span><span lang="en">The gold bot reads charts, interest rates, inflation and news and turns them into a forecast every hour, without any help from me.</span></p><p class="story"><span lang="de">Das Ganze ist nur ein Test. Dass diese Strategien gerade im Plus sind, hat viele Gründe, und Glück gehört dazu.</span><span lang="en">All of this is only a test. That these strategies are ahead right now has many reasons, and luck is one of them.</span></p></div>
+      <div class="stories"><p class="story"><span lang="de"><b>So entstehen die Goldprognosen:</b> Das Programm wertet jede Stunde vier Charts aus, vergleicht das Ergebnis mit Zinsen, Inflation, Dollar und Nachrichten und sagt, wo der Preis in 24 Stunden liegen dürfte.</span><span lang="en"><b>How the gold forecasts are made:</b> every hour the program analyses four charts, compares the result with interest rates, inflation, the dollar and the news, and says where the price should be in 24 hours.</span></p><p class="story"><span lang="de"><b>Zu den Strategien:</b> Das Ganze ist nur ein Test. Dass diese Strategien gerade im Plus sind, hat viele Gründe, und Glück gehört dazu.</span><span lang="en"><b>About the strategies:</b> all of this is only a test. That these strategies are ahead right now has many reasons, and luck is one of them.</span></p></div>
       <div class="links"><a class="btn main" href="trading/"><span lang="de">Alles live ansehen</span><span lang="en">See everything live</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -94,7 +96,7 @@
     </div>
     <div class="foot">
       <div class="stories"><p class="story"><span lang="de"><b>Was sind Seeds?</b> Samen, die man in ARC Raiders sammelt. Sie sind dort wie Geld: Die Händlerin Celeste nimmt nur Seeds, und Spieler bezahlen sich damit gegenseitig.</span><span lang="en"><b>What are seeds?</b> Seeds you collect in ARC Raiders. They work like money there: the trader Celeste accepts nothing else, and players pay each other with them.</span></p><p class="story"><span lang="de"><b>Wozu das Ganze?</b> Wer billig kauft und zum normalen Preis weitergibt, kommt schneller an seltene Ausrüstung. Unter Tausenden Angeboten findet man die guten von Hand kaum, also sucht der Bot für mich und schreibt mir auf Telegram.</span><span lang="en"><b>What is it for?</b> If you buy cheap and pass things on at the normal price, you get rare gear faster. Finding the good offers among thousands by hand is hopeless, so the bot searches for me and messages me on Telegram.</span></p></div>
-      <div class="links"><a class="btn main" href="arc-deals/"><span lang="de">Ganzen Feed öffnen</span><span lang="en">Open the full feed</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <div class="links"><a class="btn main" href="arc-deals/"><span lang="de">Ganzen Feed öffnen</span><span lang="en">Open the full feed</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="code/?p=arc-deals"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
@@ -163,7 +165,7 @@
     </div>
     <div class="foot">
       <div class="stories"><p class="story"><span lang="de">Ich hatte einfach Lust, so etwas mit einem Freund zu spielen. Herunterladen muss man nichts: Ein Browser und Internet reichen, und auch mehrere Freunde können gleichzeitig mitspielen.</span><span lang="en">I simply wanted to play something like this with a friend. There is nothing to download: a browser and internet are enough, and several friends can join at the same time.</span></p><p class="story"><span lang="de">Es gibt eine endlose Karte, Förderbänder, Forschung, Arbeiter mit Bedürfnissen, Händler, Völker und Verteidigung gegen Angriffe. Das Spiel ist darauf optimiert, auch bei großen Basen flüssig zu laufen.</span><span lang="en">There is an endless map, conveyor belts, research, workers with needs, traders, factions and defence against attacks. The game is optimised to run smoothly even with large bases.</span></p></div>
-      <div class="links"><a class="btn main" href="https://aurevic279-a11y.github.io/golem-age-play/" target="_blank" rel="noopener"><span lang="de">Spielen</span><span lang="en">Play</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/golem-age-play" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <div class="links"><a class="btn main" href="golem-age/"><span lang="de">Spielen</span><span lang="en">Play</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="code/?p=golem-age"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
@@ -187,7 +189,7 @@
     </div>
     <div class="foot">
       <div class="stories"><p class="story"><span lang="de">Entstanden für eine einzige gemeinsame Runde. Es läuft bis heute.</span><span lang="en">Made for a single session together. It still works today.</span></p></div>
-      <div class="links"><a class="btn main" href="blokopad/"><span lang="de">Selbst spielen</span><span lang="en">Play yourself</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/portfolio/blob/main/blokopad/index.html" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
+      <div class="links"><a class="btn main" href="blokopad/"><span lang="de">Selbst spielen</span><span lang="en">Play yourself</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="code/?p=blokopad"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
@@ -212,7 +214,7 @@
     </div>
     <div class="foot">
       <div class="stories"><p class="story"><span lang="de">Ich wollte ein Video davon, wie ich mich mit der Zeit verändere. Das Programm funktioniert, aber die Kamera ständig herauszuholen und anzuschließen war mir zu umständlich. Deshalb habe ich aufgehört.</span><span lang="en">I wanted a video of how I change over time. The program works, but getting the camera out and plugging it in again and again was too much hassle. So I stopped.</span></p></div>
-      <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/portfolio/tree/main/dailyface" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="links"><a class="btn main" href="code/?p=dailyface"><span lang="de">Quellcode ansehen</span><span lang="en">Read the code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
@@ -243,7 +245,7 @@
     </div>
     <div class="foot">
       <div class="stories"><p class="story"><span lang="de">In Rust malt man Schilder von Hand mit der Maus. Etwas Schönes gelingt so nur mit sehr viel Übung. Das Programm bringt stattdessen jedes beliebige Bild auf die Leinwand, vom einfachen Logo bis zum Foto.</span><span lang="en">In Rust you paint signs by hand with the mouse. Making something beautiful that way takes a lot of practice. The program puts any picture onto the canvas instead, from a simple logo to a photo.</span></p></div>
-      <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/rust-painter" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="links"><a class="btn main" href="code/?p=rust-painter"><span lang="de">Quellcode ansehen</span><span lang="en">Read the code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">

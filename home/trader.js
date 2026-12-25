@@ -1,6 +1,7 @@
 // Small live view of the paper trader: gold price, all strategies at a glance, latest trades.
 import { API } from '../trading/api.js';
 import { describe } from '../trading/strategies.js';
+import { forecast, untilNext } from '../trading/forecast.js';
 import { $, el, sv, t, num, money, percent, ago, bus, whileVisible, every } from './util.js';
 
 const data = {}, live = {};
@@ -27,9 +28,9 @@ function status() {
 
 function draw(part) {
   if (part === 'price' && data.price) price();
-  if (part === 'gold' && data.gold) gold();
   if (part === 'strategies' && data.strategies) { board(); trades(); }
-  if (part === 'proof' && data.proof) $('t-hit').textContent = num(data.proof.hit / data.proof.n * 100) + t(' %', '%');
+  if (part === 'gold' && data.gold) gold();
+  if (part === 'proof' && data.proof) proof();
   status();
 }
 
@@ -37,17 +38,19 @@ function price() {
   const p = data.price, box = $('t-price');
   box.replaceChildren(money(p.px, 2), el('small', { class: p.ch24 >= 0 ? 'up' : 'down' }, percent(p.ch24 * 100, 2)));
   if (shownPrice != null && shownPrice !== p.px) { box.classList.remove('tick'); void box.offsetWidth; box.classList.add('tick'); }
-  shownPrice = p.px;
+  shownPrice = p.px; view?.price(p.px);
 }
 
+// Where gold is heading, live
+let view = null;
 function gold() {
-  const c = data.gold.bars.slice(-72).map(b => b[4]), W = 400, H = 100, lo = Math.min(...c), hi = Math.max(...c), X = i => i / (c.length - 1) * W, Y = v => 6 + (hi - v) / (hi - lo || 1) * (H - 12);
-  const d = c.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
-  $('t-gold').replaceChildren(
-    sv('path', { d: d + `L${W} ${H}L0 ${H}Z`, fill: 'var(--p)', opacity: 0.12 }),
-    sv('path', { d, fill: 'none', stroke: 'var(--p)', 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }));
-  $('t-gold').setAttribute('aria-label', t('Goldpreis der letzten 72 Stunden', 'Gold price over the last 72 hours'));
+  const g = data.gold, c = g.call, up = c.side > 0;
+  view ||= forecast($('t-gold'), { height: () => 240, past: () => 26, words: () => ({ target: t('Ziel', 'Target'), hours: h => t(`+${h} Std.`, `+${h} h`), label: f => t(`Goldprognose: ${up ? 'eher steigend' : 'eher fallend'}, Ziel ${money(f.call.target)}`, `Gold forecast: ${up ? 'rather rising' : 'rather falling'}, target ${money(f.call.target)}`) }) });
+  view.set(g); if (data.price) view.price(data.price.px);
+  $('t-say').className = up ? 'up' : 'down';
+  $('t-say').textContent = (up ? '↗ ' + t('Eher steigend', 'Rather rising') : '↘ ' + t('Eher fallend', 'Rather falling')) + (c.weak ? t(', schwaches Signal', ', weak signal') : '');
 }
+function proof() { const p = data.proof; $('t-hit').textContent = num(p.hit / p.n * 100) + t(' %', '%'); }
 
 function board() {
   const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, 5), box = $('t-board');
@@ -66,7 +69,7 @@ function trades() {
 
 export function start() {
   whileVisible($('trader'), () => {
-    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price')), every(3_600_000, () => load('proof'))];
+    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price')), every(3_600_000, () => load('proof')), every(1000, () => { $('t-next').textContent = untilNext(); })];
     return () => stops.forEach(s => s());
   });
   document.addEventListener('languagechange', () => Object.keys(data).forEach(draw));

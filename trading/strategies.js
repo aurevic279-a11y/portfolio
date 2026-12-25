@@ -57,9 +57,3 @@ export function describe(id) {
     variant: VARIANT[variant] || null,
   };
 }
-
-export const FACTORS = {
-  macro: 'Dollar, interest rates, news', crowd: 'Trader positioning', patterns: 'Chart patterns', swings: 'Highs and lows',
-  direction: 'Direction over 5 and 30 days', levels: 'Support and resistance', trendlines: 'Trend lines',
-  rsi: 'Overheating (RSI)', candle: 'Last candle', macd: 'MACD', ema: 'EMA 20/50 trend',
-};

@@ -67,11 +67,11 @@ export function trimGold(g) {
   const level = l => ({ p: l.p, half: l.half, str: l.str, touches: l.touches });
   const f = g.ctx.fund, strongest = g.bt.lv[5];
   return {
-    at: g.updated, ok: g.status === 'работает', px: v.px,
+    at: g.updated, ok: g.status === 'работает', px: v.px, ft: v.ft, // ft: full hour the forecast starts from
     bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50),
     sup: v.sup.filter(l => l.p < v.px).slice(0, 3).map(level), res: v.res.filter(l => l.p > v.px).slice(0, 3).map(level),
     range: v.cone, // price corridor in 6/12/24/48 hours: [p10, p25, p50, p75, p90]
-    call: { side: m.sc.side, total: m.sc.total, target: m.sc.tgt, invalid: m.sc.inv, byTf: m.sc.dirs, weak: !!m.sc.weak },
+    call: { side: m.sc.side, total: m.sc.total, target: m.sc.tgt, invalid: m.sc.inv, byTf: m.sc.dirs, weak: !!m.sc.weak, main: m.sc.main }, // main: expected path as [hours, price]
     factors: m.reasons.filter(r => FACTORS[r.name]).map(r => ({ k: FACTORS[r.name], v: r.v })),
     macro: { real: round(f.real), rate: round(f.ff), eur: round(f.eur, 4), eur20: round(f.eur20, 4), cpi: round(f.cpi, 4), news: round(g.ctx.news?.score) }, // US real yield, Fed rate, EUR/USD, inflation, news mood
     crowd: { long: round(g.ctx.psy.crowd, 3) },
@@ -87,12 +87,18 @@ export function trimPrice(p) {
 }
 
 // How often the price stayed inside the range that was predicted 24 hours earlier
-export function trimProof({ list }) {
+export async function trimProof({ list }, get) {
   const done = list.filter(x => typeof x.o?.in24 === 'boolean');
   const days = new Map(); // all forecasts of a day (one every 4 hours) count
   for (const x of done) { const k = new Date(x.t).toISOString().slice(0, 10), d = days.get(k) || { t: x.t, hit: 0, n: 0 }; d.n++; d.hit += x.o.in24; days.set(k, d); }
+  // For the replay: one forecast a day (12:00 UTC), the last ten weekdays without a gap, hits and misses alike
+  const noon = done.filter(x => { const d = new Date(x.t); return d.getUTCHours() === 12 && d.getUTCDay() % 6 !== 0; }).slice(-10);
+  const replay = await Promise.all(noon.map(async x => {
+    const { rec, bars } = await get('/api/gold-arch?t=' + x.t), close = b => round(b[4]);
+    return { t: x.t, px: rec.px, before: bars.filter(b => b[0] < x.t).slice(-30).map(close), after: bars.filter(b => b[0] >= x.t).slice(0, 24).map(close), cone: { 6: rec.cone[6], 12: rec.cone[12], 24: rec.cone[24] }, ok: x.o.in24 };
+  }));
   return {
-    at: Date.now(), from: done[0].t, hit: done.filter(x => x.o.in24).length, n: done.length,
+    replay, at: Date.now(), from: done[0].t, hit: done.filter(x => x.o.in24).length, n: done.length,
     days: [...days.values()].slice(-30),
   };
 }
@@ -108,10 +114,13 @@ export async function GET(request) {
   const part = new URL(request.url, 'http://localhost').searchParams.get('part');
   if (!Object.hasOwn(TTL, part)) return json({ error: 'unknown part' }, 400, { 'Cache-Control': 'no-store' });
   try {
-    const res = await fetch(process.env.TRADER_ORIGIN + SOURCE[part], { signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) throw new Error('server answered ' + res.status);
+    const get = async path => {
+      const res = await fetch(process.env.TRADER_ORIGIN + path, { signal: AbortSignal.timeout(10_000) });
+      if (!res.ok) throw new Error('server answered ' + res.status);
+      return res.json();
+    };
     const ttl = TTL[part];
-    return json(TRIM[part](await res.json()), 200, {
+    return json(await TRIM[part](await get(SOURCE[part]), get), 200, {
       'Cache-Control': 'public, max-age=0, must-revalidate',
       'Vercel-CDN-Cache-Control': `max-age=${ttl}, stale-while-revalidate=${ttl * 2}, stale-if-error=86400`,
     });

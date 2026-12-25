@@ -1,5 +1,8 @@
-import { describe, GROUPS, FACTORS } from './strategies.js';
+import { describe, GROUPS } from './strategies.js';
 import { API } from './api.js';
+import { machine } from './machine.js';
+import { replay } from './replay.js';
+import { forecast, untilNext } from './forecast.js';
 
 const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000, proof: 3_600_000 };
 
@@ -149,28 +152,15 @@ function price() {
   $('g-px').textContent = usd(p.px, 2);
   $('g-ch').textContent = pct(p.ch24, 2) + ' in 24 h'; $('g-ch').className = tone(p.ch24);
   $('g-range').textContent = `24 h low ${usd(p.lo24, 2)}, high ${usd(p.hi24, 2)}`;
-}
-
-function meter(label, v, max, total) {
-  const bar = el('i', { class: v >= 0 ? 'p' : 'n' }); bar.style.width = Math.min(50, Math.abs(v) / max * 50) + '%';
-  return el('div', { class: 'brow' + (total ? ' total' : '') }, el('span', {}, label), el('span', { class: 'track' }, bar), el('span', {}, signed(v, num(Math.abs(v), Number.isInteger(v) ? 0 : 1))));
+  goldChart.view?.price(p.px);
 }
 
 function gold() {
   const g = data.gold, c = g.call, down = c.side < 0;
-  $('g-call').replaceChildren(...(c.side
-    ? [el('b', {}, `Current reading: ${down ? 'falling' : 'rising'}${c.weak ? ', weak' : ''}`), `Expected to reach ${usd(c.target)} before ${usd(c.invalid)}. If ${usd(c.invalid)} comes first, the reading was wrong.`]
-    : [el('b', {}, 'Current reading: no clear direction'), 'The time frames disagree, so the analysis makes no call.']));
+  $('g-call').className = 'call ' + (down ? 'is-down' : 'is-up');
+  $('g-call').replaceChildren(el('span', { class: 'label' }, 'Where gold is heading'), el('b', {}, (down ? '↘ Rather falling' : '↗ Rather rising') + (c.weak ? ', weak signal' : '')), `Target ${usd(c.target)}. If ${usd(c.invalid)} comes first, the forecast was wrong.`);
   goldChart();
-  $('g-tf').replaceChildren(...[['5', '5 minutes'], ['60', '1 hour'], ['240', '4 hours'], ['1440', '1 day']].map(([k, n]) => meter(n, Math.round(c.byTf[k] ?? 0), 100)), meter('Overall', Math.round(c.total ?? 0), 100, true));
-  const F = [...g.factors].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 6), top = Math.max(10, ...F.map(f => Math.abs(f.v)));
-  $('g-factors').replaceChildren(...F.map(f => meter(FACTORS[f.k], f.v, top)));
-  const m = g.macro, fact = (k, v) => v && el('div', {}, el('dt', {}, k), el('dd', {}, v));
-  $('g-macro').replaceChildren(...[
-    fact('Real yield of US bonds', m.real != null && num(m.real, 2) + '%'), fact('US central bank rate', m.rate != null && num(m.rate, 2) + '%'), fact('US inflation', m.cpi != null && num(m.cpi * 100, 1) + '%'),
-    fact('Euro against the dollar', m.eur && num(m.eur, 4)), fact('Mood of the gold news', m.news != null && (m.news > 0.1 ? 'positive' : m.news < -0.1 ? 'negative' : 'neutral')),
-    fact('Traders betting on a rise', g.crowd.long != null && num(g.crowd.long * 100) + '%'),
-  ].filter(Boolean));
+  (gold.machine ||= machine($('machine'))).show(g);
   const share = x => Math.round(x * 100) + '%', year = t => new Date(t).getFullYear();
   $('p-levels').textContent = share(g.levels.hit / g.levels.n);
   $('p-levels-n').textContent = `${num(g.levels.hit)} of ${num(g.levels.n)} touches since ${year(g.levels.from)}`;
@@ -184,39 +174,28 @@ function proof() {
   $('p-range-n').textContent = `${num(p.hit)} of ${num(p.n)} 24-hour forecasts since ${date(p.from)}`;
   $('p-days').setAttribute('aria-label', 'Share of correct forecasts on each of the last 30 days');
   $('p-days').replaceChildren(...p.days.map(d => { const i = el('i', { title: `${date(d.t)}: ${d.hit} of ${d.n}` }); i.style.height = d.hit / d.n * 100 + '%'; return i; }));
+  if (!p.replay?.length || proof.done) return; proof.done = true;
+  const buttons = p.replay.map((f, i) => el('button', { type: 'button', class: f.ok ? 'hit' : 'miss' }, el('i', {}, f.ok ? '✓' : '✗'), new Date(f.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
+  const show = replay($('r-canvas'), p.replay, {
+    height: innerWidth < 640 ? 240 : 320, words: () => ({ now: 'Forecast', later: '24 h later' }),
+    onChange: (f, i, finished) => {
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      $('r-date').textContent = `Forecast of ${date(f.t)}: $${num(f.cone[24][0])} to $${num(f.cone[24][4])}`;
+      $('r-state').className = finished ? (f.ok ? 'up' : 'down') : ''; $('r-state').textContent = finished ? (f.ok ? '✓ Came true: ' : '✗ Missed: ') + usd(f.after.at(-1)) : 'Waiting for the result…';
+    },
+  });
+  buttons.forEach((b, i) => b.addEventListener('click', () => show.show(i)));
+  $('r-days').replaceChildren(...buttons);
 }
 
 function goldChart() {
-  const g = data.gold, box = $('g-chart'), W = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2, H = W < 520 ? 300 : 380;
-  const n = Math.min(g.bars.length, W < 520 ? 48 : 120), B = g.bars.slice(-n), e20 = g.ema20.slice(-n), e50 = g.ema50.slice(-n), ahead = W < 520 ? 14 : 28, m = { l: 6, r: 50, t: 10, b: 26 };
-  const cone = [6, 12, 24].map(h => [h, g.range[h]]).filter(c => c[1]), zones = [...g.sup.slice(0, 2).map(z => ({ ...z, n: 'Support' })), ...g.res.slice(0, 2).map(z => ({ ...z, n: 'Resistance' }))];
-  let lo = Math.min(...B.map(b => b[3]), ...cone.map(c => c[1][0])), hi = Math.max(...B.map(b => b[2]), ...cone.map(c => c[1][4])); const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
-  const slot = (W - m.l - m.r) / (n + ahead), X = i => m.l + (i + 0.5) * slot, Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), scale = ahead / 26;
-  const svg = sv('svg', { height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Hourly gold price, last ${n} hours, now ${usd(g.px, 2)}` });
-  for (const t of ticks(lo, hi, 6)) svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: 'var(--grid)' }), sv('text', { x: W - m.r + 8, y: Y(t) + 4 }, num(t)));
-  let lastDay = '';
-  B.forEach((b, i) => { const d = new Date(b[0]), day = d.toDateString(); if (day !== lastDay) { if (lastDay && i > 1 && X(i) < W - m.r - 40 && (W >= 520 || d.getDate() % 2 === 0)) svg.append(sv('text', { x: X(i), y: H - 8 }, d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))); lastDay = day; } });
-  const used = [];
-  for (const z of zones) {
-    const y1 = Y(z.p + z.half), y2 = Y(z.p - z.half); if (y1 < m.t || y2 > H - m.b) continue;
-    svg.append(sv('rect', { x: m.l, width: W - m.l - m.r, y: y1, height: Math.max(2, y2 - y1), fill: 'var(--muted)', opacity: 0.13 }));
-    if (used.every(u => Math.abs(u - Y(z.p)) > 16)) { used.push(Y(z.p)); z.label = true; }
-  }
-  const x0 = X(n - 1), cx = h => x0 + h * slot * scale;
-  if (cone.length) for (const [a, b, o] of [[0, 4, 0.14], [1, 3, 0.2]]) svg.append(sv('path', { d: `M${x0} ${Y(g.px)}` + cone.map(c => `L${cx(c[0])} ${Y(c[1][b])}`).join('') + [...cone].reverse().map(c => `L${cx(c[0])} ${Y(c[1][a])}`).join('') + 'Z', fill: 'var(--accent)', opacity: o }));
-  const w = Math.max(1.5, Math.min(9, slot - 2));
-  B.forEach(([, o, h, l, c], i) => { const col = `var(--${c >= o ? 'pos' : 'neg'})`; svg.append(sv('line', { x1: X(i), x2: X(i), y1: Y(h), y2: Y(l), stroke: col }), sv('rect', { x: X(i) - w / 2, width: w, y: Y(Math.max(o, c)), height: Math.max(1, Math.abs(Y(o) - Y(c))), fill: col, rx: Math.min(1, w / 4) })); });
-  for (const [e, v] of [[e20, 'e20'], [e50, 'e50']]) svg.append(sv('path', { d: e.map((y, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.max(lo, Math.min(hi, y))).toFixed(1)).join(''), fill: 'none', stroke: `var(--${v})`, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-  for (const z of zones) if (z.label) svg.append(sv('text', { x: m.l + 6, y: Y(z.p) + 4, style: 'paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round' }, `${z.n} ${num(z.p)}`));
-  svg.append(sv('line', { x1: x0, x2: W - m.r, y1: Y(g.px), y2: Y(g.px), stroke: 'var(--ink)', 'stroke-dasharray': '2 3' }), sv('rect', { x: W - m.r + 2, y: Y(g.px) - 10, width: 46, height: 20, rx: 5, fill: 'var(--ink)' }), sv('text', { x: W - m.r + 25, y: Y(g.px) + 4, 'text-anchor': 'middle', style: 'fill:var(--card);font-weight:600' }, num(g.px)));
-  const cross = sv('line', { y1: m.t, y2: H - m.b, stroke: 'var(--muted)', opacity: 0 }); svg.append(cross);
-  svg.addEventListener('pointermove', e => {
-    const i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - svg.getBoundingClientRect().left - m.l) / slot))), b = B[i];
-    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', 0.6);
-    showTip(e, [el('b', {}, usd(b[4], 2)), el('span', {}, stamp(b[0])), el('span', {}, `Open ${num(b[1], 2)}, high ${num(b[2], 2)}, low ${num(b[3], 2)}`), el('span', {}, `EMA 20 ${num(e20[i], 2)}, EMA 50 ${num(e50[i], 2)}`)]);
+  goldChart.view ||= forecast($('g-chart'), {
+    candles: true, height: W => (W < 520 ? 320 : 430), past: W => (W < 520 ? 24 : 60),
+    words: () => ({ target: 'Target', hours: h => `+${h} h`, label: g => `Gold price and forecast: ${g.call.side > 0 ? 'rather rising' : 'rather falling'}, target ${usd(g.call.target)}` }),
+    tip: (e, b, a20, a50) => showTip(e, [el('b', {}, usd(b[4], 2)), el('span', {}, stamp(b[0])), el('span', {}, `Open ${num(b[1], 2)}, high ${num(b[2], 2)}, low ${num(b[3], 2)}`), el('span', {}, `EMA 20 ${num(a20, 2)}, EMA 50 ${num(a50, 2)}`)]),
+    leave: hideTip,
   });
-  svg.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); hideTip(); });
-  hideTip(); box.replaceChildren(svg);
+  goldChart.view.set(data.gold); if (data.price) goldChart.view.price(data.price.px);
 }
 
 // ---------- start ----------
@@ -229,7 +208,7 @@ $('filter').addEventListener('click', e => {
 });
 $('group').addEventListener('change', e => { view.group = e.target.value; view.all = false; if (data.strategies) cards(); });
 $('more').addEventListener('click', () => { view.all = !view.all; cards(); if (!view.all) $('strategies').scrollIntoView(); });
-let resize; addEventListener('resize', () => { clearTimeout(resize); resize = setTimeout(() => { if (data.strategies) ranking(); if (data.gold) goldChart(); }, 150); });
+let resize; addEventListener('resize', () => { clearTimeout(resize); resize = setTimeout(() => { if (data.strategies) ranking(); }, 150); });
 addEventListener('scroll', hideTip, { passive: true });
 
 // Only ask for data while the tab is visible; catch up as soon as it is opened again.
@@ -238,7 +217,7 @@ function tick() {
   if (document.hidden) return;
   for (const part of Object.keys(EVERY)) if (Date.now() - (last[part] || 0) >= EVERY[part]) { last[part] = Date.now(); load(part); }
 }
-tick(); setInterval(() => { tick(); if (!document.hidden) status(); }, 1000);
+tick(); setInterval(() => { tick(); if (!document.hidden) { status(); $('g-next').textContent = untilNext(); } }, 1000);
 document.addEventListener('visibilitychange', tick);
 
 // If the server cannot be reached, show the last saved state, clearly marked with its date.

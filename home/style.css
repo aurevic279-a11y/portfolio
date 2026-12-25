@@ -32,6 +32,9 @@ body::before { content: ""; position: fixed; left: -260px; top: -200px; width: 7
 .side { position: sticky; top: 0; height: 100vh; padding: 52px 0 32px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; scrollbar-width: none; }
 h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
 .role { color: var(--muted); font-weight: 600; margin-top: 10px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--tag); border-radius: 11px; padding: 4px; }
+.tabs a { text-align: center; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; padding: 7px 10px; border-radius: 8px; transition: background .25s, color .25s; } .tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
 .intro { color: var(--muted); font-size: 15px; }
 .langs { display: inline-flex; align-self: flex-start; background: var(--tag); border-radius: 9px; padding: 3px; }
 .langs button { font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 7px; padding: 4px 12px; cursor: pointer; transition: background .25s, color .25s; }
@@ -88,18 +91,20 @@ details ul.points li { margin: 5px 0; }
 .split .head { padding-bottom: 14px; }
 
 /* ---------- trader ---------- */
-.t-grid { display: grid; grid-template-columns: 1.25fr 1fr; }
+.t-grid { display: grid; grid-template-columns: 1fr 1.1fr; }
 .t-cell { padding: 20px 28px; min-width: 0; }
 .t-cell + .t-cell { border-left: 1px solid var(--line); }
 .big { font-size: 32px; line-height: 1.25; font-weight: 680; letter-spacing: -0.03em; }
 .big small { font-size: 14px; letter-spacing: 0; font-weight: 600; margin-left: 8px; }
 #t-board { display: grid; gap: 2px; margin-top: 10px; }
-.t-line { display: grid; grid-template-columns: minmax(0, 1fr) 110px 66px; gap: 14px; align-items: center; padding: 6px 0; font-size: 15px; }
+.t-line { display: grid; grid-template-columns: minmax(0, 1fr) 90px 66px; gap: 14px; align-items: center; padding: 6px 0; font-size: 15px; }
 .t-line span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; } .t-line svg { width: 100%; height: 28px; } .t-line b { text-align: right; font-variant-numeric: tabular-nums; }
 .seen .t-line svg { animation: draw 1.3s var(--ease) backwards; animation-delay: calc(var(--i) * 130ms + .2s); }
 .t-hit { display: flex; align-items: center; gap: 14px; margin-top: 14px; } .t-hit strong { white-space: nowrap; font-size: 30px; letter-spacing: -0.03em; color: var(--up); line-height: 1; } .t-hit span { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
-#t-gold { display: block; width: 100%; height: 100px; margin-top: 12px; overflow: visible; }
-.seen #t-gold { animation: draw 1.6s var(--ease) backwards .2s; }
+#t-gold { margin-top: 10px; height: 240px; } #t-gold svg { display: block; width: 100%; } #t-gold text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; } #t-gold .f-label { font-weight: 700; font-size: 13.5px; }
+.t-say { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 8px; font-size: 14px; } .t-say b { font-weight: 650; } .t-say span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.f-path { animation: f-run 1.1s linear infinite; } @keyframes f-run { to { stroke-dashoffset: -14; } }
+.f-ring, .f-pulse { transform-box: fill-box; transform-origin: center; animation: f-ring 2.2s ease-out infinite; } @keyframes f-ring { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
 @keyframes draw { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px -4px -4px 0); } }
 .tick { animation: tick .8s; }
 @keyframes tick { from { color: var(--p); } }

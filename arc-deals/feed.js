@@ -1,7 +1,7 @@
 // Reads the feed that the ARC-Deals bot publishes to GitHub. No server of mine is contacted.
 import { loadFeed } from './source.js';
 
-const EVERY = 90_000; // 40 requests per hour, and only while the tab is visible
+const EVERY = 90_000; // only while the tab is visible
 
 const KIND = { top: 'Buy now', good: 'Good', barter: 'Barter', order: 'Buyer pays more' };
 const $ = id => document.getElementById(id);

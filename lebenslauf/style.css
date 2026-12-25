@@ -1,0 +1,51 @@
+/* Additions to ../home/style.css */
+body { --p: #1f6feb; --glow: #3f86f5; }
+.page { max-width: 1400px; }
+main { gap: 56px; max-width: 980px; }
+main h2 { font-size: 27px; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 20px; }
+main h3 { font-size: 17px; line-height: 1.35; }
+.js main > section { opacity: 0; transform: translateY(30px); } .js main > section.seen { opacity: 1; transform: none; transition: opacity .7s, transform .9s var(--ease); }
+
+.cv-hero { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px; overflow: hidden; position: relative; }
+.cv-photo { position: relative; border-radius: 18px; isolation: isolate; }
+.cv-photo::before { content: ""; position: absolute; inset: -7px; border-radius: 24px; z-index: -1; background: conic-gradient(from var(--a, 0deg), #3f86f5, #12a98e, #6b5cf0, #3f86f5); animation: around 9s linear infinite; opacity: .85; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes around { to { --a: 360deg; } }
+.cv-photo img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.cv-hero h2 { font-size: 36px; margin: 0; } .cv-hero .role { margin: 4px 0 14px; color: var(--accent); }
+.cv-hero > div > p:last-of-type { color: var(--ink); }
+.cv-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 28px; margin: 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.cv-facts dt { color: var(--muted); font-size: 13.5px; } .cv-facts dd { margin: 0; font-weight: 650; }
+
+.cv-path { position: relative; padding-left: 34px; display: grid; gap: 26px; }
+.cv-path::before, #path { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 1px; }
+#path { background: linear-gradient(#3f86f5, #12a98e); transform: scaleY(0); transform-origin: top; transition: transform .25s linear; }
+.cv-step { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 24px; }
+.cv-step::before { content: ""; position: absolute; left: -34px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); box-sizing: border-box; z-index: 1; transition: transform .3s var(--ease); } .cv-step:hover::before { transform: scale(1.35); }
+.cv-step time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; padding-top: 1px; } .cv-step p { color: var(--muted); margin-top: 3px; } .cv-step .cv-place { color: var(--ink); }
+
+.cv-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+.cv-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
+.cv-chips li { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 5px 13px; font-size: 15px; font-weight: 550; transition: transform .25s var(--ease), border-color .25s; } .cv-chips li:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+.cv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cv-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: inherit; text-decoration: none; transition: transform .3s var(--ease), border-color .3s; } a.cv-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.cv-card p { color: var(--muted); font-size: 15px; margin-top: 4px; } .cv-card .arrow { color: var(--accent); }
+.cv-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .cv-lang p { color: var(--muted); }
+.cv-end { color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px; }
+
+@media (max-width: 700px) {
+  .cv-hero { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 22px; } .cv-photo { max-width: 210px; } .cv-facts { grid-template-columns: 1fr 1fr; }
+  .cv-step { grid-template-columns: minmax(0, 1fr); } .cv-skills, .cv-cards, .cv-langs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Clean A4 pages for "print / save as PDF" */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { color-scheme: light; --bg: #fff; --card: #fff; --ink: #141c27; --muted: #4a5565; --line: #d5dae1; --tag: #f0f2f5; --accent: #1f5fd0; }
+  html, body { background: #fff; font-size: 10.5pt; line-height: 1.42; } body::before, #field, .toc, .langs, .tabs, .btn, .cv-photo::before, .intro, .side { display: none !important; }
+  .page { display: block; padding: 0; } main { display: block; padding: 0; max-width: none; }
+  .js main > section { opacity: 1; transform: none; margin-bottom: 7mm; } main h2 { font-size: 14pt; margin-bottom: 3mm; } main h3 { font-size: 11pt; } .cv-hero h2 { font-size: 22pt; }
+  .cv-hero { grid-template-columns: 34mm 1fr; border: 0; border-radius: 0; overflow: visible; padding: 0; gap: 8mm; } .cv-path { gap: 3.5mm; } #path { transform: none !important; } .cv-step, .cv-card, .cv-skill { break-inside: avoid; }
+  .cv-chips { gap: 4px; margin-top: 4px; } .cv-chips li { font-size: 9.5pt; padding: 1px 8px; } .cv-skills { gap: 4mm 8mm; } .cv-card { padding: 3mm 4mm; } .cv-card .arrow { display: none; } .cv-cards { gap: 3mm; }
+}
