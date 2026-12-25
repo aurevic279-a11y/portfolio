@@ -77,7 +77,7 @@ function sieve() {
   const canvas = $('a-sieve'), H = 310, GATES = [84, 158, 232];
   let W = 0, c, seeds = [], rings = [], debt = 0, pass = 900, colors;
   const size = () => { W = canvas.clientWidth; c = sharp(canvas, W, H); const s = getComputedStyle(canvas); colors = { p: s.getPropertyValue('--p'), line: s.getPropertyValue('--line'), muted: s.getPropertyValue('--muted') }; };
-  const seed = win => ({ x: 14 + Math.random() * (W - 28), y: -8, v: win ? 74 : 60 + Math.random() * 42, a: 1, r: Math.random() * 6, spin: (Math.random() - .5) * 3, side: 0, win, stop: win ? 9 : Math.random() < .56 ? 0 : Math.random() < .68 ? 1 : 2, hue: ['#a98a5b', '#8e9a5e', '#b8a878', '#8a7a68'][Math.floor(Math.random() * 4)] });
+  const seed = win => ({ x: 14 + Math.random() * (W - 28), y: -8, v: win ? 74 : 60 + Math.random() * 42, a: 1, r: Math.random() * 6, spin: (Math.random() - .5) * 3, out: false, win, stop: win ? 9 : Math.random() < .56 ? 0 : Math.random() < .68 ? 1 : 2, hue: ['#a98a5b', '#8e9a5e', '#b8a878', '#8a7a68'][Math.floor(Math.random() * 4)] });
   function frame(dt) {
     debt += dt * .022; while (debt > 1) { debt--; seeds.push(seed(false)); }
     if ((pass -= dt) < 0) { pass = 5200; seeds.push(seed(true)); }
@@ -85,8 +85,14 @@ function sieve() {
     c.strokeStyle = colors.muted; c.lineWidth = 2;
     for (const y of GATES) { c.globalAlpha = .55; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } c.setLineDash([]);
     seeds = seeds.filter(s => {
-      const gate = GATES[s.stop];
-      if (gate && s.y >= gate - 6) { s.side ||= Math.random() < .5 ? -1 : 1; s.x += s.side * dt * .05; s.y = gate - 6 - Math.sin((1 - s.a) * 3) * 7; s.a -= dt / 620; } else s.y += s.v * dt / 1000 * (s.win ? 1.15 : 1);
+      const gate = GATES[s.stop], sec = dt / 1000;
+      if (!s.out && gate && s.y + s.v * sec >= gate - 6) { // rejected: bounces off the sieve once, then drifts away and fades
+        s.out = true; s.y = gate - 6; s.vx = (Math.random() < .5 ? -1 : 1) * (16 + Math.random() * 30); s.vy = -34 - Math.random() * 22; s.spin *= 1.6;
+      }
+      if (s.out) {
+        s.vy += 120 * sec; s.x += s.vx * sec; s.y = Math.min(gate - 6, s.y + s.vy * sec); if (s.y === gate - 6 && s.vy > 0) { s.vy = 0; s.spin *= .9; }
+        s.a -= sec / .85;
+      } else s.y += s.v * sec * (s.win ? 1.15 : 1);
       s.r += s.spin * dt / 1000;
       if (s.win && s.y > H - 14) { rings.push({ x: s.x, t: 0 }); nextSpot(); return false; }
       if (s.a <= 0) return false;
