@@ -132,5 +132,3 @@ Not covered: a real webcam and the quality of the detection on real faces.
 | `make_timelapse.py` | video and collage |
 | `i18n.py` | all texts in English and Russian |
 | `tests/` | tests and the drawn avatar |
-
-Built with the help of Claude Code.

@@ -1,7 +1,7 @@
 // Small live view of the paper trader: gold price, all strategies at a glance, latest trades.
 import { API } from '../trading/api.js';
 import { describe } from '../trading/strategies.js';
-import { $, el, sv, t, num, money, percent, ago, whileVisible, every } from './util.js';
+import { $, el, sv, t, num, money, percent, ago, bus, whileVisible, every } from './util.js';
 
 const data = {}, live = {};
 let shownPrice = null, saved = null;
@@ -15,7 +15,7 @@ async function load(part) {
     console.warn(e); live[part] = false;
     if (!data[part]) { saved ||= fetch('trading/snapshot.json').then(r => r.json()); data[part] = (await saved)[part]; }
   }
-  draw(part);
+  draw(part); bus.dispatchEvent(new CustomEvent(part === 'strategies' ? 'trader' : part, { detail: data[part] }));
 }
 
 function status() {
@@ -28,7 +28,8 @@ function status() {
 function draw(part) {
   if (part === 'price' && data.price) price();
   if (part === 'gold' && data.gold) gold();
-  if (part === 'strategies' && data.strategies) { rank(); trades(); }
+  if (part === 'strategies' && data.strategies) { board(); trades(); }
+  if (part === 'proof' && data.proof) $('t-hit').textContent = num(data.proof.hit / data.proof.n * 100) + t(' %', '%');
   status();
 }
 
@@ -48,15 +49,14 @@ function gold() {
   $('t-gold').setAttribute('aria-label', t('Goldpreis der letzten 72 Stunden', 'Gold price over the last 72 hours'));
 }
 
-function rank() {
-  const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret), hi = Math.max(.1, L[0].ret), lo = Math.min(-.1, L.at(-1).ret), zero = hi / (hi - lo) * 100, wins = L.filter(a => a.ret > 0).length;
-  $('t-wins').replaceChildren(t(`${wins} von ${L.length}`, `${wins} of ${L.length}`));
-  $('t-days').textContent = t(`${num(L.reduce((n, a) => n + a.n, 0))} simulierte Trades in ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `${num(L.reduce((n, a) => n + a.n, 0))} simulated trades in ${Math.floor((s.at - s.started) / 864e5)} days`);
-  const box = $('t-rank'); box.style.setProperty('--zero', zero + '%');
-  box.setAttribute('aria-label', t(`Ergebnisse aller Strategien von ${percent(hi * 100)} bis ${percent(lo * 100)}`, `Results of all strategies from ${percent(hi * 100)} to ${percent(lo * 100)}`));
-  const bars = L.map((a, i) => el('i', { class: (a.ret > 0 ? 'win' : '') + (a.active ? '' : ' paused'), title: `${describe(a.id).name}: ${percent(a.ret * 100, 1)}`, '--h': `max(1px, ${(Math.abs(a.ret) / (hi - lo) * 100).toFixed(1)}%)`, '--i': i }));
-  if (box.children.length === bars.length) bars.forEach((b, i) => { const o = box.children[i]; o.className = b.className; o.title = b.title; o.style.cssText = b.style.cssText; }); // update in place, so the entrance animation runs only once
-  else box.replaceChildren(...bars);
+function board() {
+  const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, 5), box = $('t-board');
+  $('t-days').textContent = t(`Die besten 5 von ${s.list.length} laufenden Strategien nach ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `The best 5 of ${s.list.length} running strategies after ${Math.floor((s.at - s.started) / 864e5)} days`);
+  $('t-off').textContent = t(`${s.off} weitere habe ich früher getestet. Sie machten hohe Verluste und sind abgeschaltet.`, `I tested ${s.off} more earlier. They made heavy losses and are switched off.`);
+  box.replaceChildren(...L.map((a, i) => {
+    const c = a.curve, lo = Math.min(...c, s.start), hi = Math.max(...c, s.start), d = c.map((v, k) => (k ? 'L' : 'M') + (k / (c.length - 1) * 120).toFixed(1) + ' ' + (3 + (hi - v) / (hi - lo || 1) * 24).toFixed(1)).join('');
+    return el('div', { class: 't-line', '--i': i }, el('span', {}, describe(a.id).name), sv('svg', { viewBox: '0 0 120 30', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, sv('path', { d, fill: 'none', stroke: 'var(--p)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' })), el('b', { class: 'up' }, percent(a.ret * 100, 1)));
+  }));
 }
 
 function trades() {
@@ -66,7 +66,7 @@ function trades() {
 
 export function start() {
   whileVisible($('trader'), () => {
-    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price'))];
+    const stops = [every(60_000, () => load('strategies')), every(60_000, () => load('gold')), every(5_000, () => load('price')), every(3_600_000, () => load('proof'))];
     return () => stops.forEach(s => s());
   });
   document.addEventListener('languagechange', () => Object.keys(data).forEach(draw));

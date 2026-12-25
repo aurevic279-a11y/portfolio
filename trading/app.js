@@ -1,7 +1,7 @@
 import { describe, GROUPS, FACTORS } from './strategies.js';
 import { API } from './api.js';
 
-const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000 };
+const EVERY = { strategies: 60_000, gold: 60_000, price: 5_000, proof: 3_600_000 };
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -54,7 +54,7 @@ async function load(part) {
 }
 
 function status() {
-  const box = $('live'), text = box.lastElementChild, at = Math.max(...Object.values(data).map(d => d.at), 0);
+  const box = $('live'), text = box.lastElementChild, at = Math.max(...['strategies', 'gold', 'price'].map(p => data[p]?.at || 0));
   const fresh = fromServer.strategies && !failed && Date.now() - at < 5 * 60_000;
   box.className = 'live ' + (fresh ? 'on' : at ? 'off' : '');
   text.textContent = fresh ? 'Live, ' + ago(at) : at ? 'Offline, data from ' + stamp(at) : 'Connecting…';
@@ -64,20 +64,22 @@ function render(part) {
   if (part === 'strategies') { tiles(); ranking(); cards(); trades(); }
   if (part === 'gold') gold();
   if (part === 'price') price();
+  if (part === 'proof') proof();
 }
 
 // ---------- overview ----------
 function tiles() {
-  const s = data.strategies, L = s.list, win = L.filter(a => a.ret > 0).length, active = L.filter(a => a.active).length;
+  const s = data.strategies, L = s.list, win = L.filter(a => a.ret > 0).length;
   $('h-count').textContent = L.length;
   const tile = (label, value, note) => el('div', { class: 'tile' }, el('span', { class: 'label' }, label), el('strong', {}, value), el('small', {}, note));
   $('tiles').replaceChildren(
-    tile('Strategies tested', num(L.length), `${active} running, ${L.length - active} paused`),
-    tile('In profit right now', `${win} of ${L.length}`, 'after all simulated costs'),
+    tile('Strategies running', num(L.length), 'each with its own account'),
+    tile('Best strategy', pct(Math.max(...L.map(a => a.ret))), `${win} strategies are in profit`),
     tile('Simulated trades', num(L.reduce((n, a) => n + a.n, 0)), `${num(L.reduce((n, a) => n + a.open, 0))} positions open now`),
     tile('Running for', num(Math.floor((s.at - s.started) / 864e5)) + ' days', 'since ' + date(s.started)),
   );
-  $('rank-sub').textContent = `Each account started with ${usd(s.start)} of play money. One bar is one strategy. Most ideas lose, and finding that out without real money is the point.`;
+  $('rank-sub').textContent = `Each account started with ${usd(s.start)} of play money. One bar is one strategy.`;
+  $('off-note').textContent = s.off ? `${s.off} more strategies were tested earlier. They ran into heavy losses and were switched off.` : '';
 }
 
 function ranking() {
@@ -89,7 +91,7 @@ function ranking() {
   for (const t of ticks(lo, hi, 4)) svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: `var(--${Math.abs(t) < 1e-9 ? 'muted' : 'grid'})` }), sv('text', { x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end' }, pct(t, 0)));
   const bars = L.map((a, i) => {
     const x = m.l + i * slot + (slot - w) / 2, y0 = Y(0), y1 = Y(a.ret), h = Math.max(1, Math.abs(y1 - y0)), r = Math.min(3, w / 2, h), d = Math.sign(y1 - y0) || 1, e = y0 + d * h;
-    return sv('path', { d: `M${x} ${y0}V${e - d * r}Q${x} ${e} ${x + r} ${e}H${x + w - r}Q${x + w} ${e} ${x + w} ${e - d * r}V${y0}Z`, fill: `var(--${a.ret >= 0 ? 'pos' : 'neg'})`, opacity: a.active ? 1 : 0.4 });
+    return sv('path', { d: `M${x} ${y0}V${e - d * r}Q${x} ${e} ${x + r} ${e}H${x + w - r}Q${x + w} ${e} ${x + w} ${e - d * r}V${y0}Z`, fill: `var(--${a.ret >= 0 ? 'pos' : 'neg'})` });
   });
   svg.append(...bars);
   let on = null;
@@ -99,7 +101,7 @@ function ranking() {
     if (i < 0 || i >= L.length) return leave();
     if (on !== i) { if (on != null) bars[on].removeAttribute('stroke'); on = i; bars[i].setAttribute('stroke', 'var(--ink)'); }
     const a = L[i], t = describe(a.id);
-    showTip(e, [el('b', {}, pct(a.ret)), t.name, el('span', {}, [a.tf, t.variant, `${a.n} trades`, a.active ? null : 'paused'].filter(Boolean).join(' · '))]);
+    showTip(e, [el('b', {}, pct(a.ret)), t.name, el('span', {}, [a.tf, t.variant, `${a.n} trades`].filter(Boolean).join(' · '))]);
   });
   svg.addEventListener('pointerleave', leave);
   hideTip(); box.replaceChildren(svg);
@@ -120,11 +122,11 @@ const stat = (k, v) => el('div', {}, el('dt', {}, k), el('dd', {}, v));
 
 function cards() {
   const s = data.strategies, L = [...s.list].sort((a, b) => b.eq - a.eq)
-    .filter(a => (!view.group || a.group === view.group) && (view.filter === 'all' || (view.filter === 'profit' ? a.ret > 0 : view.filter === 'active' ? a.active : !a.active)));
+    .filter(a => (!view.group || a.group === view.group) && (view.filter === 'all' || a.ret > 0));
   $('cards').replaceChildren(...(L.length ? (view.all ? L : L.slice(0, FIRST)).map(a => {
     const t = describe(a.id);
     return el('article', { class: 'card' }, el('h3', {}, t.name),
-      el('div', { class: 'chips' }, [a.tf && a.tf + ' candles', t.variant, a.active ? null : 'paused'].filter(Boolean).map(c => el('span', { class: 'chip' }, c)), el('span', { class: 'chip' }, GROUPS[a.group])),
+      el('div', { class: 'chips' }, [a.tf && a.tf + ' candles', t.variant].filter(Boolean).map(c => el('span', { class: 'chip' }, c)), el('span', { class: 'chip' }, GROUPS[a.group])),
       el('p', {}, t.text),
       el('div', { class: 'nums' }, el('strong', {}, usd(a.eq)), el('span', { class: tone(a.ret) }, pct(a.ret))),
       a.curve.length > 1 ? spark(a.curve, s.start, `Account from ${usd(a.curve[0])} to ${usd(a.curve.at(-1))}`) : null,
@@ -132,8 +134,8 @@ function cards() {
   }) : [el('p', { class: 'sub' }, 'No strategy matches this filter.')]));
   $('more').hidden = L.length <= FIRST;
   $('more').textContent = view.all ? 'Show fewer' : `Show all ${L.length}`;
-  $('table').replaceChildren(el('tr', {}, ...['Strategy', 'Candles', 'State', 'Account', 'Return', 'Trades', 'Won', 'Worst dip', 'Fees paid'].map(h => el('th', {}, h))),
-    ...L.map(a => { return el('tr', {}, el('td', {}, label(a.id)), el('td', {}, a.tf || '–'), el('td', {}, a.active ? 'running' : 'paused'), el('td', {}, usd(a.eq, 2)), el('td', { class: tone(a.ret) }, pct(a.ret)), el('td', {}, num(a.n)), el('td', {}, a.win == null ? '–' : Math.round(a.win * 100) + '%'), el('td', {}, a.dd ? pct(-a.dd) : '0%'), el('td', {}, usd(a.fees, 2))); }));
+  $('table').replaceChildren(el('tr', {}, ...['Strategy', 'Candles', 'Account', 'Return', 'Trades', 'Won', 'Worst dip', 'Fees paid'].map(h => el('th', {}, h))),
+    ...L.map(a => { return el('tr', {}, el('td', {}, label(a.id)), el('td', {}, a.tf || '–'), el('td', {}, usd(a.eq, 2)), el('td', { class: tone(a.ret) }, pct(a.ret)), el('td', {}, num(a.n)), el('td', {}, a.win == null ? '–' : Math.round(a.win * 100) + '%'), el('td', {}, a.dd ? pct(-a.dd) : '0%'), el('td', {}, usd(a.fees, 2))); }));
 }
 
 function trades() {
@@ -161,16 +163,27 @@ function gold() {
     : [el('b', {}, 'Current reading: no clear direction'), 'The time frames disagree, so the analysis makes no call.']));
   goldChart();
   $('g-tf').replaceChildren(...[['5', '5 minutes'], ['60', '1 hour'], ['240', '4 hours'], ['1440', '1 day']].map(([k, n]) => meter(n, Math.round(c.byTf[k] ?? 0), 100)), meter('Overall', Math.round(c.total ?? 0), 100, true));
-  const F = [...g.factors].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 5), top = Math.max(10, ...F.map(f => Math.abs(f.v)));
+  const F = [...g.factors].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 6), top = Math.max(10, ...F.map(f => Math.abs(f.v)));
   $('g-factors').replaceChildren(...F.map(f => meter(FACTORS[f.k], f.v, top)));
-  const bot = (b, name, text) => el('div', { class: 'panel pad' }, el('h3', {}, name), el('p', { class: 'sub' }, text),
-    el('div', { class: 'nums' }, el('strong', {}, usd(b.eq)), el('span', { class: tone(b.ret) }, pct(b.ret))),
-    b.curve.length > 1 ? spark(b.curve, 1000, `Account from ${usd(b.curve[0])} to ${usd(b.curve.at(-1))}`) : null,
-    el('dl', { class: 'stats' }, stat('Trades', num(b.n)), stat('Position', b.pos.length ? (b.pos[0].side > 0 ? 'long' : 'short') + ' from ' + usd(b.pos[0].entry) : 'none, waiting'), stat('Since', date(b.since))));
-  $('g-bots').replaceChildren(bot(g.bots.ta, 'Bot 1: full analysis', 'Levels, patterns, macro data and positioning.'), bot(g.bots.plus, 'Bot 2: analysis + EMA + MACD', 'Also needs both indicators to agree.'));
-  const h = g.hit, r = v => Math.round(v * 100) + '%';
-  const edge = h.d90.rate - h.d90.err > h.d90.chance ? 'That is better than chance.' : 'So far that is no proven advantage over guessing.';
-  $('g-hit').textContent = `Tested on data since ${new Date(h.from).getFullYear()}, the price reached the forecast target first in ${r(h.all.rate)} of ${num(h.all.n)} cases, where guessing gives ${r(h.all.chance)}. In the last 90 days it was ${r(h.d90.rate)} of ${num(h.d90.n)}. ${edge}`;
+  const m = g.macro, fact = (k, v) => v && el('div', {}, el('dt', {}, k), el('dd', {}, v));
+  $('g-macro').replaceChildren(...[
+    fact('Real yield of US bonds', m.real != null && num(m.real, 2) + '%'), fact('US central bank rate', m.rate != null && num(m.rate, 2) + '%'), fact('US inflation', m.cpi != null && num(m.cpi * 100, 1) + '%'),
+    fact('Euro against the dollar', m.eur && num(m.eur, 4)), fact('Mood of the gold news', m.news != null && (m.news > 0.1 ? 'positive' : m.news < -0.1 ? 'negative' : 'neutral')),
+    fact('Traders betting on a rise', g.crowd.long != null && num(g.crowd.long * 100) + '%'),
+  ].filter(Boolean));
+  const share = x => Math.round(x * 100) + '%', year = t => new Date(t).getFullYear();
+  $('p-levels').textContent = share(g.levels.hit / g.levels.n);
+  $('p-levels-n').textContent = `${num(g.levels.hit)} of ${num(g.levels.n)} touches since ${year(g.levels.from)}`;
+  $('p-dir').textContent = share(g.direction.rate);
+  $('p-dir-n').textContent = `${num(g.direction.n)} forecasts since ${year(g.direction.from)}, guessing gives ${share(g.direction.chance)}`;
+}
+
+function proof() {
+  const p = data.proof;
+  $('p-range').textContent = Math.round(p.hit / p.n * 100) + '%';
+  $('p-range-n').textContent = `${num(p.hit)} of ${num(p.n)} 24-hour forecasts since ${date(p.from)}`;
+  $('p-days').setAttribute('aria-label', 'Share of correct forecasts on each of the last 30 days');
+  $('p-days').replaceChildren(...p.days.map(d => { const i = el('i', { title: `${date(d.t)}: ${d.hit} of ${d.n}` }); i.style.height = d.hit / d.n * 100 + '%'; return i; }));
 }
 
 function goldChart() {

@@ -5,10 +5,10 @@
 // and lets the CDN cache the answer. However many people watch the page, each CDN region asks
 // the server at most once per cache period.
 //
-// GET /api/live?part=strategies | gold | price
+// GET /api/live?part=strategies | gold | price | proof
 
-const TTL = { strategies: 60, gold: 60, price: 5 }; // seconds in the CDN cache
-const SOURCE = { strategies: '/api/state', gold: '/api/gold', price: '/api/gold-live' };
+const TTL = { strategies: 60, gold: 60, price: 5, proof: 3600 }; // seconds in the CDN cache
+const SOURCE = { strategies: '/api/state', gold: '/api/gold', price: '/api/gold-live', proof: '/api/gold-arch' };
 
 const round = (v, d = 2) => (Number.isFinite(v) ? +v.toFixed(d) : null);
 
@@ -36,14 +36,16 @@ export function trimStrategies(s) {
     started: s.started,
     ok: s.status === 'работает',
     start: s.config.startBalance,
-    list: all.map(({ a, group }) => ({
+    off: all.filter(({ a }) => a.paused).length, // tested earlier and switched off; only their number is published
+    list: all.filter(({ a }) => !a.paused).map(({ a, group }) => ({
       id: a.id, group, tf: /^\d+[mhd]$/.test(a.tf) ? a.tf : a.tf === '5 мин' ? '5m' : a.tf === '1 час' ? '1h' : null,
-      active: !a.paused, since: a.since, lev: a.leverage,
+      since: a.since, lev: a.leverage,
       eq: round(a.equity), ret: round(a.ret, 4), dd: round(a.maxDD, 4),
       n: a.trades, win: round(a.winrate, 3), open: a.positions.length, liq: a.liqs, fees: round(a.fees),
       curve: thin(a.equityHist || [], 40).map(p => Math.round(p[1])),
     })),
     trades: all
+      .filter(({ a }) => !a.paused)
       .flatMap(({ a }) => (a.recent || []).map(t => ({
         id: a.id, sym: t.sym.split(' ')[0].replace(/USDT$/, ''), side: t.side, pnl: round(t.pnl), at: t.closeTime, exit: EXIT[t.reason] || 'rule',
       })))
@@ -63,13 +65,7 @@ export function trimGold(g) {
   const v = g.view, m = v.modes.ta;
   const tail = a => a.slice(-BARS).map(x => round(x));
   const level = l => ({ p: l.p, half: l.half, str: l.str, touches: l.touches });
-  const bot = (a, mode) => ({
-    eq: round(a.equity), ret: round(a.ret, 4), dd: round(a.maxDD, 4), n: a.trades, win: round(a.winrate, 3),
-    since: a.since, score: mode.score,
-    pos: a.positions.map(p => ({ side: p.side, entry: round(p.entry), stop: round(p.stop), tp: round(p.tp) })),
-    curve: thin(a.equityHist || [], 60).map(p => Math.round(p[1])),
-  });
-  const hits = f => ({ rate: f.main, chance: f.base, err: f.err, n: f.n });
+  const f = g.ctx.fund, strongest = g.bt.lv[5];
   return {
     at: g.updated, ok: g.status === 'работает', px: v.px,
     bars: v.bars.slice(-BARS).map(b => b.map(x => round(x))), ema20: tail(v.e20), ema50: tail(v.e50),
@@ -77,17 +73,31 @@ export function trimGold(g) {
     range: v.cone, // price corridor in 6/12/24/48 hours: [p10, p25, p50, p75, p90]
     call: { side: m.sc.side, total: m.sc.total, target: m.sc.tgt, invalid: m.sc.inv, byTf: m.sc.dirs, weak: !!m.sc.weak },
     factors: m.reasons.filter(r => FACTORS[r.name]).map(r => ({ k: FACTORS[r.name], v: r.v })),
-    hit: { all: hits(g.fc.ta.all), d90: hits(g.fc.ta.d90), from: g.fc.from },
-    bots: { ta: bot(g.acc.ta, v.modes.ta), plus: bot(g.acc.plus, v.modes.plus) },
+    macro: { real: round(f.real), rate: round(f.ff), eur: round(f.eur, 4), eur20: round(f.eur20, 4), cpi: round(f.cpi, 4), news: round(g.ctx.news?.score) }, // US real yield, Fed rate, EUR/USD, inflation, news mood
+    crowd: { long: round(g.ctx.psy.crowd, 3) },
+    // Results of the tests on past data
+    levels: { hit: strongest[1], n: strongest[0], from: g.bt.from }, // strongest support and resistance levels that held
+    direction: { rate: g.fc.ta.all.main, chance: g.fc.ta.all.base, n: g.fc.ta.all.n, from: g.fc.from },
   };
 }
 
 export function trimPrice(p) {
   if (!Number.isFinite(p.px)) throw new Error('no price');
-  return { at: p.t, px: p.px, ch24: p.ch24, hi24: p.hi24, lo24: p.lo24, bots: { ta: round(p.acc.ta.eq), plus: round(p.acc.plus.eq) } };
+  return { at: p.t, px: p.px, ch24: p.ch24, hi24: p.hi24, lo24: p.lo24 };
 }
 
-const TRIM = { strategies: trimStrategies, gold: trimGold, price: trimPrice };
+// How often the price stayed inside the range that was predicted 24 hours earlier
+export function trimProof({ list }) {
+  const done = list.filter(x => typeof x.o?.in24 === 'boolean');
+  const days = new Map(); // all forecasts of a day (one every 4 hours) count
+  for (const x of done) { const k = new Date(x.t).toISOString().slice(0, 10), d = days.get(k) || { t: x.t, hit: 0, n: 0 }; d.n++; d.hit += x.o.in24; days.set(k, d); }
+  return {
+    at: Date.now(), from: done[0].t, hit: done.filter(x => x.o.in24).length, n: done.length,
+    days: [...days.values()].slice(-30),
+  };
+}
+
+const TRIM = { strategies: trimStrategies, gold: trimGold, price: trimPrice, proof: trimProof };
 
 const json = (body, status, cache) => new Response(JSON.stringify(body), {
   status,

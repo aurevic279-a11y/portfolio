@@ -19,6 +19,7 @@
 <script type="module" src="home/main.js"></script>
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 <div class="page">
 
 <header class="side">
@@ -26,7 +27,7 @@
     <h1>Maksym <br>Kobzar</h1>
     <p class="role"><span lang="de">Angehender Fachinformatiker</span><span lang="en">Aspiring IT specialist</span></p>
   </div>
-  <p class="intro" style="--n:1"><span lang="de">Ich entwickle Web-Plattformen, Bots, Datenauswertungen und Spiele. KI-Werkzeuge wie Claude Code setze ich dabei gezielt ein. Meine Kontaktdaten stehen in den Bewerbungsunterlagen.</span><span lang="en">I build web platforms, bots, data analysis and games, and I use AI tools such as Claude Code deliberately. My contact details are in my application documents.</span></p>
+  <p class="intro" style="--n:1"><span lang="de">Ich entwickle Web-Plattformen, Bots, Datenauswertungen und Spiele. Claude Code hilft mir dabei. Meine Kontaktdaten stehen in den Bewerbungsunterlagen.</span><span lang="en">I build web platforms, bots, data analysis and games. Claude Code helps me with it. My contact details are in my application documents.</span></p>
   <nav class="toc" aria-label="Projekte / Projects" style="--n:2">
       <a href="#trader">Paper Trading Lab<i class="dot off" id="toc-trader"></i></a>
       <a href="#arc">ARC-Deals<i class="dot off" id="toc-arc"></i></a>
@@ -46,44 +47,53 @@
 <main>
   <article class="project" id="trader">
     <div class="head">
-      <h2>Paper Trading Lab<span class="live" id="t-live"></span></h2>
-      <p><span lang="de">Ein Server testet Dutzende Handelsstrategien rund um die Uhr: echte Marktpreise, aber nur simuliertes Geld.</span><span lang="en">A server tests dozens of trading strategies around the clock: real market prices, but only simulated money.</span></p>
+      <h2>Paper Trading Lab<span class="live" id="t-live"></span><span class="badge"><span lang="de">Für mich gebaut</span><span lang="en">Built for myself</span></span></h2>
+      <p><span lang="de">Ein Server testet Handelsstrategien rund um die Uhr: echte Marktpreise, aber nur simuliertes Geld. Dazu erstellt ein Bot eigene Goldprognosen.</span><span lang="en">A server tests trading strategies around the clock: real market prices, but only simulated money. A bot also makes its own gold forecasts.</span></p>
     </div>
     <div class="stage">
       <div class="t-grid">
-        <div class="t-cell"><p class="cap"><span lang="de">Strategien im Plus</span><span lang="en">Strategies in profit</span></p><p class="big num" id="t-wins">–</p><div id="t-rank" role="img"></div><p class="cap num" id="t-days" style="margin-top:10px">&nbsp;</p></div>
-        <div class="t-cell"><p class="cap"><span lang="de">Goldpreis jetzt</span><span lang="en">Gold price now</span></p><p class="big num" id="t-price">–</p><svg id="t-gold" viewBox="0 0 400 100" preserveAspectRatio="none" role="img"></svg><p class="cap" style="margin-top:10px"><span lang="de">Letzte 72 Handelsstunden</span><span lang="en">Last 72 trading hours</span></p></div>
+        <div class="t-cell"><p class="cap num" id="t-days">&nbsp;</p><div id="t-board"></div><p class="cap" id="t-off" style="margin-top:10px"></p></div>
+        <div class="t-cell"><p class="cap"><span lang="de">Goldpreis jetzt</span><span lang="en">Gold price now</span></p><p class="big num" id="t-price">–</p><svg id="t-gold" viewBox="0 0 400 100" preserveAspectRatio="none" role="img"></svg>
+          <p class="t-hit"><strong class="num" id="t-hit">–</strong><span><span lang="de">der Prognosen für 24 Stunden trafen die Kursspanne (Test über drei Monate)</span><span lang="en">of the 24-hour forecasts hit the price range (test over three months)</span></span></p></div>
       </div>
       <div class="t-trades" id="t-trades"></div>
     </div>
     <div class="foot">
-      <div class="links"><a class="btn main" href="trading/"><span lang="de">Alle Ergebnisse ansehen</span><span lang="en">See all results</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="stories"><p class="story"><span lang="de">Der Gold-Bot liest Charts, Zinsen, Inflation und Nachrichten und macht daraus jede Stunde eine Prognose, ganz ohne mein Zutun.</span><span lang="en">The gold bot reads charts, interest rates, inflation and news and turns them into a forecast every hour, without any help from me.</span></p><p class="story"><span lang="de">Das Ganze ist nur ein Test. Dass diese Strategien gerade im Plus sind, hat viele Gründe, und Glück gehört dazu.</span><span lang="en">All of this is only a test. That these strategies are ahead right now has many reasons, and luck is one of them.</span></p></div>
+      <div class="links"><a class="btn main" href="trading/"><span lang="de">Alles live ansehen</span><span lang="en">See everything live</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
           <li><span lang="de">Dutzende Strategien handeln rund um die Uhr auf einem eigenen Linux-Server, jede mit einem eigenen simulierten Konto</span><span lang="en">Dozens of strategies trade around the clock on my own Linux server, each with its own simulated account</span></li>
-          <li><span lang="de">Die Simulation rechnet Gebühren, Slippage, Funding und Liquidation mit ein. Verluste bleiben sichtbar</span><span lang="en">The simulation includes fees, slippage, funding and liquidation. Losses stay visible</span></li>
-          <li><span lang="de">Eigener Bereich für Gold: stündliche Chartanalyse, Kursspanne für die nächsten 24 Stunden und zwei Test-Bots</span><span lang="en">A separate section for gold: hourly chart analysis, a price range for the next 24 hours and two test bots</span></li>
+          <li><span lang="de">Die Simulation rechnet Gebühren, Slippage, Funding und Liquidation mit ein. Strategien mit hohen Verlusten werden abgeschaltet</span><span lang="en">The simulation includes fees, slippage, funding and liquidation. Strategies with heavy losses are switched off</span></li>
+          <li><span lang="de">Goldprognosen: technische Analyse auf vier Zeitebenen, Fundamentaldaten und Nachrichten, daraus Richtung und Kursspanne für die nächsten 24 Stunden</span><span lang="en">Gold forecasts: technical analysis on four time frames, fundamentals and news, combined into a direction and a price range for the next 24 hours</span></li>
           <li><span lang="de">Die Seite aktualisiert sich selbst: den Goldpreis alle 5 Sekunden, die Konten jede Minute</span><span lang="en">The page updates itself: the gold price every 5 seconds, the accounts every minute</span></li>
           <li><span lang="de">Ein Zwischenspeicher verkleinert die Daten von rund 850 auf 25 KB und hält die Last vom kleinen Server (1 GB RAM) fern</span><span lang="en">A cache layer cuts the data from about 850 to 25 KB and keeps the load off the small server (1 GB of RAM)</span></li>
         </ul>
         <ul class="tags"><li>Node.js</li><li>Linux · systemd</li><li>REST-APIs</li><li>SVG</li><li>Vercel Functions</li><li>CDN</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Es wird kein echtes Geld eingesetzt. Die Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. No real money is involved.</span></p>
+        
       </details>
     </div>
   </article>
 
   <article class="project" id="arc">
     <div class="head">
-      <h2>ARC-Deals<span class="live" id="a-live"></span></h2>
-      <p><span lang="de">Ein Bot liest den Spielermarkt von ARC Raiders und meldet Angebote, die deutlich unter ihrem Wert liegen.</span><span lang="en">A bot reads the player market of ARC Raiders and reports offers well below their value.</span></p>
+      <h2>ARC-Deals<span class="live" id="a-live"></span><span class="badge"><span lang="de">Für mich gebaut</span><span lang="en">Built for myself</span></span></h2>
+      <p><span lang="de">Ein Bot durchsucht den Spielermarkt von ARC Raiders und findet Angebote, die zu billig sind.</span><span lang="en">A bot searches the player market of ARC Raiders and finds offers that are too cheap.</span></p>
     </div>
     <div class="stage">
-      <div class="a-top"><span id="a-scan">&nbsp;</span><span id="a-day"></span></div>
+      <div class="a-grid">
+        <div class="a-left"><p class="cap" id="a-in">&nbsp;</p>
+          <div style="position:relative"><canvas id="a-sieve" aria-hidden="true"></canvas>
+          <ul class="a-gates"><li style="top:70px"><span lang="de">Weit unter dem echten Preis?</span><span lang="en">Far below the real price?</span></li><li style="top:144px"><span lang="de">Wird oft genug verkauft?</span><span lang="en">Sold often enough?</span></li><li style="top:218px"><span lang="de">Verkäufer aktiv und gut bewertet?</span><span lang="en">Seller active and well rated?</span></li></ul></div>
+          <p class="cap" id="a-out">&nbsp;</p></div>
+        <div class="a-right"><div id="a-spot"></div><div class="a-dots" id="a-dots" aria-hidden="true"></div><p class="cap" id="a-scan" style="text-align:center;margin-top:10px"></p></div>
+      </div>
       <div class="a-list" id="a-list"></div>
-      <button class="a-more" id="a-more" type="button" aria-expanded="false" aria-controls="a-list" hidden></button>
+      <button class="a-more" id="a-more" type="button" aria-expanded="false" aria-controls="a-list"></button>
     </div>
     <div class="foot">
+      <div class="stories"><p class="story"><span lang="de"><b>Was sind Seeds?</b> Samen, die man in ARC Raiders sammelt. Sie sind dort wie Geld: Die Händlerin Celeste nimmt nur Seeds, und Spieler bezahlen sich damit gegenseitig.</span><span lang="en"><b>What are seeds?</b> Seeds you collect in ARC Raiders. They work like money there: the trader Celeste accepts nothing else, and players pay each other with them.</span></p><p class="story"><span lang="de"><b>Wozu das Ganze?</b> Wer billig kauft und zum normalen Preis weitergibt, kommt schneller an seltene Ausrüstung. Unter Tausenden Angeboten findet man die guten von Hand kaum, also sucht der Bot für mich und schreibt mir auf Telegram.</span><span lang="en"><b>What is it for?</b> If you buy cheap and pass things on at the normal price, you get rare gear faster. Finding the good offers among thousands by hand is hopeless, so the bot searches for me and messages me on Telegram.</span></p></div>
       <div class="links"><a class="btn main" href="arc-deals/"><span lang="de">Ganzen Feed öffnen</span><span lang="en">Open the full feed</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -95,15 +105,15 @@
           <li><span lang="de">Schlüssel-Pool über drei Anbieter (Groq, Gemini, OpenRouter) mit Rate-Limits pro Anbieter; Telegram-Versand mit Warteschlange, Ruhezeiten und Duplikatschutz</span><span lang="en">Key pool across three providers (Groq, Gemini, OpenRouter) with rate limits per provider; Telegram delivery with a queue, quiet hours and duplicate protection</span></li>
         </ul>
         <ul class="tags"><li>Node.js</li><li>REST-API</li><li>LLM-API</li><li>Telegram Bot API</li><li><span lang="de">Datenanalyse</span><span lang="en">Data analysis</span></li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Live-Seite ist auf Englisch.</span><span lang="en">Built with the help of Claude Code. The feed page shows the real output of the running bot.</span></p>
+        
       </details>
     </div>
   </article>
 
   <article class="project" id="refbacker">
     <div class="head">
-      <h2>RefBacker</h2>
-      <p><span lang="de">Web-Plattform und Telegram Mini App: Wer an Krypto-Börsen handelt, bekommt einen Teil der Gebühren zurück.</span><span lang="en">Web platform and Telegram Mini App: people who trade on crypto exchanges get part of their fees back.</span></p>
+      <h2>RefBacker<span class="badge"><span lang="de">Auftragsarbeit, noch nicht in Betrieb</span><span lang="en">Commissioned work, not in operation yet</span></span></h2>
+      <p><span lang="de">Web-Plattform und Telegram Mini App: Wer an Krypto-Börsen handelt, soll einen Teil der Gebühren zurückbekommen.</span><span lang="en">Web platform and Telegram Mini App: people who trade on crypto exchanges are meant to get part of their fees back.</span></p>
     </div>
     <div class="stage">
       <div class="r-grid">
@@ -111,15 +121,17 @@
           <label class="cap" for="r-fee"><span lang="de">Gezahlte Gebühren im Monat</span><span lang="en">Fees paid per month</span>: <b class="num" id="r-paid" style="color:var(--ink)"></b></label>
           <input type="range" id="r-fee" min="20" max="1000" step="10" value="240">
           <div class="r-split" aria-hidden="true"><i></i><i></i></div>
-          <p class="cap"><span lang="de">Davon kommt zurück</span><span lang="en">You get back</span></p>
+          <p class="cap"><span lang="de">Davon käme zurück</span><span lang="en">You would get back</span></p>
           <p class="big num" id="r-back"></p>
-          <p class="cap"><span lang="de">Rechenbeispiel mit 30 % Rückzahlung</span><span lang="en">Example with a 30% refund</span></p>
+          <p class="cap"><span lang="de">Rechenbeispiel mit 15 %</span><span lang="en">Example with 15%</span></p>
+          <ul class="r-login"><li>Google</li><li>E-Mail</li><li>Telegram</li></ul>
         </div>
-        <div class="r-shot"><img src="img/refbacker.png" alt="Startseite von RefBacker (auf Russisch)" data-en="RefBacker home page (in Russian)" width="1280" height="800" loading="lazy"></div>
+        <div class="r-shot"><div><img class="on" src="img/refbacker-login.jpg" alt="RefBacker: Anmeldung (auf Russisch)" data-en="RefBacker: sign-in page (in Russian)" width="1264" height="600" loading="lazy"><img src="img/refbacker-how.jpg" alt="RefBacker: So funktioniert es (auf Russisch)" data-en="RefBacker: how it works (in Russian)" width="1264" height="600" loading="lazy"></div></div>
       </div>
     </div>
     <div class="foot">
-      <div class="links"><a class="btn main" href="https://refbacker.vercel.app" target="_blank" rel="noopener"><span lang="de">Live ansehen</span><span lang="en">View live</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="stories"><p class="story"><span lang="de">Das habe ich für andere Leute entwickelt. Sie brauchen nur Russisch, deshalb ist die ganze Seite auf Russisch. Anmelden kann man sich mit Google, E-Mail oder Telegram. Die Seite steht, der Dienst selbst ist noch nicht gestartet.</span><span lang="en">I developed this for other people. They only need Russian, so the whole site is in Russian. You can sign in with Google, email or Telegram. The site is finished, the service itself has not started yet.</span></p></div>
+      <div class="links"><a class="btn main" href="https://refbacker.vercel.app" target="_blank" rel="noopener"><span lang="de">Seite ansehen</span><span lang="en">View the site</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
         <ul class="points">
@@ -130,14 +142,14 @@
           <li><span lang="de">Tägliche automatische Datenbank-Backups (Windows-Aufgabenplanung) mit getesteter Wiederherstellung</span><span lang="en">Daily automatic database backups (Windows Task Scheduler) with a tested restore</span></li>
         </ul>
         <ul class="tags"><li>Preact</li><li>Node.js</li><li>PostgreSQL</li><li>Vercel</li><li>OAuth / OIDC</li><li>Telegram Mini App</li><li>esbuild</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Die Oberfläche ist auf Russisch. Den Quellcode (privat) zeige ich gern im Gespräch.</span><span lang="en">Built with the help of Claude Code. The interface is in Russian. I am happy to show the private source code in an interview.</span></p>
+        
       </details>
     </div>
   </article>
 
   <article class="project" id="golemage">
     <div class="head">
-      <h2>GolemAge</h2>
+      <h2>GolemAge<span class="badge"><span lang="de">Für mich und einen Freund</span><span lang="en">For me and a friend</span></span></h2>
       <p><span lang="de">Aufbau- und Automatisierungsspiel im Browser, inspiriert von Factorio und RimWorld. Der Regler wechselt zwischen Tag und Nacht.</span><span lang="en">Base-building and automation game in the browser, inspired by Factorio and RimWorld. The slider switches between day and night.</span></p>
     </div>
     <div class="stage">
@@ -147,8 +159,10 @@
         <span class="g-knob"></span>
         <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Tag / Nacht – Day / night">
       </div>
+      <div class="g-coop"><p><span lang="de">Browser öffnen und Spiel starten</span><span lang="en">Open the browser and start a game</span></p><div id="g-code" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p><span lang="de">Code weitergeben und zusammen spielen</span><span lang="en">Pass on the code and play together</span></p></div>
     </div>
     <div class="foot">
+      <div class="stories"><p class="story"><span lang="de">Ich hatte einfach Lust, so etwas mit einem Freund zu spielen. Herunterladen muss man nichts: Ein Browser und Internet reichen, und auch mehrere Freunde können gleichzeitig mitspielen.</span><span lang="en">I simply wanted to play something like this with a friend. There is nothing to download: a browser and internet are enough, and several friends can join at the same time.</span></p><p class="story"><span lang="de">Es gibt eine endlose Karte, Förderbänder, Forschung, Arbeiter mit Bedürfnissen, Händler, Völker und Verteidigung gegen Angriffe. Das Spiel ist darauf optimiert, auch bei großen Basen flüssig zu laufen.</span><span lang="en">There is an endless map, conveyor belts, research, workers with needs, traders, factions and defence against attacks. The game is optimised to run smoothly even with large bases.</span></p></div>
       <div class="links"><a class="btn main" href="https://aurevic279-a11y.github.io/golem-age-play/" target="_blank" rel="noopener"><span lang="de">Spielen</span><span lang="en">Play</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/golem-age-play" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -160,7 +174,7 @@
           <li><span lang="de">Speichern im Browser und als Datei, Admin-Modus für das Balancing, versionierte Veröffentlichung auf GitHub Pages</span><span lang="en">Saves in the browser and as a file, admin mode for balancing, versioned releases on GitHub Pages</span></li>
         </ul>
         <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>three.js</li><li>GitHub Pages</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch umschaltbar.</span><span lang="en">Built with the help of Claude Code. The interface can be switched between English and Russian.</span></p>
+        
       </details>
     </div>
   </article>
@@ -168,10 +182,11 @@
   <article class="project split" id="blokopad">
     <div>
     <div class="head">
-      <h2>Blokopad</h2>
+      <h2>Blokopad<span class="badge"><span lang="de">Für einen Abend mit einem Freund</span><span lang="en">For one evening with a friend</span></span></h2>
       <p><span lang="de">Spiel mit fallenden Blöcken: allein auf Bestwert oder als Online-Duell. Hier spielt gerade der Computer.</span><span lang="en">Falling-blocks game: solo for a high score or as an online duel. Right now the computer is playing.</span></p>
     </div>
     <div class="foot">
+      <div class="stories"><p class="story"><span lang="de">Entstanden für eine einzige gemeinsame Runde. Es läuft bis heute.</span><span lang="en">Made for a single session together. It still works today.</span></p></div>
       <div class="links"><a class="btn main" href="blokopad/"><span lang="de">Selbst spielen</span><span lang="en">Play yourself</span> <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://github.com/aurevic279-a11y/portfolio/blob/main/blokopad/index.html" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -182,7 +197,7 @@
           <li><span lang="de">Eine einzige HTML-Datei, gezeichnet auf Canvas, mit Tastatur und Touch spielbar</span><span lang="en">A single HTML file, drawn on canvas, playable with keyboard or touch</span></li>
         </ul>
         <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>WebRTC</li><li>PeerJS</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Oberfläche auf Englisch und Russisch.</span><span lang="en">Built with the help of Claude Code. Interface in English and Russian.</span></p>
+        
       </details>
     </div>
     </div>
@@ -192,10 +207,11 @@
   <article class="project split" id="dailyface">
     <div>
     <div class="head">
-      <h2>DailyFace</h2>
+      <h2>DailyFace<span class="badge"><span lang="de">Für mich gebaut</span><span lang="en">Built for myself</span></span></h2>
       <p><span lang="de">Jeden Tag ein Webcam-Foto, daraus wird ein Zeitraffer. Das Programm richtet jedes Bild an den Augen aus.</span><span lang="en">One webcam photo a day becomes a timelapse. The program aligns every picture by the eyes.</span></p>
     </div>
     <div class="foot">
+      <div class="stories"><p class="story"><span lang="de">Ich wollte ein Video davon, wie ich mich mit der Zeit verändere. Das Programm funktioniert, aber die Kamera ständig herauszuholen und anzuschließen war mir zu umständlich. Deshalb habe ich aufgehört.</span><span lang="en">I wanted a video of how I change over time. The program works, but getting the camera out and plugging it in again and again was too much hassle. So I stopped.</span></p></div>
       <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/portfolio/tree/main/dailyface" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -206,7 +222,7 @@
           <li><span lang="de">Ein zweites Skript erzeugt daraus ein Video mit weichen Übergängen und eine Collage</span><span lang="en">A second script turns them into a video with soft transitions and a collage</span></li>
         </ul>
         <ul class="tags"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Alle Fotos bleiben auf dem eigenen PC. Das Bild zeigt gezeichnete Beispielgesichter.</span><span lang="en">Built with the help of Claude Code. All photos stay on your own PC. The picture shows drawn sample faces.</span></p>
+        
       </details>
     </div>
     </div>
@@ -222,10 +238,11 @@
   <article class="project split" id="rustpainter">
     <div>
     <div class="head">
-      <h2>Rust Painter</h2>
-      <p><span lang="de">Malt ein beliebiges Bild auf ein Schild im Spiel Rust, indem es die Maus steuert. Hier läuft ein echter Malplan des Programms ab.</span><span lang="en">Paints any picture onto a sign in the game Rust by controlling the mouse. This replays a real stroke plan of the program.</span></p>
+      <h2>Rust Painter<span class="badge"><span lang="de">Für mich gebaut</span><span lang="en">Built for myself</span></span></h2>
+      <p><span lang="de">Malt jedes Bild auf ein Schild im Spiel Rust, indem es die Maus steuert. Hier läuft ein echter Malplan des Programms ab.</span><span lang="en">Paints any picture onto a sign in the game Rust by controlling the mouse. This replays a real stroke plan of the program.</span></p>
     </div>
     <div class="foot">
+      <div class="stories"><p class="story"><span lang="de">In Rust malt man Schilder von Hand mit der Maus. Etwas Schönes gelingt so nur mit sehr viel Übung. Das Programm bringt stattdessen jedes beliebige Bild auf die Leinwand, vom einfachen Logo bis zum Foto.</span><span lang="en">In Rust you paint signs by hand with the mouse. Making something beautiful that way takes a lot of practice. The program puts any picture onto the canvas instead, from a simple logo to a photo.</span></p></div>
       <div class="links"><a class="btn main" href="https://github.com/aurevic279-a11y/rust-painter" target="_blank" rel="noopener"><span lang="de">Quellcode</span><span lang="en">Source code</span> <span class="arrow" aria-hidden="true">→</span></a></div>
       <details>
         <summary><span lang="de">So ist es gebaut</span><span lang="en">How it is built</span></summary>
@@ -236,7 +253,7 @@
           <li><span lang="de">Lässt sich jederzeit anhalten und macht auch nach einem Neustart an derselben Stelle weiter</span><span lang="en">Can be paused at any time and continues from the same spot, even after a restart</span></li>
         </ul>
         <ul class="tags"><li>Python</li><li>Tkinter</li><li>Pillow</li><li>Windows API</li></ul>
-        <p class="note"><span lang="de">Entwickelt mit Hilfe von Claude Code. Das Programm nutzt nur Maus, Tastatur und Screenshots, es greift nicht in das Spiel ein. Ob ein Server solche Hilfen erlaubt, muss man vorher prüfen.</span><span lang="en">Built with the help of Claude Code. The program only uses mouse, keyboard and screenshots and does not touch the game itself. Check first whether a server allows such tools.</span></p>
+        
       </details>
     </div>
     </div>
@@ -249,6 +266,15 @@
     <p class="end"><span lang="de">Ich erkläre gern im Gespräch, wie die Projekte aufgebaut sind und welche Entscheidungen ich dabei getroffen habe.</span><span lang="en">I am happy to explain in an interview how the projects are built and which decisions I made along the way.</span></p>
   </section>
 </main>
+
+<aside class="rail" id="rail">
+  <div class="term"><h2><i class="dot"></i><span lang="de">Was die Bots gerade tun</span><span lang="en">What the bots are doing</span></h2><div id="term"></div></div>
+  <dl class="sums">
+    <div><dt><span lang="de">Angebote gelesen (24 h)</span><span lang="en">Offers read (24 h)</span></dt><dd id="n-offers">–</dd></div>
+    <div><dt><span lang="de">Simulierte Trades</span><span lang="en">Simulated trades</span></dt><dd id="n-trades">–</dd></div>
+    <div><dt><span lang="de">Projekte</span><span lang="en">Projects</span></dt><dd>7</dd></div>
+  </dl>
+</aside>
 
 </div>
 </body>

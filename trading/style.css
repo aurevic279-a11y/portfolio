@@ -59,7 +59,7 @@ svg text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nu
 .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 10px 18px 16px; font-size: 13px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .k { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.k.pos { background: var(--pos); } .k.neg { background: var(--neg); } .k.dim { background: var(--muted); opacity: .4; }
+.k.pos { background: var(--pos); } .k.neg { background: var(--neg); }
 .k.line { height: 2px; width: 16px; border-radius: 1px; } .k.e20 { background: var(--e20); } .k.e50 { background: var(--e50); }
 .k.zone { background: color-mix(in srgb, var(--muted) 30%, transparent); } .k.cone { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 
@@ -125,3 +125,17 @@ footer p { margin: 0 0 6px; }
   .seg { width: 100%; } .seg button { flex: 1; padding: 7px 4px; } .chart { padding: 12px 6px 0; } .price { font-size: 36px; } th, td { padding: 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .live.on i { animation: none; } }
+
+/* gold forecasts */
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 34px; }
+.score strong { display: block; font-size: 46px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 680; color: var(--pos-ink); }
+.score p b { display: block; color: var(--ink); font-weight: 600; margin-top: 6px; } .score p span { font-size: 13.5px; }
+#p-days { display: flex; gap: 3px; height: 34px; align-items: flex-end; margin-top: 14px; }
+#p-days i { flex: 1; background: var(--pos); border-radius: 2px; min-height: 2px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.panel.pad .also { margin: 16px 0 0; }
+.facts { margin: 0; display: grid; gap: 0; } .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; } .facts div:last-child { border: 0; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.fine { font-size: 13.5px; color: var(--muted); margin: 18px 0 0; }
+.three .brow { grid-template-columns: minmax(84px, 1.2fr) 1.3fr 40px; gap: 10px; }
+@media (max-width: 900px) { .proof, .three { grid-template-columns: 1fr; } }

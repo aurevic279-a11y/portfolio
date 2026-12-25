@@ -37,3 +37,15 @@ export function whileVisible(node, on) {
 }
 // Call `fn` now and then every `ms` until stopped.
 export const every = (ms, fn) => { fn(); const id = setInterval(fn, ms); return () => clearInterval(id); };
+
+export const bus = new EventTarget(); // live data for everyone who wants to show it
+export function loop(frame) { // requestAnimationFrame loop with the time since the last frame
+  let id, last = performance.now();
+  const step = now => { const dt = Math.min(60, now - last); last = now; frame(dt); id = requestAnimationFrame(step); };
+  id = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(id);
+}
+export function sharp(canvas, w, h) { // draw in CSS pixels, crisp on every display
+  const r = Math.min(2, devicePixelRatio || 1); canvas.width = w * r; canvas.height = h * r;
+  const c = canvas.getContext('2d'); c.scale(r, r); return c;
+}

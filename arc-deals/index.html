@@ -27,7 +27,7 @@
 
 <section id="deals">
   <h2>Deal feed</h2>
-  <p class="sub">Newest first. Scroll through the list, filter it or search for an item. Seeds are the currency inside the game, not real money.</p>
+  <p class="sub">Newest first. Scroll through the list, filter it or search for an item. Seeds are money inside the game, <a href="#seeds-h">explained below</a>.</p>
   <div class="controls">
     <div class="seg" id="filter" role="group" aria-label="Filter by kind">
       <button data-f="" aria-pressed="true">All</button><button data-f="top" aria-pressed="false">Buy now</button><button data-f="good" aria-pressed="false">Good</button><button data-f="barter" aria-pressed="false">Barter</button><button data-f="order" aria-pressed="false">Buyer pays more</button>
@@ -36,6 +36,15 @@
     <span id="count" role="status"></span>
   </div>
   <div class="panel feed" id="feed" tabindex="0" role="region" aria-label="Deal feed"></div>
+</section>
+
+<section aria-labelledby="seeds-h">
+  <h2 id="seeds-h">Why seeds, and why a bot?</h2>
+  <div class="three seeds">
+    <div class="panel pad"><h3>What seeds are</h3><p>In ARC Raiders you collect plant seeds during your raids. They are easy to carry in large numbers and many players want them, so they became the money of the player market.</p></div>
+    <div class="panel pad"><h3>Why they are worth something</h3><p>The trader Celeste sells crafting materials and accepts only seeds for them. Players also pay each other with seeds for weapons, blueprints and parts.</p></div>
+    <div class="panel pad"><h3>What the bot is for</h3><p>I built it for myself. Buy something far below its price, pass it on at the normal price, and rare gear comes much faster. Nobody finds these offers by hand among thousands.</p></div>
+  </div>
 </section>
 
 <section aria-labelledby="days-h">
@@ -60,7 +69,7 @@
 
 <footer>
   <p>Private hobby project, not affiliated with Embark Studios or MetaForge. Player names are the public names from the market.</p>
-  <p>Built with the help of Claude Code. <a href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener">Source code</a> · <a href="../">Back to the portfolio</a></p>
+  <p><a href="https://github.com/aurevic279-a11y/arc-deals" target="_blank" rel="noopener">Source code</a> · <a href="../">Back to the portfolio</a></p>
 </footer>
 </main>
 <noscript><p class="wrap">This page needs JavaScript to show the feed.</p></noscript>

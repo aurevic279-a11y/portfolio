@@ -2,6 +2,7 @@ import { $ } from './util.js';
 import { start as trader } from './trader.js';
 import { start as arc } from './arc.js';
 import { start as demos } from './demos.js';
+import { dots, terminal } from './ambient.js';
 
 const root = document.documentElement;
 
@@ -37,5 +38,5 @@ let queued = false;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
 addEventListener('resize', mark);
 
-trader(); arc(); demos();
+dots(); terminal(); trader(); arc(); demos();
 show(root.lang);

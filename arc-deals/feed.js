@@ -99,7 +99,7 @@ function days() {
   const box = $('days'), W = box.clientWidth - 24, H = 170, n = W < 520 ? 7 : 12, count = {};
   for (const d of data.deals) count[dayKey(d.at)] = (count[dayKey(d.at)] || 0) + 1;
   const first = data.deals.length ? dayKey(data.deals.at(-1).at) : '', L = [];
-  for (let i = n - 1; i >= 0; i--) { const t = data.at - i * 864e5, k = dayKey(t); if (k > first) L.push({ t, v: count[k] || 0, today: i === 0 }); }
+  for (let i = n - 1; i >= 0; i--) { const t = data.at - i * 864e5, k = dayKey(t); if (k > first) L.push({ t, v: count[k] || 0, today: k === dayKey(Date.now()) }); }
   const max = Math.max(1, ...L.map(d => d.v)), slot = W / Math.max(1, L.length), w = Math.min(56, slot - 8), base = H - 28;
   const svg = sv('svg', { height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Deals per day: ' + L.map(d => `${dayName(d.t)} ${d.v}`).join(', ') });
   svg.append(sv('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'var(--line)' }));

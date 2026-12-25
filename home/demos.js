@@ -1,27 +1,23 @@
 // Small demonstrations for the other projects. Each one runs only while it is on screen.
-import { $, el, sv, t, money, calm, whileVisible } from './util.js';
-
-function loop(frame) { // requestAnimationFrame loop with the time since the last frame
-  let id, last = performance.now();
-  const step = now => { const dt = Math.min(60, now - last); last = now; frame(dt); id = requestAnimationFrame(step); };
-  id = requestAnimationFrame(step);
-  return () => cancelAnimationFrame(id);
-}
-function sharp(canvas, w, h) { // draw in CSS pixels, crisp on every display
-  const r = Math.min(2, devicePixelRatio || 1); canvas.width = w * r; canvas.height = h * r;
-  const c = canvas.getContext('2d'); c.scale(r, r); return c;
-}
+import { $, el, sv, t, money, calm, loop, sharp, whileVisible } from './util.js';
 
 // ---------- RefBacker: how much of a fee comes back ----------
 function refbacker() {
-  const input = $('r-fee'), show = () => { $('r-paid').textContent = money(+input.value); $('r-back').textContent = money(input.value * 0.3, 2); };
+  const input = $('r-fee'), show = () => { $('r-paid').textContent = money(+input.value); $('r-back').textContent = money(input.value * 0.15, 2); };
   input.addEventListener('input', show); document.addEventListener('languagechange', show); show();
+  // two pages of the real site take turns
+  const shots = [...document.querySelectorAll('.r-shot img')]; let i = 0;
+  if (!calm.matches) whileVisible($('refbacker'), () => { const id = setInterval(() => { shots[i].classList.remove('on'); i = (i + 1) % shots.length; shots[i].classList.add('on'); }, 4200); return () => clearInterval(id); });
 }
 
 // ---------- GolemAge: the same base by day and by night ----------
 function golemage() {
   const box = $('g-box'), input = box.querySelector('input'), set = v => box.style.setProperty('--x', v + '%');
   let touched = false;
+  // the join code: five characters, like in the game
+  const tiles = [...document.querySelectorAll('#g-code i')], ABC = 'abcdefghkmnpqrstuvwxyz23456789';
+  const code = () => tiles.forEach((n, k) => setTimeout(() => { n.textContent = ABC[Math.floor(Math.random() * ABC.length)]; if (!calm.matches) n.animate([{ transform: 'rotateX(90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'ease-out' }); }, k * 90));
+  code(); if (!calm.matches) whileVisible($('g-code'), () => { const id = setInterval(code, 3800); return () => clearInterval(id); });
   input.addEventListener('input', () => { touched = true; set(input.value); });
   whileVisible(box, () => {
     if (touched || calm.matches) return;

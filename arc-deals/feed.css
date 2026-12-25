@@ -24,6 +24,7 @@
 @keyframes arrive { from { background: var(--accent-soft); } }
 .empty { padding: 40px 20px; text-align: center; color: var(--muted); margin: 0; }
 input[type=search] { font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; width: 190px; }
+.seeds { margin-top: 16px; }
 .days { min-height: 0; padding-bottom: 14px; }
 .days svg .n { fill: var(--ink); font-weight: 600; }
 @media (max-width: 640px) {
