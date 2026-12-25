@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-23",
-  "version": 1,
+  "updated": "2026-12-25",
+  "version": 3,
   "photo": "foto.jpg",
-  "pdf": null,
-  "role": { "de": "Softwareentwickler · Full-Stack, Web & Mobile", "en": "Software developer · full stack, web & mobile" },
-  "summary": { "de": "Bachelor im Bereich Handel und Management. Ich programmiere seit 2017, zuerst C++, dann AutoHotkey und Python, seit 2022 auch mit KI. Seit 2018 baue ich PCs, richte Windows für mich und andere ein und betreibe eigene Linux-Server. Ich lerne schnell und arbeite gern im Büro oder remote.", "en": "Bachelor’s degree in trade and management. I have been programming since 2017, first C++, then AutoHotkey and Python, and since 2022 also with AI. Since 2018 I have been building PCs, setting up Windows for myself and others and running my own Linux servers. I learn fast and enjoy working in an office or remotely." },
+  "pdf": "Maksym_Kobzar_Lebenslauf.pdf",
+  "role": { "de": "Softwareentwicklung, Automatisierung und KI", "en": "Software development, automation and AI" },
+  "summary": { "de": "Bachelor im Bereich Handel und Management. Ich programmiere seit 2017, zuerst C++, dann AutoHotkey und Python, seit 2022 auch mit KI. Heute entwickle ich Web-Plattformen, Bots und Datenauswertungen und betreibe eigene Linux-Server. Ich lerne schnell und arbeite gern im Büro oder remote.", "en": "Bachelor’s degree in trade and management. I have been programming since 2017, first C++, then AutoHotkey and Python, and since 2022 also with AI. Today I build web platforms, bots and data analysis tools and run my own Linux servers. I learn fast and enjoy working in an office or remotely." },
   "facts": [
     {
       "label": { "de": "Programmiert seit", "en": "Programming since" },
@@ -108,27 +108,37 @@
       ]
     },
     {
-      "group": "Office",
+      "group": { "de": "Büro und Handel", "en": "Office and trade" },
       "items": [
         "Word",
         "Excel",
         "PowerPoint",
-        "Outlook"
+        "Outlook",
+        { "de": "Rechnungswesen", "en": "Accounting" },
+        { "de": "Außenhandel", "en": "Foreign trade" },
+        { "de": "Zoll", "en": "Customs" },
+        { "de": "Warenkunde", "en": "Commodity science" }
       ]
     }
   ],
   "projects": [
     {
-      "since": { "de": "seit 2025", "en": "since 2025" },
-      "name": "RefBacker",
-      "link": "../#refbacker",
-      "text": { "de": "Web-Plattform und Telegram Mini App, im Auftrag entwickelt. Node.js, PostgreSQL, Preact, Anmeldung per E-Mail, Telegram und Google, automatisierte Tests, tägliche Backups.", "en": "Web platform and Telegram Mini App, commissioned work. Node.js, PostgreSQL, Preact, sign-in with email, Telegram and Google, automated tests, daily backups." }
+      "since": { "de": "seit 11/2026", "en": "since 11/2026" },
+      "name": "Paper Trading Lab",
+      "link": "../#trader",
+      "text": { "de": "Testet Handelsstrategien rund um die Uhr mit echten Marktpreisen und simuliertem Geld, dazu eigene Goldprognosen. Node.js auf eigenem Linux-Server, Live-Ansicht im Browser.", "en": "Tests trading strategies around the clock with real market prices and simulated money, plus its own gold forecasts. Node.js on my own Linux server, live view in the browser." }
     },
     {
       "since": { "de": "seit 10/2026", "en": "since 10/2026" },
       "name": "ARC-Deals",
       "link": "../#arc",
-      "text": { "de": "Prüft rund um die Uhr mehrere Tausend Angebote über eine REST-API und meldet günstige per Telegram.", "en": "Checks several thousand offers around the clock through a REST API and reports the cheap ones via Telegram." }
+      "text": { "de": "Prüft rund um die Uhr mehrere Tausend Angebote über eine REST-API und meldet günstige per Telegram. Für Freitext ist ein Sprachmodell eingebaut; den Preis berechnet immer der Code.", "en": "Checks several thousand offers around the clock through a REST API and reports the cheap ones via Telegram. A language model is built in for free text; the price is always calculated by the code." }
+    },
+    {
+      "since": { "de": "seit 2025", "en": "since 2025" },
+      "name": "RefBacker",
+      "link": "../#refbacker",
+      "text": { "de": "Web-Plattform und Telegram Mini App. Auftragsarbeit, noch nicht in Betrieb. Node.js, PostgreSQL, Preact, Anmeldung per E-Mail, Telegram und Google, automatisierte Tests, tägliche Backups.", "en": "Web platform and Telegram Mini App. Commissioned work, not in operation yet. Node.js, PostgreSQL, Preact, sign-in with email, Telegram and Google, automated tests, daily backups." }
     },
     {
       "since": { "de": "seit 10/2026", "en": "since 10/2026" },
