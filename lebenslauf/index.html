@@ -46,6 +46,7 @@
   <section id="werdegang" class="cv-two">
     <div><h2><span lang="de">Werdegang</span><span lang="en">Career</span></h2><div class="cv-path"><span class="line"></span><div id="career" class="cv-steps"></div></div></div>
     <div><h2><span lang="de">Bildung</span><span lang="en">Education</span></h2><div class="cv-path"><span class="line"></span><div id="education" class="cv-steps"></div></div></div>
+    <div id="more" hidden><h2><span lang="de">Weitere Zertifikate</span><span lang="en">More certificates</span></h2><div class="cv-docs" id="more-docs"></div></div>
   </section>
   <section id="kenntnisse" class="cv-two">
     <div><h2><span lang="de">Kenntnisse</span><span lang="en">Skills</span></h2><div class="cv-skills" id="skills"></div></div>
@@ -56,5 +57,9 @@
 </main>
 
 </div>
+<dialog id="viewer" aria-labelledby="v-title">
+  <header><h2 id="v-title"></h2><span id="v-count"></span><button type="button" id="v-zoom" aria-pressed="false"></button><button type="button" id="v-close">✕</button></header>
+  <div id="v-pages" tabindex="0"></div>
+</dialog>
 </body>
 </html>

@@ -34,11 +34,13 @@
     {
       "from": "09/2024",
       "to": "07/2025",
+      "docs": "b2",
       "title": { "de": "Sprachkurs Deutsch B2", "en": "German course, level B2" }
     },
     {
       "from": "03/2023",
       "to": "02/2024",
+      "docs": "b1",
       "title": { "de": "Sprachkurs Deutsch B1", "en": "German course, level B1" },
       "text": { "de": "Abschluss: B1-Zertifikat (g.a.s.t.)", "en": "Completed with the B1 certificate (g.a.s.t.)" }
     }
@@ -47,6 +49,7 @@
     {
       "from": "09/2021",
       "to": "06/2025",
+      "docs": "bachelor",
       "title": "Bachelor of Business, Trade and Exchange Activities",
       "place": { "de": "Nationale Taras-Schewtschenko-Universität Luhansk, Sitz Poltava", "en": "Luhansk Taras Shevchenko National University, based in Poltava" },
       "text": { "de": "Programm Warenkunde und Zollexpertise, Vollzeit, ab 2023 online. 240 ECTS, Ø 79,8 von 100 (ca. 2,2), anabin H+.", "en": "Programme in commodity science and customs expertise, full time, online from 2023. 240 ECTS, average 79.8 of 100, listed as H+ in anabin." }
@@ -54,12 +57,14 @@
     {
       "from": "2016",
       "to": "2021",
+      "docs": "gymnasium",
       "title": { "de": "Sprachgymnasium Nr. 36", "en": "Language-focused secondary school No. 36" },
       "place": "Luhansk"
     },
     {
       "from": "2010",
       "to": "2016",
+      "docs": "schule",
       "title": { "de": "Grund- und Mittelschule Nr. 1", "en": "Primary and middle school No. 1" },
       "place": "Schtschastja"
     }

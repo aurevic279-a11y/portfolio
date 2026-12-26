@@ -5,11 +5,12 @@ import { dots } from '../home/ambient.js';
 const root = document.documentElement;
 const say = v => (v && typeof v === 'object' ? v[german() ? 'de' : 'en'] ?? v.de : v); // plain text or { de, en }
 const pdfs = document.querySelectorAll('.pdf');
-let cv = null;
+let cv = null, docs = {}; // docs: certificates by entry, made by dokumente.py
 
 const words = items => el('p', {}, items.map(say).join(', '));
+const papers = key => docs[key]?.length ? el('div', { class: 'cv-docs' }, docs[key].map(paper)) : null;
 const step = x => el('article', { class: 'cv-step' }, el('time', {}, [say(x.from), say(x.to)].filter(Boolean).join(' – ')),
-  el('div', {}, el('h3', {}, say(x.title)), x.place && el('p', { class: 'cv-place' }, say(x.place)), x.text && el('p', {}, say(x.text))));
+  el('div', {}, el('h3', {}, say(x.title)), x.place && el('p', { class: 'cv-place' }, say(x.place)), x.text && el('p', {}, say(x.text)), papers(x.docs)));
 
 function draw() {
   if (!cv) return;
@@ -24,8 +25,28 @@ function draw() {
   $('projects').replaceChildren(...cv.projects.map(p => el(p.link ? 'a' : 'div', { class: 'cv-card', href: p.link }, el('h3', {}, say(p.name), p.link && el('span', { class: 'arrow', 'aria-hidden': 'true' }, ' →')), el('time', {}, say(p.since)), el('p', {}, say(p.text)))));
   $('languages').replaceChildren(...cv.languages.map(l => el('div', { class: 'cv-lang' }, el('h3', {}, say(l.name)), el('p', {}, say(l.level)))));
   $('interests').replaceChildren(words(cv.interests));
+  $('more').hidden = !docs.weitere?.length; $('more-docs').replaceChildren(...(docs.weitere || []).map(paper));
   $('updated').textContent = new Date(cv.updated + 'T12:00').toLocaleDateString(german() ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
+
+// ---------- certificates: a click shows the pages on this site ----------
+const viewer = $('viewer'), sheets = $('v-pages');
+function paper(d) {
+  const b = el('button', { type: 'button', class: 'cv-doc' }, el('img', { src: 'dokumente/' + d.pages[0].src, alt: '', loading: 'lazy' }), el('span', {}, d.title, el('small', {}, german() ? 'Ansehen' : 'View')));
+  b.addEventListener('click', () => open(d)); return b;
+}
+function open(d) {
+  $('v-title').textContent = d.title; $('v-count').textContent = d.pages.length > 1 ? d.pages.length + (german() ? ' Seiten' : ' pages') : '';
+  $('v-close').setAttribute('aria-label', german() ? 'Schließen' : 'Close'); zoom(false);
+  sheets.replaceChildren(...d.pages.map((p, i) => el('img', { src: 'dokumente/' + p.src, width: p.w, height: p.h, alt: `${d.title}, ${german() ? 'Seite' : 'page'} ${i + 1}`, loading: i ? 'lazy' : 'eager' })));
+  viewer.showModal(); sheets.scrollTo(0, 0); root.classList.add('viewing'); history.pushState({ viewer: true }, ''); // the back button of the phone closes the document
+}
+function zoom(on) { sheets.classList.toggle('large', on); $('v-zoom').setAttribute('aria-pressed', on); $('v-zoom').textContent = on ? (german() ? 'Kleiner' : 'Smaller') : (german() ? 'Größer' : 'Larger'); }
+$('v-zoom').addEventListener('click', () => zoom(!sheets.classList.contains('large')));
+$('v-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', e => { if (e.target === viewer || e.target === sheets) viewer.close(); });
+viewer.addEventListener('close', () => { root.classList.remove('viewing'); sheets.replaceChildren(); if (history.state?.viewer) history.back(); });
+addEventListener('popstate', () => { if (viewer.open) viewer.close(); });
 
 const buttons = document.querySelectorAll('.langs button');
 function show(lang) {
@@ -52,4 +73,5 @@ addEventListener('resize', mark);
 addEventListener('beforeprint', () => parts.forEach(p => p.classList.add('seen')));
 
 dots(); show(root.lang);
+fetch('dokumente/index.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).then(d => { docs = d; draw(); mark(); }).catch(() => {}); // none uploaded yet: the CV works without
 fetch('cv.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { cv = d; draw(); mark(); }).catch(e => { console.error(e); $('summary').textContent = german() ? 'Der Lebenslauf konnte nicht geladen werden.' : 'The CV could not be loaded.'; });
