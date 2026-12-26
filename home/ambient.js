@@ -70,7 +70,7 @@ export function terminal() {
   });
   bus.addEventListener('gold', e => {
     const g = e.detail, side = g.call.side;
-    add([{ at: g.bars.at(-1)[0] + 36e5, who: 'gold', key: 'g' + g.bars.at(-1)[0], text: () => t(`${side > 0 ? 'eher steigend' : side < 0 ? 'eher fallend' : 'keine klare Richtung'}, Spanne für 24 Stunden ${num(g.range[24][0])} bis ${num(g.range[24][4])} $`, `${side > 0 ? 'rather rising' : side < 0 ? 'rather falling' : 'no clear direction'}, 24-hour range $${num(g.range[24][0])} to $${num(g.range[24][4])}`) }]);
+    add([{ at: g.bars.at(-1)[0] + 36e5, who: 'gold', key: 'g' + g.bars.at(-1)[0], text: () => t(`${side > 0 ? 'eher steigend' : side < 0 ? 'eher fallend' : 'keine klare Richtung'}, Spanne für 24 Stunden ${num(g.range[24][0])} bis ${num(g.range[24][4])} $`, `${side > 0 ? 'more likely up' : side < 0 ? 'more likely down' : 'no clear direction'}, 24-hour range $${num(g.range[24][0])} to $${num(g.range[24][4])}`) }]);
     from('gold');
   });
   setTimeout(begin, 5000); // do not wait forever for a bot that does not answer

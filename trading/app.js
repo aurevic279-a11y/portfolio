@@ -112,7 +112,7 @@ function ranking() {
 
 // ---------- strategy cards ----------
 const view = { filter: 'all', group: '', all: false };
-const FIRST = 9;
+const FIRST = matchMedia('(max-width: 640px)').matches ? 4 : 9;
 
 function spark(curve, base, label) {
   const W = 300, H = 46, lo = Math.min(...curve, base), hi = Math.max(...curve, base), X = i => i / Math.max(1, curve.length - 1) * W, Y = v => 3 + (hi - v) / (hi - lo || 1) * (H - 6);
@@ -158,7 +158,7 @@ function price() {
 function gold() {
   const g = data.gold, c = g.call, down = c.side < 0;
   $('g-call').className = 'call ' + (down ? 'is-down' : 'is-up');
-  $('g-call').replaceChildren(el('span', { class: 'label' }, 'Where gold is heading'), el('b', {}, (down ? '↘ Rather falling' : '↗ Rather rising') + (c.weak ? ', weak signal' : '')), `Target ${usd(c.target)}. If ${usd(c.invalid)} comes first, the forecast was wrong.`);
+  $('g-call').replaceChildren(el('span', { class: 'label' }, 'Where gold is heading'), el('b', {}, (down ? '↘ More likely down' : '↗ More likely up') + (c.weak ? ', weak signal' : '')), `Target ${usd(c.target)}. If ${usd(c.invalid)} comes first, the forecast was wrong.`);
   goldChart();
   (gold.machine ||= machine($('machine'))).show(g);
   const share = x => Math.round(x * 100) + '%', year = t => new Date(t).getFullYear();

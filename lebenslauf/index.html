@@ -33,13 +33,15 @@
     <span class="mark" id="mark"></span>
   </nav>
   <div class="langs" role="group" aria-label="Sprache / Language" style="--n:3"><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="en">English</button></div>
-  <div style="--n:4"><a class="btn main" id="pdf" href="#" role="button"><span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span></a></div>
+  <div class="side-pdf" style="--n:4"><a class="btn main pdf" href="#" role="button"><span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span></a></div>
 </header>
 
 <main>
   <section id="profil"><div class="cv-hero">
     <div class="cv-photo"><img id="photo" alt="Maksym Kobzar" width="600" height="720" src="foto.jpg"></div>
-    <div><h2>Maksym Kobzar</h2><p class="role" id="role">&nbsp;</p><p id="summary"></p><dl class="cv-facts" id="facts"></dl></div>
+    <div><h2>Maksym Kobzar</h2><p class="role" id="role">&nbsp;</p><p id="summary"></p></div>
+    <div class="cv-contact"><a class="btn main" id="mail" href="#"></a><a class="btn main" id="tel" href="#"></a><a class="btn pdf" href="#" role="button"><span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span></a></div>
+    <dl class="cv-facts" id="facts"></dl>
   </div></section>
   <section id="werdegang" class="cv-two">
     <div><h2><span lang="de">Werdegang</span><span lang="en">Career</span></h2><div class="cv-path"><span class="line"></span><div id="career" class="cv-steps"></div></div></div>
@@ -50,7 +52,7 @@
     <div><h2><span lang="de">Sprachen</span><span lang="en">Languages</span></h2><div class="cv-langs" id="languages"></div><h2 class="next"><span lang="de">Interessen</span><span lang="en">Interests</span></h2><div id="interests"></div></div>
   </section>
   <section id="projekte"><h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2><div class="cv-cards" id="projects"></div>
-    <p class="cv-end"><span lang="de">Stand</span><span lang="en">As of</span>: <span id="updated"></span>. <span lang="de">Telefon und E-Mail stehen im PDF.</span><span lang="en">My phone number and e-mail are in the PDF.</span></p></section>
+    <p class="cv-end"><span lang="de">Stand</span><span lang="en">As of</span>: <span id="updated"></span>.</p></section>
 </main>
 
 </div>

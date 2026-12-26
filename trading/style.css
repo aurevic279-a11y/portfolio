@@ -172,3 +172,17 @@ footer p { margin: 0 0 6px; }
 .ta-says.up { color: var(--pos-ink); } .ta-says.down { color: var(--neg-ink); } .ta-chips .up, .ta-details .up { color: var(--pos-ink); } .ta-chips .down, .ta-details .down { color: var(--neg-ink); }
 .ta-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; margin: 22px 0 0; } .ta-details h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15.5px; } .ta-details p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 900px) { .ta-details { grid-template-columns: 1fr; gap: 16px; } .ta-panel { padding: 14px; } }
+
+/* tighter on phones */
+@media (max-width: 640px) {
+  header { padding-top: 24px; } section { padding-top: 34px; } h1 { font-size: 27px; } .lead { font-size: 16.5px; } h2 { font-size: 22px; } h3.gap { margin: 26px 0 8px; } .sub { margin-bottom: 12px; font-size: 15.5px; }
+  .tiles { margin-top: 18px; gap: 8px; } .tile { padding: 10px 12px; min-height: 0; } .tile strong { font-size: 20px; } .tile small { line-height: 1.35; display: block; }
+  .panel.pad { padding: 14px 16px; } .panel.pad p { font-size: 15px; line-height: 1.5; } .two, .proof, .three { gap: 8px; margin-top: 8px; }
+  .flow { gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; } .flow li { border: 0; border-radius: 0; background: none; padding: 11px 14px 11px 50px; } .flow li + li { border-top: 1px solid var(--line); } .flow li::before { position: absolute; left: 13px; top: 12px; width: 25px; height: 25px; margin: 0; } .flow b { margin-bottom: 1px; }
+  .cards { gap: 8px; } .card { padding: 12px 14px; } .card .chips { margin: 4px 0 6px; } .card p { margin-bottom: 6px; } .spark { height: 34px; margin: 4px 0 6px; } .stats { border: 0; padding: 0; } .stats div { display: flex; gap: 5px; align-items: baseline; } .stats dd { font-size: 13px; }
+  #trades td:nth-child(3), #trades th:nth-child(3), #trades td:nth-child(4), #trades th:nth-child(4), #trades td:nth-child(6), #trades th:nth-child(6), #trades tr:nth-child(n+7) { display: none; } #trades td { white-space: normal; } #trades td:nth-child(5) { white-space: nowrap; }
+  .goldtop { gap: 12px; } #g-chips.ta-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #g-chips button { flex: none; }
+  .ta-details { gap: 10px; margin-top: 14px; } .ta-details h4 { margin: 0; } .ta-details p { font-size: 14px; }
+  .m-col, .machine { gap: 8px; } .m-card { opacity: 1; padding: 10px 13px; } .m-out { transform: none; padding: 14px; }
+  .score { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; align-items: center; } .score strong { font-size: 32px; } .score p b { margin-top: 0; } #p-days { grid-column: 1 / -1; margin-top: 10px; height: 26px; }
+}

@@ -1,8 +1,9 @@
 {
-  "updated": "2026-12-25",
-  "version": 4,
+  "updated": "2026-12-26",
+  "version": 5,
   "photo": "foto.jpg",
   "pdf": "Maksym_Kobzar_Lebenslauf.pdf",
+  "contact": { "email": "warmraz13@gmail.com", "phone": "+49 1556 5629909" },
   "role": { "de": "Softwareentwicklung, Automatisierung und KI", "en": "Software development, automation and AI" },
   "summary": { "de": "Bachelor im Bereich Handel und Management. Ich programmiere seit 2017, zuerst C++, dann AutoHotkey und Python, seit 2022 auch mit KI. Heute entwickle ich Web-Plattformen, Bots und Datenauswertungen und betreibe eigene Linux-Server. Ich lerne schnell und arbeite gern im Büro oder remote.", "en": "Bachelor’s degree in trade and management. I have been programming since 2017, first C++, then AutoHotkey and Python, and since 2022 also with AI. Today I build web platforms, bots and data analysis tools and run my own Linux servers. I learn fast and enjoy working in an office or remotely." },
   "facts": [

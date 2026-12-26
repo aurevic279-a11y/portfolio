@@ -195,7 +195,6 @@ input[type=range] { width: 100%; accent-color: var(--p); cursor: pointer; margin
 }
 @media (max-width: 1020px) {
   .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px; max-width: 820px; }
-  .side { position: static; height: auto; padding: 36px 0 0; gap: 18px; } .toc { display: none; } .skills { margin: 0; }
   main { padding-top: 32px; gap: 28px; }
 }
 @media (max-width: 700px) {
@@ -252,3 +251,30 @@ input[type=range] { width: 100%; accent-color: var(--p); cursor: pointer; margin
 @media (prefers-reduced-motion: reduce) { .ta * { animation: none !important; } }
 #t-gold { margin-top: 12px; min-height: 360px; } #t-gold svg { display: block; width: 100%; } #t-gold text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; } #t-gold .strong { font-size: 13.5px; } #t-gold .strong.small { font-size: 12px; }
 #t-chips { margin-top: 12px; } #t-chips.ta-chips { gap: 5px; } #t-chips button { padding: 3px 9px; font-size: 13px; }
+
+/* ---------- contact, and everything tighter on phones ---------- */
+.contact { display: grid; gap: 2px; font-size: 15px; font-weight: 600; } .contact a { text-decoration: none; justify-self: start; } .contact a:hover { text-decoration: underline; }
+summary .small { display: none; }
+@media (max-width: 1020px) {
+  .side { display: contents; } .side > * { margin-top: 16px; } .side > :first-child { margin-top: 24px; } .side .langs { justify-self: start; } .side .skills { margin-top: 14px; }
+  .project { scroll-margin-top: 64px; } .js .project, .js .extra { transform: none; } .side .toc { order: 1; } main { order: 2; }
+  .side .toc { display: flex; gap: 6px; position: sticky; top: 0; z-index: 5; margin: 14px -20px 0; padding: 9px 20px; overflow-x: auto; scrollbar-width: none; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toc::before, .toc .mark { display: none; } .toc a { flex: none; padding: 5px 12px; font-size: 14.5px; border-radius: 9px; background: var(--tag); } .toc a[aria-current] { transform: none; background: var(--ink); color: var(--card); }
+  main { padding-top: 18px; }
+}
+@media (max-width: 700px) {
+  .page { padding: 0 14px; } .side .toc { margin-inline: -14px; padding-inline: 14px; } main { gap: 16px; padding-bottom: 40px; }
+  h1 { font-size: 31px; } h1 br { display: none; } .role { margin-top: 4px; } .side .skills { display: none; }
+  .contact { grid-template-columns: 1.2fr 1fr; gap: 8px; } .contact a { justify-self: stretch; text-align: center; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 4px; font-size: 14px; color: var(--ink); }
+  .project { border-radius: 14px; } .head { padding: 15px 16px 11px; } .head h2 { font-size: 21px; } .head p { font-size: 15.5px; line-height: 1.5; } .badge { font-size: 12px; padding: 1px 8px; }
+  .foot { padding: 13px 16px 15px; display: grid; grid-template-columns: minmax(0, 1fr); } .foot .links { order: 1; } .foot details { order: 2; margin-top: 10px; } .btn { padding: 9px 14px; }
+  .stories { margin-bottom: 12px; } .story { font-size: 15.5px; line-height: 1.5; } .foot:not(:has(details[open])) .story + .story { display: none; } .foot:not(:has(details[open])) .story { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  summary .wide { display: none; } summary .small { display: inline; } details ul.points { padding-left: 18px; font-size: 15px; line-height: 1.5; }
+  .t-cell { padding: 13px 16px; } .t-line { grid-template-columns: minmax(0, 1fr) 76px 62px; align-items: center; padding: 3px 0; } .t-line svg { grid-column: 2; grid-row: 1; } .t-line b { grid-column: 3; } .t-trades { display: none; }
+  #t-chips.ta-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } #t-chips button { flex: none; } #t-gold { min-height: 300px; } .big { font-size: 27px; } .t-hit { margin-top: 10px; }
+  #a-sieve { height: 206px; } .a-left { padding: 10px 0; } .a-left .cap { padding: 0 16px; } .a-gates li { left: 16px; } .a-right { padding: 14px 16px; } #a-spot { min-height: 214px; } .a-card { padding: 13px 16px; } .a-card h3 { font-size: 16.5px; margin-bottom: 6px; } .a-gain { margin-top: 6px; } .a-gain strong { font-size: 22px; } .a-dots { margin-top: 10px; }
+  .r-grid { padding: 14px 16px; gap: 14px; } .r-login { display: none; }
+  .g-coop { grid-template-columns: auto minmax(0, 1fr); padding: 11px 16px; gap: 14px; } .g-coop p:first-child { display: none; } #g-code { gap: 4px; } #g-code i { width: 26px; height: 32px; font-size: 16px; }
+  #b-demo { height: 215px; margin: 14px 0; } .d-pair { padding: 14px 16px; } .p-box { padding: 14px 16px; }
+  .extra { gap: 14px; } .extra .end { padding-top: 14px; }
+}

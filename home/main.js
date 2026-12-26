@@ -30,6 +30,7 @@ function mark() {
   const now = atEnd ? blocks.at(-1) : blocks.findLast(b => b.getBoundingClientRect().top < innerHeight * .4) || blocks[0], a = links.get(now);
   if (now !== current) {
     current = now; links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true');
+    const bar = a.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); // phone: the bar follows
     document.body.style.setProperty('--glow', getComputedStyle(now).getPropertyValue('--p'));
   }
   $('mark').style.transform = `translateY(${a.offsetTop + (a.offsetHeight - 24) / 2}px)`;

@@ -74,7 +74,8 @@ function toggle() {
 
 // ---------- the sieve ----------
 function sieve() {
-  const canvas = $('a-sieve'), H = 310, GATES = [84, 158, 232];
+  const canvas = $('a-sieve'), phone = matchMedia('(max-width: 700px)').matches, H = phone ? 206 : 310, GATES = phone ? [50, 102, 154] : [84, 158, 232];
+  canvas.style.height = H + 'px'; document.querySelectorAll('.a-gates li').forEach((li, i) => { li.style.top = GATES[i] - 14 + 'px'; });
   let W = 0, c, seeds = [], rings = [], debt = 0, pass = 900, colors;
   const size = () => { W = canvas.clientWidth; c = sharp(canvas, W, H); const s = getComputedStyle(canvas); colors = { p: s.getPropertyValue('--p'), line: s.getPropertyValue('--line'), muted: s.getPropertyValue('--muted') }; };
   const seed = win => ({ x: 14 + Math.random() * (W - 28), y: -8, v: win ? 74 : 60 + Math.random() * 42, a: 1, r: Math.random() * 6, spin: (Math.random() - .5) * 3, out: false, win, stop: win ? 9 : Math.random() < .56 ? 0 : Math.random() < .68 ? 1 : 2, hue: ['#a98a5b', '#8e9a5e', '#b8a878', '#8a7a68'][Math.floor(Math.random() * 4)] });

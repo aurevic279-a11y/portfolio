@@ -33,7 +33,7 @@ export function machine(box) {
     const fund = gauge('Fundamental analysis', back / 25, back > 1.5 ? 'good for gold' : back < -1.5 ? 'bad for gold' : 'neutral');
     const agree = Math.abs(back) <= 1.5 ? 'The fundamentals stay neutral.' : Math.sign(back) === side ? 'The fundamentals agree.' : 'The fundamentals disagree, so be careful.';
     const result = el('div', { class: 'm-card m-out' }, el('h4', {}, 'Forecast for the next 24 hours'), el('p', { class: 'm-range' }, `$${n(r[0])} to $${n(r[4])}`),
-      el('p', { class: 'm-dir ' + (side > 0 ? 'up' : 'down') }, `${side > 0 ? 'Rather rising' : 'Rather falling'}${g.call.weak ? ', weak signal' : ''}`), el('p', {}, agree), el('p', { class: 'm-next' }, 'Checked again every hour'));
+      el('p', { class: 'm-dir ' + (side > 0 ? 'up' : 'down') }, `${side > 0 ? 'More likely up' : 'More likely down'}${g.call.weak ? ', weak signal' : ''}`), el('p', {}, agree), el('p', { class: 'm-next' }, 'Checked again every hour'));
     read.replaceChildren(charts, levels, moves, rates, mood); judge.replaceChildren(tech, fund); out.replaceChildren(result);
     links = [[charts, tech, g.call.total], [levels, tech, 0], [moves, result, 0], [rates, fund, back], [mood, fund, back], [tech, result, g.call.total], [fund, result, back]];
     size(); if (calm.matches || !running) light(99);

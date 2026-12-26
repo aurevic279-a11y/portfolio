@@ -12,7 +12,8 @@ for (const k of ['career', 'education']) for (const [i, x] of (cv[k] || []).entr
 const here = f => new URL('./' + f, import.meta.url), size = f => statSync(here(f)).size / 1024;
 need(cv.photo && existsSync(here(cv.photo)), 'photo: Datei fehlt'); if (cv.photo && existsSync(here(cv.photo))) need(size(cv.photo) < 400, 'photo: größer als 400 KB, bitte mit update.py einsetzen');
 if (cv.pdf) { const ok = existsSync(here(cv.pdf)); need(ok, 'pdf: Datei fehlt'); if (ok) { need(readFileSync(here(cv.pdf)).subarray(0, 5).toString() === '%PDF-', 'pdf: keine PDF-Datei'); need(size(cv.pdf) < 5000, 'pdf: größer als 5 MB'); } } else console.log('Hinweis: Es ist noch kein PDF hinterlegt, der Knopf druckt die Seite selbst.');
-// The page is public: no private contact data
-for (const [re, what] of [[/[\w.+-]+@[\w-]+\.\w+/, 'E-Mail-Adresse'], [/\+?\d[\d\s/-]{8,}\d/, 'Telefonnummer'], [/\b\d{5}\s+[A-ZÄÖÜ]/, 'Postadresse'], [/\b\d{1,2}\.\d{1,2}\.\d{4}\b/, 'genaues Datum (Geburtsdatum?)'], [/tron|blockchain/i, 'TRON/Blockchain']]) need(!re.test(text.replace(cv.updated, '')), 'Private Angabe gefunden: ' + what);
+need(/^[\w.+-]+@[\w-]+\.\w+$/.test(cv.contact?.email) && /^\+[\d ]{9,}$/.test(cv.contact?.phone), 'contact: email und phone (+49 …) angeben');
+// The page is public: phone and e-mail only in "contact" (the owner wants them there), no other private data
+for (const [re, what] of [[/[\w.+-]+@[\w-]+\.\w+/, 'E-Mail-Adresse'], [/\+?\d[\d\s/-]{8,}\d/, 'Telefonnummer'], [/\b\d{5}\s+[A-ZÄÖÜ]/, 'Postadresse'], [/\b\d{1,2}\.\d{1,2}\.\d{4}\b/, 'genaues Datum (Geburtsdatum?)'], [/tron|blockchain/i, 'TRON/Blockchain']]) need(!re.test(JSON.stringify({ ...cv, updated: '', contact: '' })), 'Private Angabe gefunden: ' + what);
 if (errors.length) { console.error('Nicht veröffentlichen:\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log('cv.json ist in Ordnung.');

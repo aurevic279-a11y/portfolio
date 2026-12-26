@@ -4,6 +4,7 @@ import { describe } from '../trading/strategies.js';
 import { forecast, untilNext } from '../trading/forecast.js';
 import { $, el, sv, t, num, money, percent, ago, bus, whileVisible, every } from './util.js';
 
+const phone = matchMedia('(max-width: 700px)');
 const data = {}, live = {};
 let shownPrice = null, saved = null;
 
@@ -46,16 +47,16 @@ function price() {
 let view = null;
 function gold() {
   const g = data.gold, c = g.call, up = c.side > 0;
-  view ||= forecast($('t-gold'), { chips: $('t-chips'), slider: $('t-slider') }, { height: () => 370, past: W => (W < 420 ? 52 : 96), ahead: W => (W < 420 ? 26 : 32) });
+  view ||= forecast($('t-gold'), { chips: $('t-chips'), slider: $('t-slider') }, { height: () => (phone.matches ? 310 : 370), past: W => (W < 420 ? 52 : 96), ahead: W => (W < 420 ? 26 : 32) });
   view.set(g); if (data.history) view.past(data.history.list); if (data.price) view.price(data.price.px);
   $('t-say').className = up ? 'up' : 'down';
-  $('t-say').textContent = (up ? '↗ ' + t('Eher steigend', 'Rather rising') : '↘ ' + t('Eher fallend', 'Rather falling')) + (c.weak ? t(', schwaches Signal', ', weak signal') : '');
+  $('t-say').textContent = (up ? '↗ ' + t('Eher steigend', 'More likely up') : '↘ ' + t('Eher fallend', 'More likely down')) + (c.weak ? t(', schwaches Signal', ', weak signal') : '');
 }
 function proof() { const p = data.proof; $('t-hit').textContent = num(p.hit / p.n * 100) + t(' %', '%'); }
 
 function board() {
-  const s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, 10), box = $('t-board');
-  $('t-days').textContent = t(`Die besten 10 von ${s.list.length} laufenden Strategien nach ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `The best 10 of ${s.list.length} running strategies after ${Math.floor((s.at - s.started) / 864e5)} days`);
+  const top = phone.matches ? 5 : 10, s = data.strategies, L = [...s.list].sort((a, b) => b.ret - a.ret).slice(0, top), box = $('t-board');
+  $('t-days').textContent = t(`Die besten ${top} von ${s.list.length} laufenden Strategien nach ${Math.floor((s.at - s.started) / 864e5)} Tagen`, `The best ${top} of ${s.list.length} running strategies after ${Math.floor((s.at - s.started) / 864e5)} days`);
   $('t-off').textContent = t(`${s.off} weitere habe ich früher getestet. Sie machten hohe Verluste und sind abgeschaltet.`, `I tested ${s.off} more earlier. They made heavy losses and are switched off.`);
   box.replaceChildren(...L.map((a, i) => {
     const c = a.curve, lo = Math.min(...c, s.start), hi = Math.max(...c, s.start), d = c.map((v, k) => (k ? 'L' : 'M') + (k / (c.length - 1) * 120).toFixed(1) + ' ' + (3 + (hi - v) / (hi - lo || 1) * 24).toFixed(1)).join('');
